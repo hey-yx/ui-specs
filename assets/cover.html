@@ -1,13 +1,54 @@
 <!doctype html>
-<html lang="zh-CN">
+<html lang="zh-CN" data-theme="light">
   <head>
     <meta charset="utf-8" />
     <meta name="viewport" content="width=1600, initial-scale=1" />
-    <title>UISpecs Cover · All 28 Cases</title>
+    <title>UISpecs Cover</title>
+    <script>
+      if (location.hash === '#dark') document.documentElement.dataset.theme = 'dark';
+    </script>
     <style>
+      /* Hallmark · macrostructure: Specimen Sheet · tone: editorial-utility
+       * theme: GDS-derived light / Carbon Gray 100 dark (design.md locked system)
+       * accent: #1a65a6 link · #ffdd00 focus · no gradients · no shadows · 0 radius
+       */
+      :root {
+        --ink: #0b0c0c;
+        --muted: #484949;
+        --link: #1a65a6;
+        --focus: #ffdd00;
+        --focus-ink: #0b0c0c;
+        --rule: #b1b4b6;
+        --paper: #ffffff;
+        --paper-2: #f3f2f1;
+        --code-ink: #2a2d2c;
+        --gutter: #6b6f6d;
+        --strong-rule: #0b0c0c;
+
+        --font-sans: -apple-system, BlinkMacSystemFont, 'PingFang SC', 'Hiragino Sans GB',
+          'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+        --font-mono: ui-monospace, 'SF Mono', SFMono-Regular, Menlo, Consolas, monospace;
+
+        --edge: 88px;
+      }
+
+      html[data-theme='dark'] {
+        /* values taken from content/color/carbondesignsystem.com--color.md L131 */
+        --ink: #f4f4f4;
+        --muted: #a8a8a8;
+        --link: #78a9ff;
+        --rule: #393939;
+        --paper: #161616;
+        --paper-2: #262626;
+        --code-ink: #e0e0e0;
+        --gutter: #8d8d8d;
+        --strong-rule: #8d8d8d;
+      }
+
       * {
         box-sizing: border-box;
       }
+
       html,
       body {
         margin: 0;
@@ -15,159 +56,313 @@
         width: 1600px;
         height: 800px;
         overflow: hidden;
-        background: #f3f2f1;
-        color: #0b0c0c;
-        font-family: -apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, 'Helvetica Neue',
-          'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', 'Noto Sans SC', sans-serif;
+        background: var(--paper);
+        color: var(--ink);
+        font-family: var(--font-sans);
         -webkit-font-smoothing: antialiased;
+        text-rendering: optimizeLegibility;
       }
-      .top-bar {
-        width: 100%;
-        height: 10px;
-        background: #1a65a6;
-      }
-      .canvas {
+
+      .sheet {
+        position: relative;
         width: 1600px;
-        height: 790px;
-        padding: 40px 36px 44px 36px;
-        display: flex;
-        flex-direction: column;
-        justify-content: space-between;
+        height: 800px;
       }
-      .masthead {
+
+      /* ── top meta line ─────────────────────────────── */
+      .meta {
+        position: absolute;
+        top: 54px;
+        left: var(--edge);
+        right: var(--edge);
+        display: flex;
+        align-items: baseline;
+        gap: 22px;
+      }
+
+      .meta-brand {
+        font-family: var(--font-mono);
+        font-size: 15px;
+        font-weight: 600;
+        letter-spacing: 0.18em;
+        color: var(--ink);
+      }
+
+      .meta-cn {
+        font-size: 17px;
+        color: var(--muted);
+      }
+
+      .meta-right {
+        margin-left: auto;
+        font-family: var(--font-mono);
+        font-size: 13px;
+        letter-spacing: 0.1em;
+        color: var(--muted);
+      }
+
+      .rule {
+        position: absolute;
+        left: var(--edge);
+        right: var(--edge);
+        height: 1px;
+        background: var(--rule);
+      }
+      .rule-top {
+        top: 96px;
+      }
+      .rule-foot {
+        top: 696px;
+      }
+
+      /* ── headline ──────────────────────────────────── */
+      h1 {
+        position: absolute;
+        top: 152px;
+        left: var(--edge);
+        margin: 0;
+        font-size: 88px;
+        line-height: 1.06;
+        font-weight: 700;
+        letter-spacing: -0.01em;
+        color: var(--ink);
+      }
+
+      .lede {
+        position: absolute;
+        top: 374px;
+        left: var(--edge);
+        width: 520px;
+        margin: 0;
+        font-size: 21px;
+        line-height: 1.72;
+        color: var(--muted);
+      }
+
+      .lede b {
+        color: var(--ink);
+        font-weight: 600;
+      }
+
+      .dirs {
+        position: absolute;
+        top: 560px;
+        left: var(--edge);
+        display: flex;
+        align-items: baseline;
+        font-family: var(--font-mono);
+        font-size: 14px;
+        color: var(--muted);
+      }
+
+      .dirs span {
+        padding: 0 14px;
+        border-left: 1px solid var(--rule);
+      }
+      .dirs span:first-child {
+        padding-left: 0;
+        border-left: 0;
+      }
+
+      /* ── spec excerpt panel ────────────────────────── */
+      .spec {
+        position: absolute;
+        top: 152px;
+        right: var(--edge);
+        width: 860px;
+        background: var(--paper);
+        border: 1px solid var(--rule);
+      }
+
+      .spec-label {
+        padding: 10px 20px 2px;
+        font-size: 13px;
+        color: var(--muted);
+        letter-spacing: 0.04em;
+      }
+
+      .spec-head {
+        display: flex;
+        align-items: baseline;
+        justify-content: space-between;
+        padding: 14px 20px 12px;
+        border-bottom: 1px solid var(--rule);
+        background: var(--paper-2);
+        font-family: var(--font-mono);
+        font-size: 13px;
+      }
+
+      .spec-path {
+        color: var(--ink);
+      }
+
+      .spec-range {
+        color: var(--muted);
+        letter-spacing: 0.06em;
+      }
+
+      .code {
+        margin: 0;
+        padding: 10px 0 16px;
+        list-style: none;
+        font-family: var(--font-mono);
+        font-size: 16.5px;
+        overflow: hidden;
+      }
+
+      .code li {
+        display: grid;
+        grid-template-columns: 50px minmax(0, 1fr);
+        height: 38px;
+        line-height: 38px;
+      }
+
+      .ln {
+        text-align: right;
+        padding-right: 16px;
+        color: var(--gutter);
+        font-size: 13px;
+        user-select: none;
+      }
+
+      .src {
+        overflow: hidden;
+        white-space: pre;
+        color: var(--code-ink);
+        -webkit-mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 36px), transparent 100%);
+        mask-image: linear-gradient(to right, #000 0, #000 calc(100% - 36px), transparent 100%);
+      }
+
+      .code li.focus {
+        background: var(--focus);
+      }
+      .code li.focus .ln {
+        color: #5c5747;
+      }
+      .code li.focus .src {
+        color: var(--focus-ink);
+      }
+
+      /* ── verdict ───────────────────────────────────── */
+      .verdict {
+        position: absolute;
+        top: 566px;
+        right: var(--edge);
+        width: 860px;
         display: flex;
         align-items: flex-end;
         justify-content: space-between;
-        gap: 32px;
-        padding-bottom: 20px;
-        border-bottom: 1px solid #d0d3d6;
+        border-top: 1px solid var(--strong-rule);
+        padding-top: 16px;
       }
-      .title-block {
-        display: flex;
-        flex-direction: column;
-        gap: 12px;
+
+      .verdict-val {
+        font-family: var(--font-mono);
+        font-size: 40px;
+        line-height: 1;
+        letter-spacing: -0.01em;
+        color: var(--ink);
       }
-      .brand-row {
-        display: flex;
-        align-items: center;
-        gap: 12px;
-      }
-      .brand-mark {
-        width: 16px;
-        height: 16px;
-        background: #1a65a6;
-        border-radius: 2px;
-        flex-shrink: 0;
-      }
-      h1 {
-        margin: 0;
-        font-size: 36px;
-        line-height: 1.2;
-        font-weight: 700;
-        color: #0b0c0c;
-        letter-spacing: -0.02em;
-        white-space: nowrap;
-      }
-      .lede {
-        margin: 0;
-        font-size: 18px;
-        line-height: 1.4;
-        font-weight: 400;
-        color: #484949;
-      }
-      .scope-block {
-        text-align: right;
-        flex-shrink: 0;
-      }
-      .scope-rule {
-        width: 40px;
-        height: 3px;
-        background: #1a65a6;
-        margin: 0 0 12px auto;
-      }
-      .scope {
-        margin: 0;
+
+      .verdict-note {
+        margin-top: 12px;
         font-size: 16px;
-        line-height: 1.4;
-        font-weight: 500;
-        color: #484949;
-        white-space: nowrap;
+        color: var(--muted);
       }
-      .wall {
-        display: grid;
-        grid-template-columns: repeat(7, 208px);
-        column-gap: 12px;
-        row-gap: 14px;
+
+      .verdict-ref {
+        font-family: var(--font-mono);
+        font-size: 15px;
+        color: var(--link);
+        text-decoration: underline;
+        text-underline-offset: 3px;
+        padding-bottom: 2px;
       }
-      .tile {
-        width: 208px;
-        height: 130px;
-        background: #ffffff;
-        border: 1px solid #c5c8cb;
-        border-radius: 3px;
-        overflow: hidden;
-        box-shadow: 0 3px 10px rgba(11, 12, 12, 0.06);
+
+      /* ── footer systems ────────────────────────────── */
+      .systems {
+        position: absolute;
+        top: 718px;
+        left: var(--edge);
+        right: var(--edge);
+        display: flex;
+        align-items: baseline;
+        font-family: var(--font-mono);
+        font-size: 14.5px;
+        color: var(--ink);
       }
-      .tile img {
-        width: 101.8%;
-        height: 100%;
-        object-fit: cover;
-        object-position: left top;
-        display: block;
+
+      .systems .label {
+        color: var(--muted);
+        margin-right: 6px;
+      }
+
+      .systems .sys {
+        padding: 0 16px;
+        border-left: 1px solid var(--rule);
       }
     </style>
   </head>
   <body>
-    <div class="top-bar"></div>
-    <main class="canvas">
-      <header class="masthead">
-        <div class="title-block">
-          <div class="brand-row">
-            <span class="brand-mark"></span>
-            <h1>UISpecs · UI 设计规范全文库</h1>
-          </div>
-          <p class="lede">给 AI 用的官方设计规范原文库，每个数值溯源到文件行号。</p>
-        </div>
-        <div class="scope-block">
-          <div class="scope-rule"></div>
-          <p class="scope">7 套官方体系 · 18 分区 · 28 站实测案例</p>
-        </div>
-      </header>
+    <div class="sheet">
+      <div class="meta">
+        <span class="meta-brand">UISPECS</span>
+        <span class="meta-cn">UI 设计规范全文库</span>
+        <span class="meta-right">SPEC FULL-TEXT LIBRARY · 2026</span>
+      </div>
+      <div class="rule rule-top"></div>
 
-      <section class="wall" aria-label="28 站设计案例拼图">
-        <!-- Row 1: 7 official design systems -->
-        <div class="tile"><img src="../examples/needknows/preview.png" alt="NeedKnows" /></div>
-        <div class="tile"><img src="../examples/rolerail/preview.png" alt="RoleRail" /></div>
-        <div class="tile"><img src="../examples/coursedeck/preview.png" alt="CourseDeck" /></div>
-        <div class="tile"><img src="../examples/clinicdesk/preview.png" alt="ClinicDesk" /></div>
-        <div class="tile"><img src="../examples/promptshelf/preview.png" alt="PromptShelf" /></div>
-        <div class="tile"><img src="../examples/allparse/preview.png" alt="ALLParse" /></div>
-        <div class="tile"><img src="../examples/chatcafe/preview.png" alt="ChatCafe" /></div>
-        <!-- Row 2 -->
-        <div class="tile"><img src="../examples/chillgauge/preview.png" alt="ChillGauge" /></div>
-        <div class="tile"><img src="../examples/ethanworks/preview.png" alt="EthanWorks" /></div>
-        <div class="tile"><img src="../examples/pricelens/preview.png" alt="PriceLens" /></div>
-        <div class="tile"><img src="../examples/allparse-console/preview.png" alt="ALLParse Console" /></div>
-        <div class="tile"><img src="../examples/tallylane/preview.png" alt="TallyLane" /></div>
-        <div class="tile"><img src="../examples/annualdesk/preview.png" alt="AnnualDesk" /></div>
-        <div class="tile"><img src="../examples/payloaddeck/preview.png" alt="PayloadDeck" /></div>
-        <!-- Row 3 -->
-        <div class="tile"><img src="../examples/probeshelf/preview.png" alt="ProbeShelf" /></div>
-        <div class="tile"><img src="../examples/samepaper/preview.png" alt="SamePaper" /></div>
-        <div class="tile"><img src="../examples/gatewaydeck/preview.png" alt="GatewayDeck" /></div>
-        <div class="tile"><img src="../examples/metricrail/preview.png" alt="MetricRail" /></div>
-        <div class="tile"><img src="../examples/epdeck/preview.png" alt="EpDeck" /></div>
-        <div class="tile"><img src="../examples/civicdesk/preview.png" alt="CivicDesk" /></div>
-        <div class="tile"><img src="../examples/anyttl/preview.png" alt="AnyTTL" /></div>
-        <!-- Row 4 -->
-        <div class="tile"><img src="../examples/pickbin/preview.png" alt="PickBin" /></div>
-        <div class="tile"><img src="../examples/quilldeck/preview.png" alt="QuillDeck" /></div>
-        <div class="tile"><img src="../examples/cartlane/preview.png" alt="CartLane" /></div>
-        <div class="tile"><img src="../examples/fixqueue/preview.png" alt="FixQueue" /></div>
-        <div class="tile"><img src="../examples/swimboard/preview.png" alt="SwimBoard" /></div>
-        <div class="tile"><img src="../examples/listenrail/preview.png" alt="ListenRail" /></div>
-        <div class="tile"><img src="../examples/weekdeck/preview.png" alt="WeekDeck" /></div>
-      </section>
-    </main>
+      <h1>AI 做页面<br />先查系列方案</h1>
+
+      <p class="lede">
+        七套官方规范原文，外加一批成品页面。<br />
+        AI 出稿前先读原文、对照案例，取值<b>不靠印象</b>。
+      </p>
+
+      <div class="dirs">
+        <span>content/ 原文</span>
+        <span>examples/ 案例</span>
+        <span>skills/ 技能包</span>
+        <span>site/ 阅读站</span>
+      </div>
+
+      <div class="spec">
+        <div class="spec-label">方案背后的原文</div>
+        <div class="spec-head">
+          <span class="spec-path">content/color/carbondesignsystem.com--color.md</span>
+          <span class="spec-range">L124—131</span>
+        </div>
+        <ol class="code">
+          <li><span class="ln">124</span><span class="src"> Global background colors </span></li>
+          <li><span class="ln">125</span><span class="src"></span></li>
+          <li><span class="ln">126</span><span class="src">| Theme    | Primary background      | Token         | Hex value |                                            |</span></li>
+          <li><span class="ln">127</span><span class="src">| -------- | ----------------------- | ------------- | --------- | -----------------------------------------: |</span></li>
+          <li><span class="ln">128</span><span class="src">| White    | Global Background Light | `$background` | `#ffffff` | #ffffff |</span></li>
+          <li><span class="ln">129</span><span class="src">| Gray 10  | Global Background Light | `$background` | `#f4f4f4` | #f4f4f4 |</span></li>
+          <li><span class="ln">130</span><span class="src">| Gray 90  | Global Background Dark  | `$background` | `#262626` | #282828 |</span></li>
+          <li class="focus"><span class="ln">131</span><span class="src">| Gray 100 | Global Background Dark  | `$background` | `#161616` | #171717 |</span></li>
+        </ol>
+      </div>
+
+      <div class="verdict">
+        <div>
+          <div class="verdict-val">#161616</div>
+          <div class="verdict-note">暗色背景就用这个值 · Carbon Gray 100</div>
+        </div>
+        <div class="verdict-ref">carbon--color.md:131</div>
+      </div>
+
+      <div class="rule rule-foot"></div>
+      <div class="systems">
+        <span class="label">唯一数值源</span>
+        <span class="sys">TDesign</span>
+        <span class="sys">Carbon</span>
+        <span class="sys">Polaris</span>
+        <span class="sys">Primer</span>
+        <span class="sys">Spectrum</span>
+        <span class="sys">Fluent 2</span>
+        <span class="sys">Apple HIG</span>
+      </div>
+    </div>
   </body>
 </html>

@@ -1,0 +1,35 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 320" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
+  <rect width="960" height="320" rx="8" fill="#ffffff" stroke="#dddddd" stroke-width="1.5"/>
+  <text x="32" y="38" font-size="18" font-weight="700" fill="#161616">UISpecs · 规范原文库与四个 UI Skill 怎么配合</text>
+  <text x="32" y="60" font-size="13" fill="#525866">原文库解决「数值不瞎猜」，设计 Skill 解决「AI Slop 味与状态缺失」，两条线在生成时合流</text>
+
+  <!-- Left: Specs -->
+  <rect x="32" y="82" width="436" height="154" rx="6" fill="#fafbfd" stroke="#0052d9" stroke-width="1.5"/>
+  <rect x="48" y="96" width="112" height="24" rx="4" fill="#0052d9"/>
+  <text x="104" y="112" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">规范原文库</text>
+  <text x="172" y="113" font-size="14.5" font-weight="700" fill="#161616">content/ · 管住数值与设计原则</text>
+  <rect x="48" y="130" width="404" height="92" rx="4" fill="#f2f3ff" stroke="#c8d6f5"/>
+  <text x="62" y="152" font-size="12" fill="#161616">• 七套官方体系：TDesign、Carbon、Polaris、Primer 等全文</text>
+  <text x="62" y="174" font-size="12" fill="#525866">• 唯一数值源：字号、色值、间距、圆角直接从选定原文取</text>
+  <text x="62" y="196" font-size="12" fill="#525866">• 通用补齐：官方未覆盖的维度按规则回 W3C、NN/g、web.dev</text>
+
+  <!-- Right: Skills -->
+  <rect x="492" y="82" width="436" height="154" rx="6" fill="#fafbfd" stroke="#006c45" stroke-width="1.5"/>
+  <rect x="508" y="96" width="112" height="24" rx="4" fill="#006c45"/>
+  <text x="564" y="112" font-size="12" font-weight="700" fill="#ffffff" text-anchor="middle">四个 UI Skill</text>
+  <text x="632" y="113" font-size="14.5" font-weight="700" fill="#161616">skills/ · 去 AI Slop 味与守底线</text>
+  <rect x="508" y="130" width="404" height="92" rx="4" fill="#e3f9e9" stroke="#b7e4c7"/>
+  <text x="522" y="152" font-size="12" fill="#161616">• hallmark：先比选 2–3 套首屏结构，避免千篇一律「白底灰卡」</text>
+  <text x="522" y="174" font-size="12" fill="#525866">• ui-ux-design：补齐空态、错态、加载、超长四态与 ARIA 无障碍</text>
+  <text x="522" y="196" font-size="12" fill="#525866">• interfaces + impeccable：交付前做七域复审、对比度与质量底线检查</text>
+
+  <!-- Convergence arrows -->
+  <line x1="250" y1="236" x2="250" y2="252" stroke="#0052d9" stroke-width="2"/>
+  <polygon points="245,250 250,260 255,250" fill="#0052d9"/>
+  <line x1="710" y1="236" x2="710" y2="252" stroke="#006c45" stroke-width="2"/>
+  <polygon points="705,250 710,260 715,250" fill="#006c45"/>
+
+  <!-- Output bar -->
+  <rect x="32" y="260" width="896" height="42" rx="6" fill="#161616"/>
+  <text x="480" y="286" font-size="13.5" font-weight="600" fill="#ffffff" text-anchor="middle">合流产出：数值有官方原文出处  +  结构摆脱 AI 模板味  +  交互四态与无障碍完整可用</text>
+</svg>

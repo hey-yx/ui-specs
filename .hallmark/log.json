@@ -1,5 +1,38 @@
 [
   {
+    "date": "2026-11-23",
+    "brief": "HookPulse · Webhook 投递与事件订阅监控台：KPI 指标、柱图与 7×24 失败热力、32px 端点开关、只读签名密钥反转与投递日志表",
+    "theme": "Umami Dark",
+    "macrostructure": "Stat-Led",
+    "nav": "N9",
+    "footer": "Ft5",
+    "accent": "Umami Primary #3080ff",
+    "first_screen": "N9 两极顶栏（含亮/暗切换）+ 4 格 KPI 带 + 投递柱图与 7×24 圆点热力 + Line Tabs（端点开关与只读密钥反转）",
+    "stamp": "frame: batch=2026-11-22-a; nav=N9; footer=Ft5; base=#262626"
+  },
+  {
+    "date": "2026-11-22",
+    "brief": "AnyTTL · 自建 API 网关控制台：本月 1,248,930 次请求与 68% 总额度、超阈值密钥排查与行内实时调额",
+    "theme": "Primer",
+    "macrostructure": "Workbench",
+    "nav": "N8",
+    "footer": "Ft2",
+    "accent": "Primer Accent #0969da",
+    "first_screen": "N8 终端面包屑顶栏 + UnderlineNav + PageHeader + 单行 1px hairline 指标带 + 单层 Box 密钥表首屏直出全部 7 行",
+    "stamp": "frame: batch=2026-11-22-a; nav=N8; footer=Ft2; base=#ffffff"
+  },
+  {
+    "date": "2026-11-21",
+    "brief": "EpDeck · 追剧平台片库首页：继续观看进度、12 部片库筛选、我的追剧单提醒、本周热榜与双线路选集播放",
+    "theme": "TDesign Dark",
+    "macrostructure": "Ecosystem Index",
+    "nav": "N13",
+    "footer": "Ft3",
+    "accent": "TDesign Dark Orange6 #ed8139",
+    "first_screen": "N13 栏内检索顶栏 + BlueGray14 #15181d 扁平引导带（继续观看双条）+ 首屏直出片库网格",
+    "stamp": "frame: batch=2026-11-21-c; nav=N13; footer=Ft3; base=#15181d"
+  },
+  {
     "date": "2026-11-21",
     "brief": "ProbeShelf · 6 城 16 台科研仪器与中试产线共享索引：四维档期筛选、置顶推荐、并排参数对比与新机台登记",
     "theme": "Spectrum",

@@ -27,7 +27,7 @@
 | gatewaydeck | GatewayDeck | Carbon（语义色回源 TDesign） | Cyan7 `#00668e` | Workbench · N12 / Ft2 |
 | payloaddeck | PayloadDeck | Primer | Blue `#0969da` | Component Playground · N13 / Ft4 |
 | listenrail | ListenRail | TDesign | Yellow4 `#f5ba18` | Content Community · 订阅版型 |
-| epdeck | EpDeck | TDesign | Orange5 `#e37318` | Ecosystem Index · N1b / Ft5 |
+| epdeck | EpDeck | TDesign Dark | Orange6 `#ed8139` | Ecosystem Index · N13 / Ft3 |
 | quilldeck | QuillDeck | TDesign | Pink7 `#a12279` | Bento Grid · N12 / Ft7 |
 | weekdeck | WeekDeck | TDesign | Yellow4 `#f5ba18` | Stat-Led · N6 / Ft2 |
 | annualdesk | AnnualDesk | TDesign | Cyan7 `#00668e` | Service Document · N2 / Ft2 |
@@ -44,6 +44,7 @@
 | needknows | NeedKnows | IBM Carbon | Carbon Blue `#0052d9` / Header `#161616` | Index-First · N13 #161616 ⌘K 顶栏 / Ft3 Gray10 三栏索引 |
 | promptshelf | PromptShelf | GitHub Primer | Primer Accent `#0969da` / Header `#25292e` | Component Playground · N8 #25292e 终端面包屑 / Ft1 水平词标（#f6f8fa 右栏填词台） |
 | rolerail | RoleRail | TDesign | Green7 `#006c45` | Catalogue · N1b 三段磨砂顶栏 / Ft7 周报订阅（Green1 浅绿 Hero + Gray1 分布卡） |
+| hookpulse | HookPulse | Umami Dark | Umami Primary `#3080ff` | Stat-Led · N9 极简两极顶栏 / Ft5 一句大字收尾（#262626 画布 + #171717 卡片 + 只读密钥反转） |
 
 SamePaper 与 CivicDesk 是 2026-11-13 同一批生成的两站，版式三件与色相按批内不重复分派：前者营销页，后者办事流程页。CivicDesk 在 2026-11-15 按 Service Chain 重做了一版，旧稿（Narrative Workflow）存档在仓库外，README 结构列已按新版更新。CartLane、FixQueue 与 SwimBoard 是随后两批的三站，CartLane 与 FixQueue 都在旧稿上重做了一版。
 
@@ -57,7 +58,7 @@ AnnualDesk 是 2026-11-15 的单页案例：把「核对单」做成整页骨架
 
 站名都按 NameYouLike 的起名提示词生成（英文名，它不出汉字名），并按同一套核验口径跑过 npm、GitHub 同名仓、同赛道产品与 RDAP 域名四道；生成在会话里执行。提示词与核验方法见 [NameYouLike · 取名台](https://github.com/hey-yx/NameYouLike)。
 
-不预设四轴时会出现趋同：多数站会选 TDesign Blue7 当强调色，结构也集中在文档、列表、看板这类中性骨架上，这是实测结果，不是刻意安排。所以一次生成多站时按 `briefs/layouts.md` 临时分派版式与色相，选完直接用，不另存文件。
+不预设四轴时会出现趋同：多数站会选 TDesign Blue7 当强调色，结构也集中在文档、列表、看板这类中性骨架上，这是实测结果，不是刻意安排。所以一次生成多站时按 Hallmark 版式库临时分派版式与色相，选完直接用，不另存文件。
 
 ## 验收口径（现行案例）
 
