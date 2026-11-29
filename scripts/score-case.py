@@ -115,25 +115,13 @@ def ledger(case_dir):
             "abbrev": st.get("shorthand", 0), "msg": ""}
 
 
-def footer_hits(text):
-    groups = [
-        ("主办", "版权", "©", "公司", "团队", "工作室"),
-        ("热线", "电话", "联系", "tel:", "邮箱", "@"),
-        ("备案", "许可证", "演示", "声明", "隐私", "条款"),
-    ]
-    return sum(1 for g in groups if any(k in text for k in g))
-
-
 def judge(case_dir, case_dir_decisions):
     html = (case_dir / "index.html").read_text(encoding="utf-8")
     p = Doc()
     p.feed(html)
-    css = "\n".join(p.css)
     dec = case_dir_decisions
     led = ledger(case_dir)
-    findings = (case_dir / "FINDINGS.md").read_text(encoding="utf-8") if (case_dir / "FINDINGS.md").exists() else ""
 
-    small_touch = [int(m) for m in re.findall(r"min-height:\s*(\d+)px", css) if int(m) < 44]
     full_path = len(re.findall(r"content/[a-z-]+/[a-z0-9.\-]+\.md:\d+", dec))
     verdicts = {
         "取值记录能对账": (led["pass"], f"带值 {led['value']} 处，缩写 {led['abbrev']} 处" + (f"，{led['msg']}" if led["msg"] else "")),

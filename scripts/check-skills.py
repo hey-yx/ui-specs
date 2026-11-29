@@ -18,15 +18,6 @@ SKILLS = ROOT / "skills"
 MANIFEST = SKILLS / "manifest.json"
 
 
-def read_version(skill_md):
-    text = skill_md.read_text(encoding="utf-8")
-    # 顶层 version 或 metadata 下的缩进 version，允许引号
-    m = re.search(r"^version:\s*\"?([0-9][0-9.]*)\"?\s*$", text, re.M)
-    if not m:
-        m = re.search(r"^\s+version:\s*\"?([0-9][0-9.]*)\"?\s*$", text, re.M)
-    return m.group(1) if m else None
-
-
 def check_skill(skill):
     name = skill.get("name", "(missing)")
     base = SKILLS / skill.get("path", "")
@@ -43,8 +34,6 @@ def check_skill(skill):
     if not re.fullmatch(r"0\.[0-9]+", want):
         print(f"FAIL {name}: 项目内版本应写成 0.x，manifest 里是 {want or '未填'}")
         ok = False
-    if re.fullmatch(r"[0-9][0-9.]*", str(skill.get("upstream_version", ""))):
-        pass  # 上游语义版本，仅记录
     for rel in skill.get("requires", []):
         if not (base / rel).is_file():
             print(f"FAIL {name}: 缺 {rel}")

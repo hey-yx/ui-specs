@@ -2,14 +2,14 @@
 
 - 需求：`briefs/hookpulse.md`（Webhook 投递监控台：投递总量/成功率/P95 延迟/活跃端点数、柱图与 7×24 失败热力、端点开关、只读签名密钥、投递日志表）
 - 数值文章：**Umami**（站点抽取），选型行 `project-umami`
-- frame: batch=2026-11-22-a; nav=N9; footer=Ft5; base=#262626
+- frame: batch=2026-11-22-a; nav=N9; footer=Ft5; base=#fafafa
 - 交付：`examples/hookpulse/index.html`（单文件，CSS 与 JS 内联，零外部请求）
 
 ---
 
 ## 1. 选型理由与版式调配
 
-- 面向 SaaS 开发者与平台运维的 Webhook 监控台，需要同时呈现 KPI 指标、柱图、7×24 圆点热力、Switch 端点开关、只读签名密钥与投递日志表，且高度契合暗色低眩光值班场景，因此采用 `project-umami`（默认 `data-theme="dark"`，右上角提供 Light/Dark 实时切换）。
+- 面向 SaaS 开发者与平台运维的 Webhook 监控台，需要同时呈现 KPI 指标、柱图、7×24 圆点热力、Switch 端点开关、只读签名密钥与投递日志表，采用 `project-umami`（默认 `data-theme="light"`，右上角提供 Light/Dark 实时切换）。
 - 按 `content/brands/designmd--umami.md:20` 边界规定，页面版式不锁定原站左侧悬浮导航，改用 `Stat-Led` + `N9` 两极顶栏 + `Ft5` 一句大字收尾。
 
 ## 2. 色彩与对比度（Umami Dark / Light 双主题）
@@ -42,4 +42,4 @@
 
 ## 4. 外壳与避重
 
-- **batch = `2026-11-22-a` · nav = `N9` · footer = `Ft5` · base = `#262626`**：与同批 `anyttl`（`N8` / `Ft2` / `#ffffff`）无重复，批内灰底占比 `1/2`（未超半数），页脚 `<footer class="hp-foot">` DOM 骨架全库唯一。
+- **batch = `2026-11-22-a` · nav = `N9` · footer = `Ft5` · base = `#fafafa`**：与同批 `anyttl`（`N8` / `Ft2` / `#ffffff`）无重复，批内灰底占比 `1/2`（未超半数），页脚 `<footer class="hp-foot">` DOM 骨架全库唯一。

@@ -157,5 +157,3 @@ export const SECTIONS: SectionDef[] = [
     use_when: '想看别人怎么做、要完整案例佐证时',
   },
 ]
-
-export const SECTION_KEYS = SECTIONS.map((s) => s.key)

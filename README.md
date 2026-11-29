@@ -1,5 +1,5 @@
 <p align="center">
-  <img src="assets/cover-dark.png" alt="UISpecs 封面：AI 做页面先查系列方案，方案背后的原文里 Carbon 第 131 行的暗色背景值 #161616 被标黄" width="100%" />
+  <img src="assets/cover.png" alt="UISpecs 封面：AI 做页面先查系列方案，方案背后的原文里 Carbon 第 131 行的暗色背景值 #161616 被标黄" width="100%" />
 </p>
 
 # UISpecs
@@ -54,7 +54,7 @@
 
 <p align="center"><a href="https://hey-yx.com/ui-specs/examples/promptshelf/"><img src="assets/case-promptshelf.png" alt="PromptShelf 填词台（GitHub Primer）" width="32.5%" /></a><a href="https://hey-yx.com/ui-specs/examples/needknows/"><img src="assets/case-needknows.png" alt="NeedKnows 日刊索引（IBM Carbon）" width="32.5%" /></a><a href="https://hey-yx.com/ui-specs/examples/allparse/"><img src="assets/case-allparse.png" alt="ALLParse 格式解析（Adobe Spectrum）" width="32.5%" /></a></p>
 
-<p align="center"><a href="https://hey-yx.com/ui-specs/examples/chatcafe/"><img src="assets/case-chatcafe.png" alt="ChatCafe 对话应用（Apple HIG）" width="32.5%" /></a><a href="https://hey-yx.com/ui-specs/examples/hookpulse/"><img src="assets/case-hookpulse.png" alt="HookPulse 监控看板（Umami Dark）" width="32.5%" /></a><a href="https://hey-yx.com/ui-specs/examples/rolerail/"><img src="assets/case-rolerail.png" alt="RoleRail 职位目录（TDesign）" width="32.5%" /></a></p>
+<p align="center"><a href="https://hey-yx.com/ui-specs/examples/chatcafe/"><img src="assets/case-chatcafe.png" alt="ChatCafe 对话应用（Apple HIG）" width="32.5%" /></a><a href="https://hey-yx.com/ui-specs/examples/hookpulse/"><img src="assets/case-hookpulse.png" alt="HookPulse 监控看板（Umami）" width="32.5%" /></a><a href="https://hey-yx.com/ui-specs/examples/rolerail/"><img src="assets/case-rolerail.png" alt="RoleRail 职位目录（TDesign）" width="32.5%" /></a></p>
 
 ## 本地运行
 

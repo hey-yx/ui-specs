@@ -98,9 +98,3 @@ export async function loadBriefs(): Promise<{ briefs: SiteBrief[]; updated: stri
 
   return { briefs, updated: newestDate() }
 }
-
-export function briefBySlug(briefs: SiteBrief[], slug: string): SiteBrief {
-  const brief = briefs.find((b) => b.slug === slug)
-  if (!brief) throw new Error(`没有 ${slug} 的建站需求（briefs/${slug}.md）`)
-  return brief
-}

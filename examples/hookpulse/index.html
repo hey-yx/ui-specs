@@ -1,9 +1,9 @@
 <!doctype html>
-<html lang="zh-CN" data-theme="dark">
+<html lang="zh-CN" data-theme="light">
 <head>
   <meta charset="utf-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1" />
-  <meta name="frame" content="batch=2026-11-22-a; nav=N9; footer=Ft5; base=#262626" />
+  <meta name="frame" content="batch=2026-11-22-a; nav=N9; footer=Ft5; base=#fafafa" />
   <title>HookPulse — Webhook 投递与事件订阅监控台</title>
   <style>
     :root {
@@ -842,7 +842,7 @@
       <div class="hp-nav-actions">
         <button id="themeToggle" class="zen-btn zen-btn-outline" type="button" aria-label="切换亮暗主题">
           <svg id="themeIcon" width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="12" cy="12" r="4"/><path d="M12 2v2M12 20v2M4.93 4.93l1.41 1.41M17.66 17.66l1.41 1.41M2 12h2M20 12h2M6.34 17.66l-1.41 1.41M19.07 4.93l-1.41 1.41"/></svg>
-          <span id="themeLabel">暗色模式</span>
+          <span id="themeLabel">亮色模式</span>
         </button>
         <button id="openAddModal" class="zen-btn zen-btn-primary" type="button">
           <svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"><path d="M12 5v14M5 12h14"/></svg>
@@ -951,7 +951,7 @@
             <span class="zen-pill zen-pill-info">HMAC-SHA256</span>
           </div>
           <div class="zen-field">
-            <label for="signingSecret">当前签名密钥（只读反转底色 #262626）</label>
+            <label for="signingSecret">当前签名密钥（只读反转底色）</label>
             <div class="hp-readonly-box">
               <input id="signingSecret" class="zen-input" type="text" readonly value="whsec_live_9f4a2c8e7b1d6035a4c8e21f" />
               <div class="hp-tip-anchor">
@@ -969,7 +969,7 @@
             </div>
           </div>
           <div class="zen-field" style="margin-bottom:0;">
-            <label for="retryTargetInput">默认超时与自定义校验头（可编辑底色 #171717）</label>
+            <label for="retryTargetInput">默认超时与自定义校验头</label>
             <input id="retryTargetInput" class="zen-input" type="text" value="X-HookPulse-Signature" placeholder="输入签名头名称" />
           </div>
         </article>
