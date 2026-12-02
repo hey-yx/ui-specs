@@ -45,6 +45,22 @@ const canonical = path ? canonicalUrl(path, Astro.site) : undefined
     <meta name="twitter:title" content={title} />
     <meta name="twitter:description" content={description} />
     {jsonLd && <script type="application/ld+json" set:html={JSON.stringify(jsonLd)} />}
+    {
+      import.meta.env.PROD && (
+        <script is:inline>
+          {`(() => {
+            var h = location.hostname;
+            if (!h || h === 'localhost' || h === '127.0.0.1' || h === '0.0.0.0' || h.endsWith('.local')) return;
+            var s = document.createElement('script');
+            s.defer = true;
+            s.src = 'https://umami.hey-yx.com/script.js';
+            s.dataset.websiteId = '2f7377dd-81b2-4cd8-ab08-adb6df40b734';
+            s.dataset.domains = 'hey-yx.com';
+            document.head.appendChild(s);
+          })();`}
+        </script>
+      )
+    }
   </head>
   <body>
     <a class="skip-link" href="#main">跳到正文</a>

@@ -17,6 +17,17 @@ export type MainSourceStack = {
   pkg: string
 }
 
+export type SurfaceGrammar = {
+  /** 画布与分区底色怎么铺 */
+  canvas: string
+  /** 顶栏做法与禁止项 */
+  header: string
+  /** 容器、卡片与控件边框语法 */
+  container: string
+  /** 本选型最易踩的模板坑 */
+  avoid: string
+}
+
 export type MainSource = {
   /** 产品语境：决定这个项目该选哪个基准规范 */
   context: string
@@ -32,6 +43,8 @@ export type MainSource = {
   libs?: { name: string; kind: string }[]
   /** 适用场景与换用条件，弹窗里单独一块 */
   scenario?: { use: string; switchTo: string }
+  /** 表面与页头语法：防止只抄 hex 色表却搭出死板灰底+白框顶栏 */
+  surfaceGrammar?: SurfaceGrammar
   /** 基准规范文章：一个项目只从这些文件里取数值 */
   files: string[]
   /** 补充说明：细页、分区入口或数值可取性 */
@@ -49,6 +62,12 @@ export const MAIN_SOURCES: MainSource[] = [
       use: "中文通用业务中后台、多表单录入与审批流、职位/内容目录、SaaS 协作平台及常规中文企业/SaaS 官网；React 或 Vue 都有官方组件库。",
       switchTo: "现代极简技术向 SaaS 官网与轻量看板/开关台换 Umami；工程控台、设备/硬件调试台、运维监控与实时轨迹表换 Carbon；代码协作/仓库/PR/CLI 文档换 Primer；商家/课程后台换 Polaris；创意/媒体解析换 Spectrum；Windows/M365 门户换 Fluent 2；消费级原生/多角色对话壳换 Apple HIG。",
     },
+    surfaceGrammar: {
+      canvas: "以留白或轻中性底为主，靠字重、间距与克制边界分出主次，避免整页大块死灰平铺",
+      header: "顶栏克制融于页面，靠标题字重与简洁文字操作立住层级，不堆砌多余装饰线或厚重深色块",
+      container: "同页保持一种清晰的容器语言（留白发丝线或轻界白卡），全站控件边框色统一，强调色只落主操作与选中态",
+      avoid: "AI 味装饰彩条、强行深色块拼贴、前后台样式互串",
+    },
     short: "中文业务中后台与官网（TDesign）",
     source: "TDesign（腾讯）",
     stacks: [{ framework: 'react', pkg: 'tdesign-react' }, { framework: 'vue', pkg: 'tdesign-vue-next' }],
@@ -61,6 +80,12 @@ export const MAIN_SOURCES: MainSource[] = [
     scenario: {
       use: "工程控制室、设备/硬件调试台、监控与运维台、实时执行流水线、多维复杂数据表（不限企业规模；无 React 时直接用原生 HTML/CSS 落 Carbon 48px 顶栏、分层与 0px 语法）。",
       switchTo: "中文通用多表单业务后台换 TDesign；轻量 KPI 看板或需要 12px 圆角与亮暗双主题的开关/密钥台换 Umami；代码仓库/PR/CLI 文档类开发者产品换 Primer。",
+    },
+    surfaceGrammar: {
+      canvas: "通铺白底（#ffffff）或深色层（#161616/#262626）逐层递进（layer-01/02），0px 直角齐平分区",
+      header: "48px 墨黑 #161616 UI Shell 顶栏配视图 Tab，不用白底带灰框顶栏",
+      container: "1px 齐平分割带与无圆角层叠块，表格与控件保持 0px 直角",
+      avoid: "圆角白卡墙、双层框套框与抽屉堆叠",
     },
     short: "工程控台与数据密集（IBM Carbon）",
     source: "Carbon（IBM）",
@@ -77,6 +102,12 @@ export const MAIN_SOURCES: MainSource[] = [
       use: "商家后台、电商运营、订单与商品管理，尤其 Shopify 生态的 React 项目。",
       switchTo: "中文通用后台换 TDesign；需要暗色模式时换 TDesign Dark 或 Umami；需要 IBM 数据密集语言换 Carbon。",
     },
+    surfaceGrammar: {
+      canvas: "#f7f7f7 浅灰画布托举 #ffffff 12px 圆角索引卡（主工作区唯一使用灰底托白卡的体系）",
+      header: "顶栏与左侧导航同属深色/浅色 Frame 壳层，页面标题与主操作直接落在内容区顶部",
+      container: "12px 圆角白卡 + 1px 极淡边线，过滤条件收进 IndexFilters 与 IndexTable 一体条",
+      avoid: "把过滤胶囊散堆在表格外面，或混用直角与大圆角",
+    },
     short: "商家后台（Shopify Polaris）",
     source: "Polaris（Shopify）",
     stacks: [{ framework: 'react', pkg: '@shopify/polaris' }],
@@ -90,6 +121,12 @@ export const MAIN_SOURCES: MainSource[] = [
       use: "代码协作、Git 仓库、Issue/PR 工单流、CLI 文档与提示词索引等偏阅读与研发协作的产品。",
       switchTo: "实时设备/硬件控制台、运维监控与执行轨迹表换 Carbon；轻量指标看板与开关/密钥配置台换 Umami；普通中文业务表单后台换 TDesign。",
     },
+    surfaceGrammar: {
+      canvas: "纯白 #ffffff 主画布，局部 PageHead / 表头用 #f6f8fa 浅灰底区分",
+      header: "PageHeader + UnderlineNav 下划线页签，顶栏与正文同宽或浅灰通栏，不堆厚重卡片",
+      container: "6px 圆角紧凑 Box 列表与 1px #d0d7de 边线，状态靠 Label/StateLabel 表达",
+      avoid: "大块圆角阴影卡片墙与花哨渐变",
+    },
     short: "代码协作与文档（GitHub Primer）",
     source: "Primer（GitHub）",
     stacks: [{ framework: 'react', pkg: '@primer/react' }],
@@ -102,6 +139,12 @@ export const MAIN_SOURCES: MainSource[] = [
     scenario: {
       use: "创意、内容、媒体工具，Adobe 生态，React 项目。",
       switchTo: "数据密集后台换 Carbon；中文通用后台换 TDesign；非创意产品换行。",
+    },
+    surfaceGrammar: {
+      canvas: "中性灰阶工作台（light-gray / dark-gray 分层），工具栏与属性面板平齐贴合",
+      header: "紧凑工具顶栏，直接承载工具切换与导出动作，不做营销式大图头",
+      container: "4px 小圆角控件（默认高 32px），静默边线 + 清晰的激活态高亮",
+      avoid: "把工具面板做成松散的营销卡片",
     },
     short: "创意工具（Adobe Spectrum）",
     source: "Spectrum（Adobe）",
@@ -133,6 +176,12 @@ export const MAIN_SOURCES: MainSource[] = [
       use: "Windows、Microsoft 365 生态应用，React 项目。",
       switchTo: "跨平台 Web 后台换 TDesign 或 Carbon；Apple 原生换 Apple HIG；Android 原生按平台规范手写。",
     },
+    surfaceGrammar: {
+      canvas: "浅中性底或品牌浅底画布（如 #ebf3fc / #fafafa）托起清晰白色层",
+      header: "品牌色/浅色顶栏或导航窗格，配合粘性右栏与清晰层级",
+      container: "4px/8px 圆角 + Fluent 轻阴影（elevation）与极淡描边",
+      avoid: "硬黑线重边框",
+    },
     short: "Fluent 2",
     source: "Fluent 2（Microsoft）",
     stacks: [{ framework: 'react', pkg: '@fluentui/react-components' }],
@@ -145,6 +194,12 @@ export const MAIN_SOURCES: MainSource[] = [
     scenario: {
       use: "iOS / macOS / visionOS 原生应用，或明确需要 Apple 半透明材质顶栏与分组分层气质的消费级多角色对话壳。",
       switchTo: "常规 Web 通用中后台换 TDesign；开发者与控制台产品换 Primer 或 Umami；Windows / M365 生态换 Fluent 2。",
+    },
+    surfaceGrammar: {
+      canvas: "Grouped 分组底色（浅灰底配大圆角白色分组行，或纯白配半透明材质）",
+      header: "半透明毛玻璃（backdrop-filter）顶栏配大标题折叠，不用硬边框切割",
+      container: "10px–16px 连续圆角分组，列表项用内缩 hairline 分隔",
+      avoid: "直角硬边框表格与桌面端 1px 网格",
     },
     short: "Apple HIG",
     source: "Apple HIG（人机界面规范）",
@@ -266,6 +321,12 @@ export const MAIN_SOURCES: MainSource[] = [
       use: "轻量流量与业务分析看板、API/Webhook 密钥与配置台、Feature Flag 开关面板、现代极简技术向 SaaS 官网，以及需要原生亮/暗双主题、1px 细边框与 12px 圆角卡片的工具台。",
       switchTo: "重型多视图工程控台、设备调试台与高密度执行轨迹表换 Carbon；代码协作/仓库/文档类开发者工具换 Primer；中文多表单通用业务中后台与稳健型企业官网换 TDesign；明确复刻特定品牌官网换品牌规范。",
     },
+    surfaceGrammar: {
+      canvas: "纯白 #ffffff（或暗色 #111111）主画布，靠极淡 1px 细边框与 12px 圆角卡片立住结构",
+      header: "无重边框的极简顶栏（同底色或微透明吸顶 + 底部极细发丝线），左侧品牌字标 + 右侧简洁动作",
+      container: "12px 圆角卡片配连体 KPI 条，控件 6px 圆角",
+      avoid: "厚重灰底、大阴影与繁复的多层导航壳",
+    },
     short: "轻量看板与开关台（Umami）",
     source: "Umami（站点抽取）",
     stacks: [{ framework: 'react', pkg: '@umami/react-zen' }],
@@ -375,6 +436,41 @@ export const GAP_RULES: GapRule[] = [
   },
 ]
 
+export type MobilePattern = {
+  component: string
+  rule: string
+  avoid: string
+}
+
+/** 移动端（< 768px）高频组件降级配方：禁止现场临时发明奇异组件或粗暴删列 */
+export const MOBILE_PATTERNS: MobilePattern[] = [
+  {
+    component: '多列数据表（Table）',
+    rule: '二选一：① 改为结构化单列卡片列表（保留主标识、状态、核心 2–3 字段与操作按钮）；② 保留横向滚动容器 + 首列粘性 + 明确最小列宽。',
+    avoid: '直接 display:none 隐藏关键列，或硬挤导致文字竖排换行。',
+  },
+  {
+    component: '侧栏分组导航（Sidebar / Group Nav）',
+    rule: '收为顶部分段胶囊 / 下划线水平滚动 Tab（自然对齐、支持横向滑即可），或收为单个原生 <select> / 抽屉菜单。',
+    avoid: '临时手搓带 mask-image 渐隐 + 圆形浮动箭头按钮的奇异滚动条。',
+  },
+  {
+    component: '顶栏与多操作区（Header Actions）',
+    rule: '主操作保留，次级操作超过 2 个时统一收进单一「更多」按钮或抽屉；无需顶栏的公开单页直接以页面标题起手。',
+    avoid: '白底加 1px 灰边空荡顶栏，或把 4–5 个链接硬塞成多行折行。',
+  },
+  {
+    component: '查询/表单 + 结果预览双栏',
+    rule: '单列垂直流，主输入与主结果优先在首屏可见，使用说明/辅助提示折进 <details> 或结果区下方；主提交按钮全宽 min-height: 44px。',
+    avoid: '把说明文字堆在输入框上面把核心输入挤出首屏。',
+  },
+  {
+    component: '移动端首屏预算与工具栏收拢（< 768px 铁律）',
+    rule: '设备/上下文切换收成单行紧凑下拉或摘要条，次级筛选与辅助操作收进同级下拉或折叠区；保证 375×812 首屏 ≥ 50% 面积留给核心内容（日志/列表/结果），控件对齐不折成孤立单钮。',
+    avoid: '把桌面端全部筛选胶囊、元信息与操作按钮直接 flex-wrap 摊在主内容上方，把主舞台挤到屏幕底部。',
+  },
+]
+
 /** 方法层必读：出稿前必读这两篇，先定主辅与层级；布局、动效方法随点带出，点带 method 的先读方法篇 */
 export const METHOD_REQUIRED = [
   { id: 'howto-ui-color-framework', name: '界面配色框架', why: '定主辅与面积：主色深浅变体怎么推、要不要加第二色相' },
@@ -449,8 +545,8 @@ export const USAGE_STEPS: UsageStep[] = [
   {
     n: 1,
     title: '拉包与定语境',
-    prompt: '先拉 `<站点地址>/ai/routing.json` 与 `<站点地址>/ai/reference-screens.json`（仓库内直接读本库源码与 `skills/hallmark/references/`；完整包在 `/ai/design-points.json`）。写三句：产品是什么、谁在用、他这次要完成的一件事；价格、时效、资质等未给硬事实以常规行内文字标 `[待确认]`（不套彩色徽标），不编。按产品同构从 `routing.json` 的 `main_sources`（7 套官方选型 TDesign / Carbon / Primer / Polaris / Spectrum / Fluent 2 / Apple HIG 与 Umami 平权分流，禁止拿英文品牌 `DESIGN.md` 硬套普通中文产品，也不预设默认落 TDesign）确定唯一选型行并写理由，真实读取该行 `files` 核心 token 原文（仓库外按需拉 `/md/<path>`）；点名主场景 `sX` 与附加场景。',
-    publicPrompt: '先拉 `<站点地址>/ai/routing.json` 与 `<站点地址>/ai/reference-screens.json`。用三句话明确产品、目标用户与核心任务（缺失事实标 `[待确认]`，不编造）。按产品同构从 `routing.json` 的 `main_sources`（TDesign / Carbon / Primer / Polaris / Spectrum / Fluent 2 / Apple HIG / Umami 平权分流，不默认单一皮肤）确定唯一选型行，真实读取该行 `files` 中色板/字阶/间距/圆角/动效核心原文（`/md/<path>`），并点名命中的主场景与附加场景。',
+    prompt: '先拉 `<站点地址>/ai/routing.json` 与 `<站点地址>/ai/reference-screens.json`（仓库内直接读本库源码与 `skills/hallmark/references/`；完整包在 `/ai/design-points.json`）。写三句：产品是什么、谁在用、他这次要完成的一件事；价格、时效、资质等未给硬事实以常规行内文字标 `[待确认]`（不套彩色徽标），不编。按产品同构从 `routing.json` 的 `main_sources`（7 套官方选型 TDesign / Carbon / Primer / Polaris / Spectrum / Fluent 2 / Apple HIG 与 Umami 平权分流，禁止拿英文品牌 `DESIGN.md` 硬套普通中文产品，也不预设默认落 TDesign）确定唯一选型行并写理由；若项目同时包含「公开用户端/移动端查询页」与「内部管理台」等多面应用，两面按各自端形态独立选型或独立画布与 CSS 入口（共享品牌色与字阶，但禁止后台 CSS 覆盖前台或互串边框色）。真实读取选中行 `files` 核心 token 原文与 `surface_grammar`（仓库外按需拉 `/md/<path>`）；点名主场景 `sX` 与附加场景。',
+    publicPrompt: '先拉 `<站点地址>/ai/routing.json` 与 `<站点地址>/ai/reference-screens.json`。用三句话明确产品、目标用户与核心任务（缺失事实标 `[待确认]`）。从 `main_sources` 按产品同构择一主源（多面应用如「公开用户端 vs 内部管理台」须拆面独立落画布与 CSS 入口，共享品牌色但不互串），真实读取 `files` 核心 token 原文与该选型的 `surface_grammar`，并点名命中场景。',
     desc: '先拉总路由与首屏参考；写产品、用户、主任务三句；按产品同构定选型行、读核心 token 原文并点名命中场景；硬事实缺的标 [待确认]。',
     gate: '包拿到手；产品、用户、主任务三句齐全；选型行已定、已读核心原文并写了理由；主场景与附加场景已点名并写了命中理由；补全项有标记。',
   },
@@ -458,7 +554,7 @@ export const USAGE_STEPS: UsageStep[] = [
     n: 2,
     title: '定方向与选点',
     prompt: '按 `routing.json` 的 `method_required` 与 `required_scenarios`（场景必选表），命中的必读点全部拉取点详情（仓库外按需拉 `<站点地址>/ai/points/<id>.json`）并核对 `select` 与 `checks` 自测题，`points` 列出的 id 一个不漏，不自选删减；带 `method` 的点先读方法篇。读取点内 `articles` 原文（`/md/<path>`）时：必读本库原创合成篇（`ui-specs--*`）、通用研究/实操篇（`howto/`、`nngroup`、`learnui`、`uisdc`、`inclusive-components`）及属于第 1 步所选选型行的官方篇目；其余 6 套未选中选型的专属篇目跳过不读，W3C 长标准与百条速查表按需查验条款，不整篇灌入上下文。读完按 `点 id | 约束一句 | 落点件位` 对齐到本页（用不上的写 `不适用 + 理由`）。需要借鉴局部手法时定一个语气极端并从 `brands-*` 挑两个同源腔调锚比选（只借手法与气质，不硬套皮肤），至少 1 个手法改变主数据形状、至少 1 个承担产品动作。',
-    publicPrompt: '按 `routing.json` 的 `method_required` 与命中场景的 `required_scenarios`，拉取对应 `<站点地址>/ai/points/<id>.json`，提取 `select` 与 `checks` 自测清单（不遗漏必读点 id）。精读 `method_required` 原文，其余点按当前页面实际用到的条款按需拉 `/md/<path>`（跳过其余未选中选型的专属文章），并列出每条约束在本页的落点件位（不适用需写理由）。',
+    publicPrompt: '本地有 UISpecs 仓库时直接跑 `python3 <UISpecs>/scripts/pack-brief.py --source <选型id> --scenarios <sX,sY>` 一次拉齐所有必读点；线上模式则按 `routing.json` 的 `method_required` 与命中场景拉 `/ai/points/<id>.json` 提取核心 `checks` 并按需读选中选型原文（跳过其余未选中选型）。',
     desc: '按 `method_required` 与 `required_scenarios` 全拉命中必读点并核对 `checks`；精读原创合成篇、通用研究实操与选中选型篇目（跳过其余 6 套未选体系），逐条对齐页面落点。',
     gate: '方法篇与场景命中的必读点全部拉取并核对 `checks`，已按所选选型过滤精读原文，约束逐条有落点或不适用理由；如借用品牌手法则同源且有取舍与动作落点；数值主源已定。',
   },
@@ -466,15 +562,15 @@ export const USAGE_STEPS: UsageStep[] = [
     n: 3,
     title: '定版式与灰模',
     prompt: '按 `hallmark` skill 流程（读 `references/macrostructures.md`、`references/layout.md` 与 `references/flow.md`，仓库外拉 `/ai/reference-screens.json`、`routing.json` 的 `recent_macrostructures` 与 `layouts` 点）按产品动作与选中选型的招牌拓扑独立选 `macro`、`nav`、`footer` 与页底 `base`，避开最近 3 条 `macrostructure`（改版已有工具/控制台时禁止沿用旧卡片骨架只换皮肤，须按所选体系重构壳层与信息拓扑）。遵循渐进披露：在 `1280×800` 首屏直接露出核心舞台或主图/主表，低频配置与次级筛选按渐进披露点收进次级容器或视图标签页。做 3 套结构方案比选（审计模式出 3 张 480px 真数据无色灰模并记入 `DECISIONS.md`；业务项目在内部完成 2–3 套首屏结构比选，明确淘汰全页平铺表单方案），选定后再写 CSS。多站批声明 `<meta name="frame" content="batch=...; nav=...; footer=...; base=#xxxxxx">` 并满足同批避重。',
-    publicPrompt: '读取 `hallmark` 的 `references/macrostructures.md` 与 `references/layout.md`，结合 `reference-screens.json` 按产品动作与所选体系选定 `macro`、`nav`、`footer` 与 `base`（改版重构壳层不沿用旧皮）。`1280×800` 首屏直出核心舞台/主图/主表，低频配置收进渐进披露容器。**【写代码前硬门禁】先显式列出 2–3 套首屏结构比选与淘汰理由，再开始写代码。**',
+    publicPrompt: '读取 `hallmark` 的 `references/macrostructures.md` 与 `references/layout.md`，结合 `reference-screens.json` 按产品动作与所选体系选定 `macro`、`nav`、`footer` 与 `base`（改版重构壳层不沿用旧皮）。**【写代码前硬门禁】写第一行 HTML/CSS 前，必须先输出一段 ≤ 15 行的设计决策单（① 选型与拆面方案；② 命中的 `required_scenarios` 点 ID；③ `hallmark` 2 套首屏结构比选与淘汰理由），未输出前禁止建文件。**',
     desc: '按 `hallmark` 自由定 `macro`、`nav`、`footer`、`base` 并避重；改版重构壳层拓扑不留旧皮；1280×800 首屏直出核心工件并做渐进披露；完成 3 套结构比选后再写 CSS。',
     gate: '已定 `macro`/`nav`/`footer` 与页底 `base` 且避开最近 3 条记录（多站批另含 `batch` 且 `nav`/`footer` 满足同批避重）；核心工件首屏直出；3 套结构比选有选定与淘汰理由。',
   },
   {
     n: 4,
     title: '取值与落稿',
-    prompt: '数值一律只从第 1 步选中选型行 `files` 取，同一 token 只落一篇原文、不跨源拼值（缺失维度按 `GAP_RULES` 回源；审计模式逐条记 `content/完整路径:行号`）。先落原始字阶、间距、色板、圆角，再表面 token（`canvas / sheet / raised / inverse`），最后语义 token，组件不写裸值。表面语法、边界分层、控件三级层次与图标规范随选型和必读点分化（禁止把「白底压 `#f3f3f3` 圆角灰卡 + 通用单行页脚」当默认皮肤，禁框套框与满屏胶囊墙）。按 `ui-ux-design` skill 与场景必读点把主流程可点态、四态（空/错/加载/超长）、ARIA 无障碍与克制的状态过渡动效写进初稿；文案只写产品真实事实，不贴「演示口径」自检词。',
-    publicPrompt: '数值只从第 1 步选型行取（不跨源拼值，缺失项按 `GAP_RULES` 兜底）；先定义字阶/间距/色板/圆角与表面 token，组件不写裸值，表面语法与控件层级随选型分化（禁把「白底压灰卡」当默认皮肤）。按 `ui-ux-design` 与必读点 `checks` 一次写入可点态、四态（空/错/加载/超长）、ARIA 与克制过渡动效，文案只写真实产品内容。',
+    prompt: '数值一律只从第 1 步选中选型行 `files` 取，同一 token 只落一篇原文、不跨源拼值（缺失维度按 `GAP_RULES` 回源；审计模式逐条记 `content/完整路径:行号`）。先落原始字阶、间距、色板、圆角，再表面 token（`canvas / sheet / raised / inverse`），最后语义 token，组件不写裸值。画布底色、顶栏做法与容器边界严格按选中选型的 `surface_grammar` 落地（禁止整页铺死灰底 `#f3f3f3` + 白底带 1px 灰框顶栏的三明治默认皮肤，全站控件统一同一中性边框色，禁框套框）。移动端（`< 768px`）严格按 `routing.json` 的 `mobile_patterns` 降级（表格转卡片或清晰横滑、侧栏收为自然横滑 Tab 或抽屉、多操作收进更多菜单），禁止临时手搓奇异组件。按 `ui-ux-design` skill 与场景必读点把主流程可点态、四态（空/错/加载/超长）、ARIA 无障碍与克制的状态过渡动效写进初稿；文案只写产品真实事实，不贴「演示口径」自检词。',
+    publicPrompt: '数值只从第 1 步选型行取（缺失按 `GAP_RULES` 兜底）；先定义基础/表面/语义 token，组件不写裸值且控件边框色全站统一（用 `display: flex/grid` 时同步声明 `[hidden] { display: none !important; }`）。保持表面克制、少装饰（参考 `surface_grammar` 气质，不堆多余彩条、重色块与框套框）；`< 768px` 移动端按 `mobile_patterns` 降级。按 `ui-ux-design` 与必读点 `checks` 一次写入可点态、四态、ARIA 与克制过渡动效。',
     desc: '按选中选型行唯一主源取值（审计模式记 `content/完整路径:行号`）；按选型与必读点分化表面分层、控件三级与图标质感；a11y、四态与克制过渡进初稿。',
     gate: '同一 token 只认一篇原文，裸值为零（审计模式每个值有行号）；表面与控件层次贴合选型和必读点且无自检演示腔；a11y、四态与状态过渡在初稿；第 2 步必读约束均能指到落点。',
   },
@@ -482,7 +578,7 @@ export const USAGE_STEPS: UsageStep[] = [
     n: 5,
     title: '验收',
     prompt: '四档 320 / 375 / 768 / 1280 无横向溢出、无控制台报错；正文对比度 ≥ 4.5:1、大字与控件边界 ≥ 3:1；键盘顺序完整且焦点环高对比瞬时可见；桌面控件贴合原生 32–36px 密度（≥ 24px），移动端 `< 768px` 触控目标 ≥ 44px；`prefers-reduced-motion` 下无动画；未开框架外部请求为 0。交付前按 `hallmark`（`sloplint`）、`interfaces`（`better-interface` 七域评审）与 `impeccable`（`craft-floor` / `critique-rubric`）完整复审一轮，并用去 logo 与主色复判是否仍认得出产品，不过线直接回炉重修（审计模式将各项实测读数写进 `FINDINGS.md`，仓库内跑 `check-ledger.py` 与 `check-frame.py`）。',
-    publicPrompt: '实测四档视口 `320 / 375 / 768 / 1280` 无横向溢出、无控制台报错；核对对比度（正文 ≥ 4.5:1、控件边界 ≥ 3:1）、键盘顺序与焦点环、桌面 32–36px / 移动 ≥ 44px 触控目标、`prefers-reduced-motion`。**交付前必须实际读取并对照 `impeccable/references/craft-floor.md` 与 `critique-rubric.md`、`interfaces` 七域评审及 `hallmark` `sloplint` 过一遍**，做去 logo 与主色辨识度复判，不达标直接回炉。',
+    publicPrompt: '**机械脚本 + 浏览器看图 5 项挑刺（必做闭环）**：本地有 UISpecs 仓库时先跑 `python3 <UISpecs>/scripts/verify-site.py <目标目录>`；随后在 `320 / 375 / 768 / 1280` 截图自查，对照 `impeccable`（`craft-floor` / `critique-rubric`）与 `interfaces` 逐项核对：① 同行 `<select>`/`<input>`/`<button>` 文字垂直居中齐平（`<select>` 设匹配 `line-height` 与右内边距防压箭头）；② 不出现孤立折行单钮；③ 无文字贴边裁切；④ `375×812` 首屏主内容占比 ≥ 50%（次级控件已收拢）；⑤ 砍掉多余装饰线/重色块/框套框。中任一项即回炉修完复测。',
     desc: '四档无溢出；对比度、键盘、逐态、桌面 >=24px/移动 >=44px 目标、减少动效、外部请求逐项实测；过 hallmark / interfaces / impeccable 复审与去 logo 主色复判（审计模式记入 FINDINGS 并跑 `check-ledger` / `check-frame`）。',
     gate: '四档与对比度、键盘、逐态、触控、减少动效、外部请求均有实测验证；4-skill 复审与去 logo 主色复判通过（审计模式另有 `FINDINGS.md`、`check-ledger` 与 `check-frame` 结果）。',
   },
@@ -524,9 +620,9 @@ export const TYPE_BY_DOMAIN: Record<string, InfoType> = {
 
 /** 公开 AI 提示词（统一 6 步流程真源）：首页「复制提示词」直接复制这份 */
 export const AI_PROMPT = [
-  '【前置硬门禁 · 必须先过（禁止降级跳过）】开始任何设计、读规范或写代码之前，必须先检查当前环境（如 `~/.agents/skills/`、`~/.claude/skills/`、`~/.codex/skills/`、项目 `.agents/skills/` 或 UISpecs 仓库 `skills/`）是否已齐备并可读取 `hallmark`、`ui-ux-design`、`interfaces`、`impeccable` 这 4 个 skill 的 `SKILL.md`。**只要缺少任意一个，或未实际读取其 `SKILL.md`，立即停止并结束本轮回复：只列出缺失的 skill 名称，并提示用户从 UISpecs 仓库 `skills/` 目录复制/软链到全局 skill 目录（如 `cp -R <UISpecs>/skills/{hallmark,ui-ux-design,interfaces,impeccable} ~/.agents/skills/`）或从上游安装；严禁以“改读文档替代”继续执行后续步骤或写任何代码。**',
-  '按 UISpecs 6 步流程生成生产级界面（定选型与核心 token → 拉必读点 `checks` → Hallmark 比选骨架 → 按选型落稿 → 四档与三重复审 → 真点回炉与如实交付）。默认范围：未指定多页时只做首页；优先适配当前项目技术栈（React / Vue / Next.js / Tailwind 等），无现有工程时产出零外部请求的单文件 HTML。**禁止在未完成第 1–3 步比选门禁前直接写代码，禁止未实测却声称全过。**',
-  '防固化底线（四条）：1. 唯一数值源与多选型平权（在 7 套官方选型 TDesign / Carbon / Primer / Polaris / Spectrum / Fluent 2 / Apple HIG 及 Umami 间按产品同构择一并真实读取 token 原文，不默认单一皮肤）；2. 外壳随品类分化（顶栏、页脚、页底色按产品动作与选型分化）；3. 结构、质感与动效按 `method_required` 与命中场景 `checks` 落地，不凭记忆硬套；4. 真实产品口吻（去掉 logo 与主色后仍认得出产品，不贴演示自检词）。',
+  '【前置检查】确认当前环境可读取 `hallmark`、`ui-ux-design`、`interfaces`、`impeccable` 4 个 skill 的 `SKILL.md`（在 `~/.agents/skills/`、`~/.claude/skills/`、`.agents/skills/` 或 UISpecs `skills/`）。若缺失，先停下列出缺失项并提示用户从 `<UISpecs>/skills/` 复制到全局目录。',
+  '按 UISpecs + 4-Skill 融合闭环出稿：UISpecs 定选型与 `surface_grammar` → `hallmark` 比选 2–3 套骨架 → `ui-ux-design` 落四态与 ARIA → 写代码（不硬套旧模板）→ 浏览器 `1280×800` / `375×812` 真机截图挑刺 + `interfaces` / `impeccable` 复审修完再交。优先适配当前项目技术栈，无工程时产出零外部请求单文件 HTML。',
+  '底线（五条）：1. 7 套官方选型与 Umami 平权按产品同构择一；2. 公开用户端与内部管理台拆面独立落 CSS，不互串覆盖；3. 保持克制少装饰（参考 `surface_grammar` 气质，不堆 AI 味彩条、重色块与框套框）；4. `< 768px` 按 `mobile_patterns` 降级；5. 必须对着真实浏览器截图做一轮减法评审，去掉 logo 与主色仍认得出产品。',
   ...USAGE_STEPS.map((s) => `${s.n}. ${s.title}：${s.publicPrompt ?? s.prompt}`),
 ].join('\n\n')
 
@@ -654,6 +750,15 @@ export function buildGuideMarkdown(
   for (const g of GAP_RULES) {
     const files = g.files.map((f) => `\`${f}\``).join(' ') || '（库无对应原文）'
     lines.push(`| ${g.dim} | ${files} | ${g.rule} |`)
+  }
+  lines.push('')
+  lines.push('## 移动端组件降级（< 768px）')
+  lines.push('禁止在移动端临时手搓奇异滚动条或粗暴隐藏表格关键列，按以下配方统一降级：')
+  lines.push('')
+  lines.push('| 组件 | < 768px 怎么收 | 禁止项 |')
+  lines.push('| --- | --- | --- |')
+  for (const mp of MOBILE_PATTERNS) {
+    lines.push(`| ${mp.component} | ${mp.rule} | ${mp.avoid} |`)
   }
   lines.push('')
   lines.push('## 方法层必读')

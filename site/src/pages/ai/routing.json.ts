@@ -5,6 +5,7 @@ import {
   GAP_RULES,
   MAIN_SOURCES,
   METHOD_REQUIRED,
+  MOBILE_PATTERNS,
   REQUIRED_RULES,
   REQUIRED_SCENARIOS,
   SHOW_PROJECT_SELECTION,
@@ -64,6 +65,7 @@ export function GET({ site }: { site: URL | undefined }) {
             source: m.source,
             stacks: m.stacks ?? [],
             scenario: m.scenario,
+            surface_grammar: m.surfaceGrammar,
             files_count: m.files.length,
             point_url: m.id && m.files.length > 0 ? `${origin}/ai/points/${m.id}.json` : undefined,
             note: m.note,
@@ -79,6 +81,7 @@ export function GET({ site }: { site: URL | undefined }) {
       ...s,
       name: (starData.tasks as Record<string, { name: string }>)[s.id]?.name ?? '',
     })),
+    mobile_patterns: MOBILE_PATTERNS,
     gap_rules: GAP_RULES,
   }
 

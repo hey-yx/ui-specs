@@ -1,4 +1,4 @@
-import { AI_PROMPT, DEV_STEPS, MAIN_SOURCES, USAGE_STEPS, MAINTENANCE_RULES, GAP_RULES, REQUIRED_RULES, REQUIRED_SCENARIOS, SHOW_PROJECT_SELECTION } from '../../data/guide.ts'
+import { AI_PROMPT, DEV_STEPS, MAIN_SOURCES, MOBILE_PATTERNS, USAGE_STEPS, MAINTENANCE_RULES, GAP_RULES, REQUIRED_RULES, REQUIRED_SCENARIOS, SHOW_PROJECT_SELECTION } from '../../data/guide.ts'
 import starData from '../../data/star-points.json'
 import { promptOrigin } from '../../lib/prompt-origin.ts'
 
@@ -27,6 +27,7 @@ export function GET({ site }: { site: URL | undefined }) {
         required: REQUIRED_RULES,
         required_scenarios: REQUIRED_SCENARIOS,
         main_sources: MAIN_SOURCES.filter((m) => !m.archived),
+        mobile_patterns: MOBILE_PATTERNS,
         gap_rules: GAP_RULES,
         maintenance: MAINTENANCE_RULES,
         tasks: Object.fromEntries(

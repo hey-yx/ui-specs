@@ -8,12 +8,24 @@
 
 ## 快速开始
 
-打开站点首页，点击标题右侧的「复制提示词」，在末尾附上你的页面需求发给 AI 即可；也可以直接让 AI 读取 `/ai/guide.md`。
+打开[在线站点](https://hey-yx.com/ui-specs/)，点击标题右侧的「复制提示词」，在末尾附上你的页面需求发给 AI 即可；也可以直接让 AI 读取 `/ai/guide.md`。
 
 把 [`skills/`](skills/) 里的四个 skill 复制到本机 Agent 目录后，生成阶段会一起做防模板化与状态检查。
 
 > [!TIP]
 > 如果当前模型容易产生幻觉、不按步骤取数和执行，生成效果会明显打折。遇到这种情况建议更换模型，推荐用 **Gemini 4 Hydrogen Medium** 生成。
+
+## 外部项目一键使用
+
+如果要在其他工程里直接套用本库数值并做真机验收，只需两条命令：
+
+```bash
+# 1. 一键生成精简简报与零幻觉 tokens.css（所有数值附带原文行号溯源）
+python3 scripts/pack-brief.py --source project-tdesign --scenarios s8,s9 --emit-tokens /path/to/app/uispecs
+
+# 2. 静态门禁 + Chromium 四档视口 / 对比度 / JS 报错真机验收与双端截图
+python3 scripts/verify-site.py /path/to/app --browser --screenshot-dir /tmp/uispecs-shots
+```
 
 ## 执行流程
 
@@ -36,6 +48,7 @@
 - **Spectrum**：创意工具与媒体工作台
 - **Fluent 2**：桌面门户与效率套件
 - **Apple HIG**：消费级应用与原生桌面界面
+- **Umami**：极简高对比技术向 SaaS 与轻量看板
 
 ## 站点入口
 
