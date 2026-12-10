@@ -29,19 +29,22 @@ description: 在任意项目里为「还没有 UI」的产品生成网页、应�
   - 若选中带官方 React/Vue 组件库的体系（`Umami` 用 `@umami/react-zen`，`Carbon` 用 `@carbon/react`），直接引官方库；若无官方组件库且使用 React + Tailwind，统一搭配 `shadcn/ui` 原语底座 + 该 Brand 的 Token（见 `content/patterns/ui-specs--shadcn-tailwind-architecture.md`）。
   - 常见首选速查：中文中后台 → `Umami` / 工程控台 → `Carbon` / 暗色研发流 → `Linear` / 阅读知识库 → `Claude` / 黑白技术官网 → `Vercel` / 政务查询 → `cn-public`（三子档不混用）。
 
-- **有本地 `$U`（`~/workspace/active/UISpecs`）时**：直接读 `content/brands/designmd--*.md`、`content/tokens/` 与 `content/PROJECT-SELECTION.md` 中选定行的数值，并**真正去读**命中场景对应的 `content/patterns/`、`content/layouts/`、`content/components/`、`content/a11y/` 与 **`content/motion/`（`ui-specs--motion-implementation.md`、`transitions.dev--*`）** 通用文章，学透表面语法、组件微动效与交互做法再用上，不要只抄颜色变量。
+- **有本地 `$U`（`~/workspace/active/UISpecs`）时**：直接读 `content/brands/designmd--*.md`、`content/tokens/` 与 `content/PROJECT-SELECTION.md` 中选定行的数值，并**真正去读**命中场景对应的 `content/patterns/`、`content/layouts/`、`content/components/` 与 `content/motion/`（`ui-specs--motion-implementation.md`、`transitions.dev--*`）。**动笔写代码前必须完成 3 项提取打卡**：① 锁定 Brand 原文主色与表面色阶（允许蓝/非蓝，按选中 Brand 原文执行）；② 明确至少 2 个定制表单/交互组件做法（见下节）；③ 点名至少 3 个将落地的具名动效配方（如 `icon-swap`、`success-check`、`error-state-shake`、`page-side-by-side`）。
 - **无本地仓库时**：可联网则拉 `https://hey-yx.com/ui-specs/ai/routing.json` 与 `/md/brands/designmd--*.md`、`/md/<path>` 原文阅读；离线直接按选中体系的色彩、字阶与表面语法执行。
 
 ## 3. 技能协同落稿（不只是 token，要骨架、质感与交互全到位）
+- **主次边界（解决规则冲突）**：外部项目生成以本文件 + `anti-ai-slop` + `content/` 原文为准，**跳过 `hallmark` 的 `Ask once` 反问流程与外部 `sloplint` 脚本依赖**，只借用其构图节奏与减法原则；参照 `ui-ux-design` 补齐默认/悬停/聚焦/选中/禁用/空/加载/错误态与键盘导航；参照 `impeccable`（`craft-floor`）做视觉减法。
 - **骨架、反模板与去廉价感（必读 `anti-ai-slop`）**：
   - **严禁通用 SaaS 粘性顶栏壳（Header Trap）**：后台/工作台禁止套用「`48–56px` 顶栏（Logo + 3–5 个平铺功能 Tab 如概览/接口/测试/密钥 + 状态/主题切换）+ 下方单列拼盘」，必须按选中 `Product Layout` 落外壳（如左侧常驻队列/导航 + 右侧主工作区），视图按**用户动作/对象流**命名。
   - **禁止 2×2 四象限硬塞与拟物贴纸**：看板首屏只立 1 个舒展主趋势舞台，次要拆解放首屏下方自然延伸或进抽屉；现代金融/工具禁止硬画假印章、假条形码、锯齿纸边；密集列表禁用汉字单字头像或一排像素机器人头像（直接用纯文本姓名 + 状态圆点 + 角色文字）。
   - **表面与边框纪律**：禁用顶部 3–4 格独立 KPI 卡、禁用满屏浅底彩色胶囊（≤ 6 个）、**严禁边框线嵌套**、**禁止圆角警示竖线**、**禁止 AI 模糊彩虹光斑**；靠**三阶表面景深**、**半透明描边环 + 多层柔影**、按钮微高光与大标题负字距拉开真实质感。
-- **构图、交互与微动效**：参照 `hallmark` 定主视觉节奏；参照 `ui-ux-design` 补齐默认/悬停/聚焦/选中/禁用/空/加载/错误态、键盘导航与 ARIA；参照 `content/motion/` 为组件加入克制顺滑的过渡微动效（150–260ms，不阻碍正常体验）。
+- **构图、交互与微动效**：参照 `hallmark` 定主视觉节奏；参照 `ui-ux-design` 补齐默认/悬停/聚焦/选中/禁用/空/加载/错误态、键盘导航与 ARIA；**原生表单控件禁止裸奔浏览器默认样式**（`<select>` 自定义 SVG 箭头与 `appearance: none`、`<input type="checkbox">` 自定义 `16×16px` `4px` 圆角勾选框、`<input type="file">` 改为可点击虚线上传区、只读复制框内嵌图标按钮）。动效必须按 `content/motion/ui-specs--motion-implementation.md` 落地具体配方，禁止只加一个全局 `fade-in` 敷衍：
+  - 浮层（Modal / Popover / Toast）必须具备**对称入场与退场**（进 `200–250ms`、出 `150ms`，禁止直接 `display: none` 硬切）；
+  - 复制动作使用 `icon-swap`（`200ms` 图标切为打勾）、成功提交/授权完成使用 `success-check`（`550ms` SVG 勾线动画）、报错使用 `error-state-shake`（`6px` 短脉冲水平抖动）、视图切换使用 `page-side-by-side`（`200ms` `8px` 微位移）。
 - **质感打磨**：参照 `impeccable`（`craft-floor`）与 `interfaces` 做视觉减法与细节打磨，确保数字列 `tabular-nums` 右对齐、实体视觉锚有真实质感。
 
 ## 4. 四项硬门禁验收（缺一项禁止交付）
-交付前必须用无头浏览器实测以下 4 项，并在最终汇报中列出实测结果（未实测严禁写“通过”）：
+交付前必须用无头浏览器实测以下 4 项（若未安装 `playwright`，可直接用 Node 内置 `WebSocket` + 本机 Chrome/Chromium CDP 驱动截屏与断言，**禁止以缺少 Playwright 为由跳过真机看图**），并在最终汇报中列出实测结果（未实测严禁写“通过”）：
 1. **外壳与结构核对**：自证页面外壳严格来自第 1 步选定的 `Product Layout`（工作台为左栏队列/导航 + 右侧工作区），未偷懒套用“52px 顶栏 + 平铺功能 Tab”通用壳。
 2. **全状态真实切换校验**：在 DOM/交互中实际触发并检查过 `disabled`（禁用态）、`empty`（空态）与 `error`（错误态）的视觉一致性与对比度。
 3. **五档视口零溢出实测**：在 **`1440×900`、`1280×800`、`768×1024`、`375×812`、`320×568`** 五档下实测 `scrollWidth <= innerWidth`；`1280×800` 截取实景图、`375×812` 首屏至少露出 **4–6 行主队列/主表**且无控件截断。

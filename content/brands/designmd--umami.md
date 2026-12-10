@@ -80,18 +80,6 @@ Umami v3.5.0（基于 Zen UI + Tailwind v4）是一套**极简高对比、1px �
 
 ---
 
-## v3 控制台壳层与数据看板实测（1440×900，2026-12-09）
-
-> 实测来源：`https://cloud.umami.is` 与 `https://umami.hey-yx.com`（Next.js + Tailwind v4 + `@umami/react-zen`）。
-
-- **整体骨架拓扑**：
-  - **左侧悬浮圆角侧边栏**：`240px` 宽，四周外边距 `8px`（`m-2`），白底 `--zen-surface`（`#ffffff`）+ `1px solid #d4d4d4` 边框 + `6px` 圆角（`--zen-radius: 0.375rem`），悬浮在 `--zen-surface-raised`（`#fafafa`）画布上；导航项高 `36px`（`min-h-9`），激活态 `bg-surface-sunken`（`#f5f5f5`）。Settings 独立页切换为 `260px` 左侧导航（容器 `max-width: 1000px`）。
-  - **无通栏顶栏的主工作区**：左上角浮放团队/站点下拉按钮（`36px` 高），主内容居中容器 `max-width: 1320px`，页头 `py-6 mb-6 border-b border-edge`（`h2` 桌面端 `30px` / 行高 `36px`）。
-- **看板组件密度**：
-  - **扁平无阴影卡片**：`bg-surface border border-edge rounded-[6px] px-6 py-6`（无外阴影）。
-  - **5 列联排 KPI 指标卡**：`grid-template-columns: repeat(auto-fit, minmax(160px, 1fr))`，单元格以内部 `1px` 边框分隔，数字 `36px` bold + 涨跌状态胶囊。
-  - **主柱状图与分析表格**：`1071×400` Canvas 双色柱状图（访客 `#3080ff` + 浏览量浅蓝）+ 带 Tab 切换的拆解卡片（路径/来源/环境/位置/流量热力图）。
-
 ## 间距与圆角（Spacing & Radii）
 
 | Token / 属性 | 数值 | 用途 |
