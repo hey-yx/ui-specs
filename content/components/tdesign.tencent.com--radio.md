@@ -6,7 +6,7 @@ tag: "规范"
 fetched: 2026-11-09
 status: full
 id: components-tdesign-radio
-publisher: "腾讯"
+publisher: "TDesign"
 ---
 
 # TDesign · Radio 单选框

@@ -21,6 +21,17 @@ ARIA layered onto generic markup adds errors rather than removing them. Before a
 
 **Site navigation is not an ARIA menu.** A `<nav>` containing a list of links outperforms `role="menu"`, which exists for application menus and brings a keyboard contract users don't expect on a website.
 
+## Popover panels and submenus
+
+A panel opened from a trigger is a small page of its own; most failures are layout and event plumbing, not ARIA.
+
+- **A nested trigger must be exempt from the panel's own close handler.** A common pattern closes a `<details>` popover on any `button` click inside it. A submenu trigger is a button, so the whole panel closes before the submenu opens — add its selector to the exemption list next to the other menu triggers, not special-cased inside the submenu.
+- **Expand submenus inline, not absolutely.** In a popover around 13rem wide, an absolutely positioned submenu covers the rows below it. `position: static` with `display: none` → `display: grid` on the open state pushes them down and keeps the panel height honest.
+- **Rows share one grid:** 34–36px height, 16px icon column, 10px gap, chevron or current value on the right. A row with no icon needs a transparent 16px spacer so every label starts in the same column; a text-only action row without that slot reads as stray copy.
+- **Selection uses a radio dot, not color alone.** A 12px ring with a 6px filled centre on `aria-checked="true"`, plus the checked background, so the state survives a glance.
+- **A panel with its own surface must not inherit page text tint.** If the page tints text for a wallpaper, skip elements inside the popover when applying it, or light text lands on the light panel.
+- **Overlays usually render outside the page wrapper.** A rule scoped under a page container (`[data-page] .field`) never reaches a drawer or dialog portaled to body level, so it silently does nothing. Scope overlay styles to the overlay's own attribute or the root instead of the page wrapper.
+
 ## List and search surfaces
 
 Contracts for the surfaces that sit around a collection. These are behavior rules, not ARIA — most of them are what goes wrong once real data and real selection arrive.
@@ -129,3 +140,4 @@ Where focus lands depends on the dialog, and a single rule gets it wrong somewhe
 - **Symptom:** A shared link applies a filter the screen doesn't show, and the user can't clear it. **Cause:** The URL accepts a parameter the chip row doesn't render. **Fix:** Drive URL parsing and chip rendering from the same table.
 - **Symptom:** Clicks on captions and links under an image overlay do nothing, yet the test passes. **Cause:** A full-frame layer catches every click, and `element.click()` skips hit-testing. **Fix:** `pointer-events: none` on the layer, and test with `document.elementFromPoint` at the coordinate.
 - **Symptom:** A dashboard's cards vary wildly in height, many of them mostly padding. **Cause:** Each source decided how many rows to return. **Fix:** The shell caps the rows.
+- **Symptom:** An element with `hidden` still renders. **Cause:** It also carries a utility display class (`.grid`, `.flex`), which ties or outranks the UA `[hidden]` rule. **Fix:** Add `[hidden] { display: none }` at equal-or-higher specificity, or toggle a dedicated state class instead of the attribute.

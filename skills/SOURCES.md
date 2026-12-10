@@ -17,7 +17,7 @@
 
 ## 项目内补丁
 
-- `skills/hallmark/SKILL.md` 与 `skills/ui-ux-design/SKILL.md` 的 frontmatter 版本改为项目内 `0.1`，Hallmark 的 stamp 模板同步改成 `v0.1`；上游版本只记在本表与 `manifest.json`。
+- `skills/hallmark/SKILL.md` 的 frontmatter 版本改为项目内 `0.1`，Hallmark 的 stamp 模板同步改成 `v0.1`；`skills/ui-ux-design/SKILL.md` 在同步上游 3.0.0 内容后升到项目内 `0.2`；上游版本只记在本表与 `manifest.json`。
 - `skills/ui-ux-design/references/EVAL.md` 里的 v2.0.0 是上游评分历史，不是项目版本，保留原样。
 
 ## 为什么没有照片

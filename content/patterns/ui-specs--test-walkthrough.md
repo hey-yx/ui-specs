@@ -27,13 +27,13 @@ publisher: "UISpecs 本库原创"
 
 - 页面清单：每一页、每个视图、每步流程、弹窗和抽屉、tab 切换后露出的内容都算页。宽度从手机窄屏到桌面逐档走，查横向溢出；本库测试批次用 320 / 375 / 768 / 1280 四档，再按该站数值文章的断点逐个边界量一次。
 - 交互元素清单：按钮、链接、输入框、下拉、开关、拖拽、滚动触发的每个控件都列上，逐个真点真操作，记录操作前后的实际数字、状态和文案。
-- 显示状态清单：默认、悬停、按下、焦点、禁用、加载、空、错误、成功、内容超长截断，每个适用状态都要真实出现过一次再检查。各状态的取法见 `content/patterns/carbon--disabled-states.md`、`content/patterns/primer--loading.md`、`content/patterns/primer--empty-states.md`、`content/patterns/carbon--overflow-content.md`。
+- 显示状态清单：默认、悬停、按下、焦点、禁用、加载、空、错误、成功、内容超长截断，每个适用状态都要真实出现过一次再检查。各状态的取法见 `content/patterns/carbon--disabled-states.md`、`content/patterns/carbon--loading-pattern.md`、`content/patterns/primer--empty-states.md`、`content/patterns/carbon--overflow-content.md`。
 
 ## 反馈的四个目标
 
-- 可感知：操作当帧就有视觉响应，结果变化落在用户眼下的位置；变化落在视野外时补一条提示（`content/patterns/primer--saving.md`）。
-- 及时：微反馈约 100ms 就有「即时」的感觉，一般 100 到 400ms 合适（`content/motion/nngroup.com--animation-duration.md`）。需要等待的过程按等待时长分档给状态：不到 1 秒不显示加载态，1 到 3 秒用不定量加载态，3 秒以上用定量进度，超过 10 秒转后台任务，别堵住其他操作（`content/patterns/primer--loading.md`）。
-- 真实：反馈反映实际结果。成功才说成功，失败保留用户输入并说明原因（`content/patterns/primer--saving.md`）；界面数字跟着数据联动，不拿假数字糊弄走查。
+- 可感知：操作当帧就有视觉响应，结果变化落在用户眼下的位置；变化落在视野外时补一条提示（`content/patterns/carbon--notification-pattern.md`）。
+- 及时：微反馈约 100ms 就有「即时」的感觉，一般 100 到 400ms 合适（`content/motion/nngroup.com--animation-duration.md`）。需要等待的过程按等待时长分档给状态：不到 1 秒不显示加载态，1 到 3 秒用不定量加载态，3 秒以上用定量进度，超过 10 秒转后台任务，别堵住其他操作（`content/patterns/carbon--loading-pattern.md`）。
+- 真实：反馈反映实际结果。成功才说成功，失败保留用户输入并说明原因（`content/patterns/developer.apple.com--feedback.md`）；界面数字跟着数据联动，不拿假数字糊弄走查。
 - 可行动：失败反馈指出哪里错、怎么改；空态给出下一步能做什么（`content/patterns/primer--empty-states.md`）。
 
 ## 通过标准

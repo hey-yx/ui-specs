@@ -2,6 +2,9 @@
 import { getCollection, render } from 'astro:content'
 import Base from '../../../layouts/Base.astro'
 import FootLine from '../../../components/FootLine.astro'
+import LayoutDiagram from '../../../components/LayoutDiagram.astro'
+import { LAYOUT_PRESETS } from '../../../data/layout-presets'
+import { SELECT_SHOTS } from '../../../data/select-shots'
 import { buildModel, specPath } from '../../../lib/model'
 import { canonicalUrl, siteRoot, withBase } from '../../../lib/url'
 
@@ -43,34 +46,124 @@ const jsonLd = {
   },
   citation: spec.data.source,
 }
+
+const sourceHost = (() => {
+  try {
+    return new URL(spec.data.source).hostname.replace(/^www\./, '')
+  } catch {
+    return spec.data.source
+  }
+})()
+const stem = spec.data.file.replace(/^[^/]+\//, '').replace(/\.md$/, '')
+const layoutPreset = spec.data.section === 'layouts' ? LAYOUT_PRESETS.find((p) => p.id === stem) : undefined
+const brandShotMap: Record<string, string> = {
+  'designmd--umami': 'project-umami',
+  'designmd--linear.app': 'project-linear-dark',
+  'designmd--vercel': 'project-vercel-mono',
+  'designmd--ibm': 'project-carbon',
+}
+const brandShot = spec.data.section === 'brands' && brandShotMap[stem] ? SELECT_SHOTS[brandShotMap[stem]] : undefined
 ---
 
 <Base title={`${spec.data.title} · UISpecs`} description={description} path={path} jsonLd={jsonLd}>
   <div class="page">
     <article id="main" class="article-page">
-      <header class="doc-head">
-        <h1 class="doc-title">{spec.data.title}</h1>
-        <div class="doc-meta">
-          <span>{spec.data.publisher}</span>
-          <span>{spec.data.chars >= 10000 ? Math.round(spec.data.chars / 1000) + 'k 字' : spec.data.chars + ' 字'}</span>
-          {spec.data.status === 'partial' && <span>取值快照</span>}
-        </div>
-      </header>
+          <header class="doc-head">
+            <h1 class="doc-title">{spec.data.title}</h1>
+            <div class="doc-meta">
+              <span>{spec.data.publisher}</span>
+              <span>{spec.data.chars >= 10000 ? Math.round(spec.data.chars / 1000) + 'k 字' : spec.data.chars + ' 字'}</span>
+              {spec.data.status === 'partial' && <span>取值快照</span>}
+              {spec.data.source && (
+                <span>
+                  {spec.data.section === 'brands' ? '官网地址：' : '来源：'}
+                  <a href={spec.data.source} rel="nofollow noopener" target="_blank">{sourceHost} ↗</a>
+                </span>
+              )}
+            </div>
+          </header>
 
-      <Content />
+          {
+            brandShot && (
+              <figure class="layout-figure">
+                <div class="layout-figure-frame">
+                  <img src={brandShot.src} alt={brandShot.caption} style="width:100%;height:auto;display:block;border-radius:4px;" />
+                </div>
+                <figcaption class="layout-figure-cap">
+                  <span>{brandShot.caption}</span>
+                  <a href={spec.data.source} rel="nofollow noopener" target="_blank">访问官网 ↗</a>
+                </figcaption>
+              </figure>
+            )
+          }
 
-      <p class="doc-source">
-        来源：<a href={spec.data.source} rel="nofollow noopener">{spec.data.source}</a>
-        · <a href={withBase(`/md/${spec.data.file}`)}>原文 Markdown</a>
-        · <a href={withBase(`/api/${spec.data.file.replace(/\.md$/, '.json')}`)}>JSON</a>
-        · 采集于 {spec.data.fetched}
-      </p>
-    </article>
+          {
+            layoutPreset && (
+              <figure class="layout-figure">
+                <div class="layout-figure-frame">
+                  <LayoutDiagram id={layoutPreset.id} />
+                </div>
+                <figcaption class="layout-figure-cap">
+                  <span>适用：{layoutPreset.fit}</span>
+                  <a href={withBase(`/s/layouts/#preset=${layoutPreset.id}`)}>在交互工作台预览 →</a>
+                </figcaption>
+              </figure>
+            )
+          }
 
-    <FootLine>
-      <span>UI 设计规范指南</span>
-      <span class="sep" aria-hidden="true">·</span>
-      <span><b>{model.total}</b> 篇内容</span>
-    </FootLine>
-  </div>
+          <div class="doc-body">
+            <Content />
+          </div>
+
+          <p class="doc-source">
+            <a href={withBase(`/md/${spec.data.file}`)}>原文 Markdown</a>
+            · <a href={withBase(`/api/${spec.data.file.replace(/\.md$/, '.json')}`)}>JSON</a>
+            · 采集于 {spec.data.fetched}
+          </p>
+        </article>
+
+        <FootLine>
+          <span>UI 设计规范指南</span>
+          <span class="sep" aria-hidden="true">·</span>
+          <span><b>{model.total}</b> 篇内容</span>
+        </FootLine>
+      </div>
+
+  <style>
+    .layout-figure {
+      margin: 0 0 var(--space-6);
+      border: 1px solid var(--line);
+      border-radius: var(--radius-md);
+      background: var(--sheet);
+      overflow: hidden;
+    }
+
+    .layout-figure-frame {
+      padding: var(--space-4);
+      background: var(--sheet-2);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .layout-figure-cap {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: var(--space-2);
+      padding: var(--space-3) var(--space-4);
+      font-size: var(--text-xs);
+      color: var(--muted);
+    }
+
+    .layout-figure-cap a {
+      color: var(--accent-deep);
+      font-weight: 500;
+      text-decoration: none;
+      white-space: nowrap;
+    }
+
+    .layout-figure-cap a:hover {
+      text-decoration: underline;
+    }
+  </style>
 </Base>

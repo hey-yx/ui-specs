@@ -16,9 +16,11 @@ export interface Props {
   jsonLd?: Record<string, unknown>
   /** 是否隐藏搜索索引（文章页不需要重复索引） */
   noindex?: boolean
+  /** 页面壳模式：landing 无左右侧栏；docs 带分区导航与右侧目录 */
+  layout?: 'docs' | 'landing'
 }
 
-const { title, description, path, jsonLd, noindex = false } = Astro.props
+const { title, description, path, jsonLd, noindex = false, layout = 'docs' } = Astro.props
 // 常驻左栏：18 个分区与篇数从内容集合算，不写死；当前分区按 URL 判定（分区页 /s/、文章页 /a/）
 const specs = await getCollection('specs')
 const model = buildModel(specs)
@@ -66,11 +68,19 @@ const canonical = path ? canonicalUrl(path, Astro.site) : undefined
     <a class="skip-link" href="#main">跳到正文</a>
     <header class="nav">
       <div class="nav-inner">
-        <a class="brand" href={withBase('/')}>UISpecs</a>
+        <a class="brand" href={withBase('/')}>
+          <svg class="brand-mark" width="20" height="20" viewBox="0 0 20 20" fill="none" aria-hidden="true">
+            <rect x="1.5" y="1.5" width="7" height="7" rx="1.5" fill="currentColor" />
+            <rect x="11.5" y="1.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5" />
+            <rect x="1.5" y="11.5" width="7" height="7" rx="1.5" stroke="currentColor" stroke-width="1.5" />
+            <rect x="11.5" y="11.5" width="7" height="7" rx="1.5" fill="#0070f3" />
+          </svg>
+          <span>UISpecs</span>
+          <span class="brand-sub">界面规范库</span>
+        </a>
         <HeaderSearch />
         <nav class="nav-right" aria-label="页面导航">
-          <a class="mapLink" href={withBase('/examples/')}>案例</a>
-          <a class="mapLink" href={withBase('/briefs/')}>需求</a>
+          <a class="mapLink" href={withBase('/s/layouts/')}>布局</a>
           <a class="mapLink" href={withBase('/starmap/')}>地图</a>
           <a
             class="ghLink"
@@ -112,38 +122,54 @@ const canonical = path ? canonicalUrl(path, Astro.site) : undefined
     <Toc />
     <Search />
 
-    <div class="shell">
-      <aside class="side" aria-label="分区导航">
-        <div class="side-group">
-          <p class="side-label">分区</p>
-          <ul class="side-list">
-            {
-              model.sections.map((section) => (
-                <li>
-                  <a
-                    href={withBase(`/s/${section.key}/`)}
-                    aria-current={currentSection === section.key ? 'page' : undefined}
-                  >
-                    <span class="side-name">{section.title}</span>
-                    <span class="side-n">{section.items.length} 篇</span>
-                  </a>
-                </li>
-              ))
-            }
-          </ul>
+    {
+      layout === 'landing' ? (
+        <div class="shell landing-shell">
+          <slot />
         </div>
-      </aside>
+      ) : (
+        <div class="shell has-side">
+          <aside class="side" aria-label="设计路径与分区导航">
+            {[
+              { label: '01 定骨架与 Brand', keys: ['layouts', 'brands', 'tokens', 'howto', 'bento'] },
+              { label: '02 查视觉与标准', keys: ['color', 'type', 'icons', 'layout', 'motion', 'standards'] },
+              { label: '03 查组件与模式', keys: ['components', 'patterns', 'dataviz', 'markdown'] },
+              { label: '04 验收与案例', keys: ['a11y', 'principles', 'cases'] },
+            ].map((group) => (
+              <div class="side-group">
+                <p class="side-label">{group.label}</p>
+                <ul class="side-list">
+                  {group.keys
+                    .map((k) => model.bySection.get(k))
+                    .filter((s): s is NonNullable<typeof s> => Boolean(s))
+                    .map((section) => (
+                      <li>
+                        <a
+                          href={withBase(`/s/${section.key}/`)}
+                          aria-current={currentSection === section.key ? 'page' : undefined}
+                        >
+                          <span class="side-name">{section.title}</span>
+                          <span class="side-n">{section.items.length}</span>
+                        </a>
+                      </li>
+                    ))}
+                </ul>
+              </div>
+            ))}
+          </aside>
 
-      <div class="shell-main">
-        <slot />
-      </div>
+          <div class="shell-main">
+            <slot />
+          </div>
 
-      <nav class="toc-rail" id="toc-rail" aria-label="本页目录" hidden></nav>
-    </div>
+          <nav class="toc-rail" id="toc-rail" aria-label="本页目录" hidden></nav>
+        </div>
+      )
+    }
 
     <script>
 
-      // header 滚动动效：离开顶部后整条变玻璃层。
+      // header 滚动动效：离开顶部后整条变实体层。
       // 搜索框展开只看滚动距离，不看方向：越过 EXPAND_AT 展开，回到 COLLAPSE_AT 以下才收起。
       // 两个阈值之间的区间保持当前状态，滚轮小幅来回不会让搜索框在折叠/展开之间抖动。
       const nav = document.querySelector('.nav') as HTMLElement | null

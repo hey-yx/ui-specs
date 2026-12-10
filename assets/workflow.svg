@@ -1,17 +1,17 @@
 <svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 960 464" font-family="-apple-system, BlinkMacSystemFont, 'Segoe UI', 'PingFang SC', 'Hiragino Sans GB', 'Microsoft YaHei', sans-serif">
   <rect width="960" height="464" rx="8" fill="#ffffff" stroke="#dddddd" stroke-width="1.5"/>
   <text x="32" y="38" font-size="18" font-weight="700" fill="#161616">UISpecs · AI 做页面的 6 步执行流程</text>
-  <text x="32" y="60" font-size="13" fill="#525866">先定官方体系，再取原文数值与 skill 协同出稿，最后实测复审；推荐搭配 Gemini 4 Hydrogen Medium 执行</text>
+  <text x="32" y="60" font-size="13" fill="#525866">一句话大白话自动补全规格，Product Layout × 全库 Brand 单源取数，协同 6 个 Skill 去 AI Slop 味并真机看图验收</text>
 
   <!-- Step 1 -->
   <rect x="32" y="84" width="276" height="146" rx="6" fill="#fafbfd" stroke="#dddddd" stroke-width="1.5"/>
   <circle cx="58" cy="112" r="13" fill="#0052d9"/>
   <text x="58" y="117" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">1</text>
-  <text x="80" y="117" font-size="14.5" font-weight="700" fill="#161616">拉包与定语境</text>
+  <text x="80" y="117" font-size="14.5" font-weight="700" fill="#161616">定 Product Layout × Brand</text>
   <rect x="48" y="134" width="244" height="82" rx="4" fill="#f4f4f4" stroke="#e8e8e8"/>
-  <text x="60" y="156" font-size="12" fill="#525866">• 写清产品、用户与核心任务</text>
-  <text x="60" y="176" font-size="12" fill="#525866">• 从 7 套官方体系中定唯一一套</text>
-  <text x="60" y="198" font-size="12" font-weight="600" fill="#0052d9">→ 读取该体系核心 token 原文</text>
+  <text x="60" y="156" font-size="12" fill="#525866">• 一句话需求自动补全 8–12 条数据</text>
+  <text x="60" y="176" font-size="12" fill="#525866">• 自动拍板 1 个产品专属实体视觉锚</text>
+  <text x="60" y="198" font-size="12" font-weight="600" fill="#0052d9">→ 9 套布局定骨架 × 全库 Brand 锁 Token</text>
 
   <!-- Arrow 1 -> 2 -->
   <line x1="312" y1="157" x2="338" y2="157" stroke="#0052d9" stroke-width="2.5"/>
@@ -21,11 +21,11 @@
   <rect x="352" y="84" width="276" height="146" rx="6" fill="#fafbfd" stroke="#dddddd" stroke-width="1.5"/>
   <circle cx="378" cy="112" r="13" fill="#0052d9"/>
   <text x="378" y="117" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">2</text>
-  <text x="400" y="117" font-size="14.5" font-weight="700" fill="#161616">定方向与选必读点</text>
+  <text x="400" y="117" font-size="14.5" font-weight="700" fill="#161616">读原文与动效指导</text>
   <rect x="368" y="134" width="244" height="82" rx="4" fill="#f4f4f4" stroke="#e8e8e8"/>
-  <text x="380" y="156" font-size="12" fill="#525866">• 按场景拉取必读设计点与自测题</text>
-  <text x="380" y="176" font-size="12" fill="#525866">• 精读方法篇与所选体系文章</text>
-  <text x="380" y="198" font-size="12" font-weight="600" fill="#0052d9">→ 跳过未选中体系，避免串味</text>
+  <text x="380" y="156" font-size="12" fill="#525866">• 读选中行品牌卡、tokens 与表面语法</text>
+  <text x="380" y="176" font-size="12" fill="#525866">• 读 patterns / a11y 与 motion 微动效</text>
+  <text x="380" y="198" font-size="12" font-weight="600" fill="#0052d9">→ 数值锁定唯一选型，绝不跨源拼值</text>
 
   <!-- Arrow 2 -> 3 -->
   <line x1="632" y1="157" x2="658" y2="157" stroke="#0052d9" stroke-width="2.5"/>
@@ -35,11 +35,11 @@
   <rect x="672" y="84" width="256" height="146" rx="6" fill="#fafbfd" stroke="#dddddd" stroke-width="1.5"/>
   <circle cx="698" cy="112" r="13" fill="#0052d9"/>
   <text x="698" y="117" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">3</text>
-  <text x="720" y="117" font-size="14.5" font-weight="700" fill="#161616">定版式与结构比选</text>
+  <text x="720" y="117" font-size="14.5" font-weight="700" fill="#161616">定契约与反模板铁律</text>
   <rect x="688" y="134" width="224" height="82" rx="4" fill="#f4f4f4" stroke="#e8e8e8"/>
-  <text x="700" y="156" font-size="12" fill="#525866">• 用 hallmark 选页头、页脚与底色</text>
-  <text x="700" y="176" font-size="12" fill="#525866">• 首屏直出核心区，低频项收起</text>
-  <text x="700" y="198" font-size="12" font-weight="600" fill="#006c45">→ 先比选 2–3 套骨架再写代码</text>
+  <text x="700" y="156" font-size="12" fill="#525866">• 六型选一，1280×800 首屏露全核心</text>
+  <text x="700" y="176" font-size="12" fill="#525866">• 禁用 KPI 卡墙、满屏胶囊与多层边框</text>
+  <text x="700" y="198" font-size="12" font-weight="600" fill="#006c45">→ 三阶表面景深 + 描边环 + 实体锚</text>
 
   <!-- Row 1 -> Row 2 connector -->
   <path d="M 800 230 L 800 248 L 170 248 L 170 256" fill="none" stroke="#0052d9" stroke-width="2"/>
@@ -49,11 +49,11 @@
   <rect x="32" y="266" width="276" height="146" rx="6" fill="#fafbfd" stroke="#dddddd" stroke-width="1.5"/>
   <circle cx="58" cy="294" r="13" fill="#0052d9"/>
   <text x="58" y="299" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">4</text>
-  <text x="80" y="299" font-size="14.5" font-weight="700" fill="#161616">原文取数与落稿</text>
+  <text x="80" y="299" font-size="14.5" font-weight="700" fill="#161616">Tokens 取值与落稿</text>
   <rect x="48" y="316" width="244" height="82" rx="4" fill="#f4f4f4" stroke="#e8e8e8"/>
-  <text x="60" y="338" font-size="12" fill="#525866">• 字号、色值、间距全从原文取</text>
-  <text x="60" y="358" font-size="12" fill="#525866">• 用 ui-ux-design 写入四态与 ARIA</text>
-  <text x="60" y="380" font-size="12" font-weight="600" fill="#006c45">→ 组件不写裸值，去 AI Slop 味</text>
+  <text x="60" y="338" font-size="12" fill="#525866">• :root 九变量取数，不写裸色值</text>
+  <text x="60" y="358" font-size="12" fill="#525866">• 补齐四态、ARIA 与 150–260ms 微动效</text>
+  <text x="60" y="380" font-size="12" font-weight="600" fill="#006c45">→ 几何 SVG 头像，禁圆角警示竖线</text>
 
   <!-- Arrow 4 -> 5 -->
   <line x1="312" y1="339" x2="338" y2="339" stroke="#0052d9" stroke-width="2.5"/>
@@ -63,11 +63,11 @@
   <rect x="352" y="266" width="276" height="146" rx="6" fill="#fafbfd" stroke="#dddddd" stroke-width="1.5"/>
   <circle cx="378" cy="294" r="13" fill="#0052d9"/>
   <text x="378" y="299" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">5</text>
-  <text x="400" y="299" font-size="14.5" font-weight="700" fill="#161616">多端实测与三重复审</text>
+  <text x="400" y="299" font-size="14.5" font-weight="700" fill="#161616">真机看图与质感终检</text>
   <rect x="368" y="316" width="244" height="82" rx="4" fill="#f4f4f4" stroke="#e8e8e8"/>
-  <text x="380" y="338" font-size="12" fill="#525866">• 实测 4 档视口、对比度与键盘</text>
-  <text x="380" y="358" font-size="12" fill="#525866">• 过 hallmark/interfaces/impeccable</text>
-  <text x="380" y="380" font-size="12" font-weight="600" fill="#954500">→ 去 logo 与主色后仍能认出产品</text>
+  <text x="380" y="338" font-size="12" fill="#525866">• 截取 1280×800 与 375×812 实景图</text>
+  <text x="380" y="358" font-size="12" fill="#525866">• 查溢出、对比度 ≥ 4.5:1 与触控尺寸</text>
+  <text x="380" y="380" font-size="12" font-weight="600" fill="#954500">→ 像干瘪素线框或信息墙即自检重写</text>
 
   <!-- Arrow 5 -> 6 -->
   <line x1="632" y1="339" x2="658" y2="339" stroke="#0052d9" stroke-width="2.5"/>
@@ -77,15 +77,15 @@
   <rect x="672" y="266" width="256" height="146" rx="6" fill="#f2f3ff" stroke="#0052d9" stroke-width="1.5"/>
   <circle cx="698" cy="294" r="13" fill="#0052d9"/>
   <text x="698" y="299" font-size="12.5" font-weight="700" fill="#ffffff" text-anchor="middle">6</text>
-  <text x="720" y="299" font-size="14.5" font-weight="700" fill="#161616">实操回炉与定稿交付</text>
+  <text x="720" y="299" font-size="14.5" font-weight="700" fill="#161616">实操交互与定稿交付</text>
   <rect x="688" y="316" width="224" height="82" rx="4" fill="#ffffff" stroke="#c8d6f5"/>
-  <text x="700" y="338" font-size="12" fill="#525866">• 逐个实操主流程交互并复测</text>
-  <text x="700" y="358" font-size="12" fill="#525866">• 附选型、外壳与实测验收清单</text>
-  <text x="700" y="380" font-size="12" font-weight="600" fill="#0052d9">→ 交付可运行代码，绝不虚报全过</text>
+  <text x="700" y="338" font-size="12" fill="#525866">• 逐个实操主流程与键盘 Tab / Enter</text>
+  <text x="700" y="358" font-size="12" fill="#525866">• 直接交付可运行代码与极简说明</text>
+  <text x="700" y="380" font-size="12" font-weight="600" fill="#0052d9">→ 不写繁琐考评台账，只看真机结果</text>
 
   <!-- Loopback arrow -->
   <path d="M 800 412 L 800 440 L 170 440 L 170 422" fill="none" stroke="#6f7686" stroke-width="1.8" stroke-dasharray="5 4"/>
   <polygon points="165,422 170,412 175,422" fill="#6f7686"/>
-  <rect x="336" y="427" width="288" height="24" rx="12" fill="#f4f4f4" stroke="#dddddd"/>
-  <text x="480" y="443" font-size="11.5" font-weight="600" fill="#525866" text-anchor="middle">复审不达标或交互异常 → 回到第 4 步回炉重修</text>
+  <rect x="318" y="427" width="324" height="24" rx="12" fill="#f4f4f4" stroke="#dddddd"/>
+  <text x="480" y="443" font-size="11.5" font-weight="600" fill="#525866" text-anchor="middle">真机看图不达标或像素线框 → 回到第 4 步减法重修</text>
 </svg>

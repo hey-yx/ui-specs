@@ -3,6 +3,32 @@
   "versioning": "项目内版本统一 0.x，不跟随上游大版本；上游版本见 skills/SOURCES.md。",
   "skills": [
     {
+      "name": "uispecs",
+      "version": "0.1",
+      "upstream_version": "local",
+      "layer": "entry",
+      "path": "uispecs",
+      "source": "local",
+      "license": "MIT",
+      "role": "外部项目总入口：自动补全规格、Product Layout × Brand 定型、拿 Token、真机看图打磨",
+      "requires": [
+        "SKILL.md"
+      ]
+    },
+    {
+      "name": "anti-ai-slop",
+      "version": "0.1",
+      "upstream_version": "local",
+      "layer": "guard",
+      "path": "anti-ai-slop",
+      "source": "local",
+      "license": "MIT",
+      "role": "硬红线：按内容定骨架、禁用 KPI 卡墙/满屏胶囊/卡套卡、反对素线框、双视口首屏约束",
+      "requires": [
+        "SKILL.md"
+      ]
+    },
+    {
       "name": "hallmark",
       "version": "0.1",
       "upstream_version": "2.0.0",
@@ -27,7 +53,7 @@
     },
     {
       "name": "ui-ux-design",
-      "version": "0.1",
+      "version": "0.2",
       "upstream_version": "3.0.0",
       "layer": "generate",
       "path": "ui-ux-design",

@@ -261,3 +261,11 @@ The brand uses surface-contrast and hairline borders for elevation; soft drop-sh
 - Don't use generous pill CTAs. The brand's button radius is 3-4 px, almost rectangular.
 - Don't replace the warm dark canvas with neutral gray or pure black. The warmth IS the brand.
 - Don't drop a soft drop-shadow on cards. Hairlines + surface contrast carry elevation.
+
+## Responsive Behavior
+
+| Name | Width | Key Changes |
+|---|---|---|
+| Mobile | < 768px | Hero stacks; 1-up grids; nav hamburger. |
+| Tablet | 768–1023px | 2-up grids. |
+| Desktop | ≥ 1024px | Full hero split; 3-up download tiles. |

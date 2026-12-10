@@ -3,8 +3,11 @@ import { getCollection } from 'astro:content'
 import Base from '../../../layouts/Base.astro'
 import FootLine from '../../../components/FootLine.astro'
 import ItemRow from '../../../components/ItemRow.astro'
+import LayoutDiagram from '../../../components/LayoutDiagram.astro'
+import { LAYOUT_PRESETS } from '../../../data/layout-presets'
+import { buildBrandsIndex, LAYOUT_LABELS } from '../../../lib/brands-index'
 import { buildModel, SECTIONS } from '../../../lib/model'
-import { canonicalUrl } from '../../../lib/url'
+import { canonicalUrl, siteRoot, withBase } from '../../../lib/url'
 
 export function getStaticPaths() {
   return SECTIONS.map((s) => ({ params: { section: s.key } }))
@@ -15,6 +18,18 @@ const specs = await getCollection('specs')
 const model = buildModel(specs)
 const section = model.bySection.get(sectionKey!)
 if (!section) throw new Error(`未知分区：${sectionKey}`)
+
+const isLayouts = section.key === 'layouts'
+const isBrands = section.key === 'brands'
+const initialPreset = LAYOUT_PRESETS[0]
+const brandEntries = isBrands ? buildBrandsIndex(specs, siteRoot(Astro.site)) : []
+const layoutFilterEntries = isBrands
+  ? Object.entries(LAYOUT_LABELS).map(([key, label]) => ({
+      key,
+      label,
+      count: brandEntries.filter((b) => b.layout_affinity.includes(key)).length,
+    }))
+  : []
 
 const description = `${section.title}：${section.purpose}`
 const path = `/s/${section.key}/`
@@ -41,18 +56,303 @@ const jsonLd = {
         </div>
       </div>
 
+      {
+        isLayouts && initialPreset && (
+          <section class="preset-bench" aria-label="9 套产品布局骨架预设">
+            <div class="preset-head">
+              <div>
+                <h2 class="preset-h2">开箱即用骨架预设</h2>
+                <p class="preset-sub">
+                  纯结构与响应式降级（无硬编码色值），可配合全库任意 Brand 的 `:root` 语义变量使用。
+                </p>
+              </div>
+              <div class="preset-modes" role="tablist" aria-label="视图模式">
+                <button type="button" role="tab" class="pmode" data-mode="preview" aria-selected="true">实时预览</button>
+                <button type="button" role="tab" class="pmode" data-mode="html" aria-selected="false">HTML</button>
+                <button type="button" role="tab" class="pmode" data-mode="css" aria-selected="false">CSS</button>
+                <button type="button" class="pcopy" id="copyPresetBtn">复制当前</button>
+              </div>
+            </div>
+
+            <div class="preset-grid">
+              <div class="preset-list" role="listbox" aria-label="选择产品布局">
+                {LAYOUT_PRESETS.map((p, idx) => (
+                  <button
+                    type="button"
+                    role="option"
+                    class="pitem"
+                    aria-selected={idx === 0 ? 'true' : 'false'}
+                    data-idx={idx}
+                  >
+                    <span class="pnum">{String(idx + 1).padStart(2, '0')}</span>
+                    <span class="pname">{p.name}</span>
+                  </button>
+                ))}
+              </div>
+
+              <div class="preset-stage">
+                <div class="pmeta">
+                  <strong id="pFit">{initialPreset.fit}</strong>
+                </div>
+                <div class="pview" id="pPreviewWrap">
+                  <iframe id="pIframe" title={`${initialPreset.name} 骨架预览`} />
+                </div>
+                <pre class="pcode" id="pCodeWrap" hidden><code id="pCode" /></pre>
+              </div>
+            </div>
+          </section>
+        )
+      }
+
       <section class="sec" aria-label={section.title}>
-        <div>
-          {
-            section.items.map((spec, i) => (
-              <ItemRow
-                spec={spec}
-                sectionTitle={section.title}
-                step={section.step ? i + 1 : undefined}
-              />
-            ))
-          }
-        </div>
+        {
+          isLayouts ? (
+            <>
+              <div class="layout-gallery" aria-label="9 套产品布局 SVG 结构图">
+                {LAYOUT_PRESETS.map((p, idx) => (
+                  <article class="lcard">
+                    <a class="lcard-shot" href={withBase(`/a/layouts/${p.id}/`)} aria-label={`查看 ${p.name} 布局规范`}>
+                      <LayoutDiagram id={p.id} />
+                    </a>
+                    <div class="lcard-body">
+                      <div class="lcard-head">
+                        <span class="lcard-num">{String(idx + 1).padStart(2, '0')}</span>
+                        <h3 class="lcard-title">
+                          <a href={withBase(`/a/layouts/${p.id}/`)}>{p.name}</a>
+                        </h3>
+                      </div>
+                      <p class="lcard-fit">{p.fit}</p>
+                      <div class="lcard-foot">
+                        <button type="button" class="lcard-btn" data-preset-idx={idx}>
+                          在工作台预览
+                        </button>
+                        <a class="lcard-link" href={withBase(`/a/layouts/${p.id}/`)}>
+                          查看规范 →
+                        </a>
+                      </div>
+                    </div>
+                  </article>
+                ))}
+              </div>
+              <div class="layout-picker-box">
+                <div class="layout-picker-head">
+                  <h3>Layout × 常见搭配 Brand 速查表</h3>
+                  <a href={withBase('/ai/brands.json')} target="_blank" rel="noopener noreferrer">
+                    全部 89 套 Brand 关系 JSON（/ai/brands.json）↗
+                  </a>
+                </div>
+                <div class="layout-picker-table-wrap">
+                  <table class="layout-picker-table">
+                    <thead>
+                      <tr>
+                        <th>产品形态</th>
+                        <th>产品布局（Layout）</th>
+                        <th>常见搭配 Brand（全库 89 套任选一）</th>
+                      </tr>
+                    </thead>
+                    <tbody>
+                      {[
+                        {
+                          kind: 'AI 对话 / Agent 任务入口 / 检索',
+                          layout: 'product--single-focal-prompt',
+                          layoutName: '单主角居中工作台',
+                          brands: [
+                            { name: 'Claude', stem: 'designmd--claude' },
+                            { name: 'Ollama', stem: 'designmd--ollama' },
+                            { name: 'Linear', stem: 'designmd--linear.app' },
+                            { name: 'Vercel', stem: 'designmd--vercel' },
+                          ],
+                        },
+                        {
+                          kind: '代码/样张/配色/音频参数工作台',
+                          layout: 'product--bottom-dock-workbench',
+                          layoutName: '底部悬浮控制坞工作台',
+                          brands: [
+                            { name: 'Raycast', stem: 'designmd--raycast' },
+                            { name: 'Teenage Engineering', stem: 'designmd--teenage.engineering' },
+                            { name: 'Linear', stem: 'designmd--linear.app' },
+                            { name: 'Vercel', stem: 'designmd--vercel' },
+                          ],
+                        },
+                        {
+                          kind: 'Markdown / Diff / AI 改写对照',
+                          layout: 'product--dual-pane-split-stage',
+                          layoutName: '左右双窗对照舞台',
+                          brands: [
+                            { name: 'Cursor', stem: 'designmd--cursor' },
+                            { name: 'Supabase', stem: 'designmd--supabase' },
+                            { name: 'Vercel', stem: 'designmd--vercel' },
+                            { name: 'Typeless', stem: 'designmd--typeless' },
+                          ],
+                        },
+                        {
+                          kind: '工单分诊 / 权限密钥 / 多目录笔记',
+                          layout: 'product--three-column-triage',
+                          layoutName: '三栏主从分诊台',
+                          brands: [
+                            { name: 'Umami', stem: 'designmd--umami' },
+                            { name: 'Linear', stem: 'designmd--linear.app' },
+                            { name: 'Notion', stem: 'designmd--notion' },
+                            { name: 'IBM Carbon', stem: 'designmd--ibm' },
+                          ],
+                        },
+                        {
+                          kind: 'API 网关监控 / SaaS 指标驾驶舱',
+                          layout: 'product--cockpit-dashboard',
+                          layoutName: '精简驾驶舱仪表盘',
+                          brands: [
+                            { name: 'Umami', stem: 'designmd--umami' },
+                            { name: 'Sentry', stem: 'designmd--sentry' },
+                            { name: 'ClickHouse', stem: 'designmd--clickhouse' },
+                            { name: 'Vercel', stem: 'designmd--vercel' },
+                          ],
+                        },
+                        {
+                          kind: '更新日志 / 档案库 / 规范索引',
+                          layout: 'product--asymmetric-ledger-index',
+                          layoutName: '非对称档案账本',
+                          brands: [
+                            { name: 'Vercel', stem: 'designmd--vercel' },
+                            { name: 'Claude', stem: 'designmd--claude' },
+                            { name: 'Mintlify', stem: 'designmd--mintlify' },
+                          ],
+                        },
+                        {
+                          kind: '白板 / 节点编排 / 拓扑画布',
+                          layout: 'product--spatial-infinite-canvas',
+                          layoutName: '全屏自由画布',
+                          brands: [
+                            { name: 'Figma', stem: 'designmd--figma' },
+                            { name: 'Miro', stem: 'designmd--miro' },
+                            { name: 'Family', stem: 'designmd--family.co' },
+                          ],
+                        },
+                        {
+                          kind: '技术长文 / 硬件或软件发布页',
+                          layout: 'product--full-bleed-band-editorial',
+                          layoutName: '通栏色带叙事长文',
+                          brands: [
+                            { name: 'Claude', stem: 'designmd--claude' },
+                            { name: 'Typeless', stem: 'designmd--typeless' },
+                            { name: 'Stripe', stem: 'designmd--stripe' },
+                            { name: 'Wise', stem: 'designmd--wise' },
+                            { name: 'Apple', stem: 'designmd--apple' },
+                          ],
+                        },
+                        {
+                          kind: '政务查询 / 汇率与税费计算回执',
+                          layout: 'product--single-task-form-receipt',
+                          layoutName: '单任务查询与回执单',
+                          brands: [
+                            { name: '国家税务总局', stem: 'designmd--chinatax.gov.cn' },
+                            { name: 'Wise', stem: 'designmd--wise' },
+                            { name: 'Stripe', stem: 'designmd--stripe' },
+                          ],
+                        },
+                      ].map((row) => (
+                        <tr>
+                          <td>{row.kind}</td>
+                          <td>
+                            <a href={withBase(`/a/layouts/${row.layout}/`)}>{row.layoutName}</a>
+                          </td>
+                          <td class="picker-brands">
+                            {row.brands.map((b, i) => (
+                              <>
+                                {i > 0 && <span class="sep"> · </span>}
+                                <a href={withBase(`/a/brands/${b.stem}/`)}>{b.name}</a>
+                              </>
+                            ))}
+                          </td>
+                        </tr>
+                      ))}
+                    </tbody>
+                  </table>
+                </div>
+              </div>
+              <div class="layout-picker-row">
+                {section.items
+                  .filter((spec) => spec.data.file.endsWith('product-picker.md'))
+                  .map((spec) => (
+                    <ItemRow spec={spec} sectionTitle={section.title} />
+                  ))}
+              </div>
+            </>
+          ) : isBrands ? (
+            <div class="brands-bench" aria-label="全库 Brand 与 Product Layout 关系索引">
+              <div class="brands-toolbar">
+                <div class="brands-filters" role="tablist" aria-label="按适配布局筛选">
+                  <button type="button" role="tab" class="bfilter" data-layout="all" aria-selected="true">
+                    全部 {brandEntries.length}
+                  </button>
+                  {layoutFilterEntries.map((f) => (
+                    <button type="button" role="tab" class="bfilter" data-layout={f.key} aria-selected="false">
+                      {f.label} <span class="bcount">{f.count}</span>
+                    </button>
+                  ))}
+                </div>
+                <div class="brands-search-row">
+                  <input
+                    id="brandFilterInput"
+                    type="search"
+                    placeholder="按品牌名或域名筛选（如 linear / umami / stripe）..."
+                    aria-label="按品牌名或域名筛选"
+                  />
+                  <a href={withBase('/ai/brands.json')} target="_blank" rel="noopener noreferrer">
+                    /ai/brands.json ↗
+                  </a>
+                </div>
+              </div>
+
+              <div class="brands-table-wrap">
+                <table class="brands-table">
+                  <thead>
+                    <tr>
+                      <th>Brand 规范</th>
+                      <th>官网地址</th>
+                      <th>适配 Product Layout</th>
+                    </tr>
+                  </thead>
+                  <tbody id="brandsTbody">
+                    {brandEntries.map((b) => (
+                      <tr
+                        class="brow"
+                        data-layouts={b.layout_affinity.join(',')}
+                        data-search={`${b.title} ${b.sourceHost} ${b.stem}`.toLowerCase()}
+                      >
+                        <td class="bname">
+                          <a href={withBase(`/a/brands/${b.stem}/`)}>{b.title}</a>
+                        </td>
+                        <td class="bsite">
+                          <a href={b.source} target="_blank" rel="nofollow noopener">
+                            {b.sourceHost} ↗
+                          </a>
+                        </td>
+                        <td class="blayouts">
+                          {b.layout_affinity.map((lid, i) => (
+                            <>
+                              {i > 0 && <span class="sep"> · </span>}
+                              <a href={withBase(`/a/layouts/${lid}/`)}>{LAYOUT_LABELS[lid] ?? lid}</a>
+                            </>
+                          ))}
+                        </td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </div>
+            </div>
+          ) : (
+            <div>
+              {section.items.map((spec, i) => (
+                <ItemRow
+                  spec={spec}
+                  sectionTitle={section.title}
+                  step={section.step ? i + 1 : undefined}
+                />
+              ))}
+            </div>
+          )
+        }
       </section>
 
       <FootLine>
@@ -63,3 +363,678 @@ const jsonLd = {
     </div>
   </div>
 </Base>
+
+{
+  isLayouts && (
+    <>
+      <style>
+        .preset-bench {
+          margin: var(--space-6) 0 var(--space-8);
+          scroll-margin-top: 72px;
+          border-radius: var(--radius-md);
+          border: 1px solid var(--line);
+          background: var(--sheet);
+          overflow: hidden;
+        }
+
+        .preset-head {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--space-3);
+          padding: var(--space-4) var(--space-5);
+          border-bottom: 1px solid var(--line);
+          background: var(--sheet-2);
+        }
+
+        .preset-h2 {
+          margin: 0 0 2px;
+          font-size: var(--text-md);
+          font-weight: 600;
+          color: var(--ink);
+        }
+
+        .preset-sub {
+          margin: 0;
+          font-size: var(--text-xs);
+          color: var(--muted);
+        }
+
+        .preset-modes {
+          display: flex;
+          align-items: center;
+          gap: var(--space-1);
+        }
+
+        .pmode,
+        .pcopy {
+          height: 30px;
+          padding: 0 var(--space-3);
+          border: 0;
+          border-radius: var(--radius-sm);
+          font-size: var(--text-xs);
+          font-weight: 500;
+          cursor: pointer;
+        }
+
+        .pmode {
+          background: transparent;
+          color: var(--muted);
+        }
+
+        .pmode[aria-selected='true'] {
+          background: var(--sheet);
+          color: var(--ink);
+          box-shadow: var(--shadow-1);
+        }
+
+        .pcopy {
+          margin-left: var(--space-2);
+          background: var(--accent);
+          color: var(--on-accent);
+        }
+
+        .preset-grid {
+          display: grid;
+          grid-template-columns: 220px minmax(0, 1fr);
+          min-height: 360px;
+        }
+
+        .preset-list {
+          display: flex;
+          flex-direction: column;
+          border-right: 1px solid var(--line);
+          background: var(--canvas);
+        }
+
+        .pitem {
+          display: flex;
+          align-items: baseline;
+          gap: var(--space-2);
+          width: 100%;
+          padding: 10px var(--space-4);
+          border: 0;
+          border-bottom: 1px dashed var(--line);
+          background: transparent;
+          color: var(--ink-2);
+          text-align: left;
+          font-size: var(--text-xs);
+          cursor: pointer;
+        }
+
+        .pitem:hover {
+          background: var(--sheet-2);
+        }
+
+        .pitem[aria-selected='true'] {
+          background: var(--sheet);
+          color: var(--ink);
+          font-weight: 600;
+        }
+
+        .pnum {
+          color: var(--muted);
+          font-family: var(--font-mono);
+          font-size: var(--text-2xs);
+          font-variant-numeric: tabular-nums;
+        }
+
+        .preset-stage {
+          display: flex;
+          flex-direction: column;
+          min-width: 0;
+        }
+
+        .pmeta {
+          display: flex;
+          flex-wrap: wrap;
+          justify-content: space-between;
+          gap: var(--space-2);
+          padding: var(--space-2) var(--space-4);
+          border-bottom: 1px solid var(--line-soft);
+          font-size: var(--text-xs);
+        }
+
+        .pmeta strong {
+          color: var(--ink);
+          font-weight: 500;
+        }
+
+        .pmeta span {
+          color: var(--muted);
+        }
+
+        .pview {
+          position: relative;
+          flex: 1 1 auto;
+          min-height: 320px;
+          overflow: hidden;
+          background: var(--canvas);
+        }
+
+        .pview iframe {
+          position: absolute;
+          top: 0;
+          left: 0;
+          width: 1200px;
+          height: 680px;
+          border: 0;
+          transform-origin: top left;
+          pointer-events: none;
+        }
+
+        .pcode {
+          margin: 0;
+          padding: var(--space-4);
+          max-height: 340px;
+          overflow: auto;
+          background: var(--stage);
+          color: var(--on-stage-2);
+          font-family: var(--font-mono);
+          font-size: var(--text-xs);
+          line-height: 1.6;
+        }
+
+        @media (max-width: 767px) {
+          .preset-grid {
+            grid-template-columns: minmax(0, 1fr);
+          }
+
+          .preset-list {
+            flex-direction: row;
+            overflow-x: auto;
+            border-right: 0;
+            border-bottom: 1px solid var(--line);
+          }
+
+          .pitem {
+            flex-shrink: 0;
+            width: auto;
+            border-bottom: 0;
+            border-right: 1px dashed var(--line);
+            min-height: 40px;
+          }
+
+          .pview {
+            min-height: 220px;
+          }
+        }
+
+        .layout-gallery {
+          display: grid;
+          grid-template-columns: repeat(3, minmax(0, 1fr));
+          gap: var(--space-4);
+          margin-bottom: var(--space-5);
+        }
+
+        .lcard {
+          display: flex;
+          flex-direction: column;
+          border: 1px solid var(--line);
+          border-radius: var(--radius-md);
+          background: var(--sheet);
+          overflow: hidden;
+        }
+
+        .lcard-shot {
+          display: block;
+          padding: var(--space-3);
+          background: var(--sheet-2);
+          border-bottom: 1px solid var(--line);
+        }
+
+        .lcard-shot :global(.layout-diagram) {
+          border-color: var(--line);
+        }
+
+        .lcard-body {
+          display: flex;
+          flex-direction: column;
+          flex: 1;
+          gap: var(--space-2);
+          padding: var(--space-4);
+        }
+
+        .lcard-head {
+          display: flex;
+          align-items: baseline;
+          gap: var(--space-2);
+        }
+
+        .lcard-num {
+          font-family: var(--font-mono);
+          font-size: var(--text-2xs);
+          color: var(--muted);
+          font-variant-numeric: tabular-nums;
+        }
+
+        .lcard-title {
+          margin: 0;
+          font-size: var(--text-base);
+          font-weight: 600;
+          line-height: 1.3;
+        }
+
+        .lcard-title a {
+          color: var(--ink);
+          text-decoration: none;
+        }
+
+        .lcard-title a:hover {
+          text-decoration: underline;
+          text-underline-offset: 3px;
+        }
+
+        .lcard-fit {
+          margin: 0;
+          font-size: var(--text-xs);
+          line-height: 1.5;
+          color: var(--muted);
+          flex: 1;
+        }
+
+        .lcard-foot {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--space-2);
+          padding-top: var(--space-2);
+          border-top: 1px dashed var(--line);
+        }
+
+        .lcard-btn {
+          padding: 4px 10px;
+          border: 1px solid var(--line);
+          border-radius: var(--radius-sm);
+          background: var(--canvas);
+          color: var(--ink);
+          font-size: var(--text-xs);
+          cursor: pointer;
+        }
+
+        .lcard-btn:hover {
+          background: var(--sheet-2);
+        }
+
+        .lcard-link {
+          font-size: var(--text-xs);
+          color: var(--accent-deep);
+          text-decoration: none;
+          font-weight: 500;
+        }
+
+        .lcard-link:hover {
+          text-decoration: underline;
+        }
+
+        .layout-picker-row {
+          border-top: 1px solid var(--line);
+          padding-top: var(--space-3);
+        }
+
+        .layout-picker-box {
+          margin: var(--space-6) 0 var(--space-4);
+          border: 1px solid var(--line);
+          border-radius: var(--radius-md);
+          background: var(--sheet);
+          overflow: hidden;
+        }
+
+        .layout-picker-head {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--space-2);
+          padding: var(--space-3) var(--space-4);
+          border-bottom: 1px solid var(--line);
+          background: var(--sheet-2);
+        }
+
+        .layout-picker-head h3 {
+          margin: 0;
+          font-size: var(--text-sm);
+          font-weight: 600;
+          color: var(--ink);
+        }
+
+        .layout-picker-head a {
+          font-family: var(--font-mono);
+          font-size: var(--text-2xs);
+          color: var(--accent-deep);
+          text-decoration: none;
+        }
+
+        .layout-picker-head a:hover {
+          text-decoration: underline;
+        }
+
+        .layout-picker-table-wrap {
+          overflow-x: auto;
+        }
+
+        .layout-picker-table {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: var(--text-xs);
+        }
+
+        .layout-picker-table th {
+          padding: var(--space-2) var(--space-4);
+          border-bottom: 1px solid var(--line);
+          text-align: left;
+          font-weight: 500;
+          color: var(--muted);
+          white-space: nowrap;
+        }
+
+        .layout-picker-table td {
+          padding: var(--space-2) var(--space-4);
+          border-bottom: 1px solid var(--line-soft);
+          color: var(--ink-2);
+          vertical-align: top;
+        }
+
+        .layout-picker-table tr:last-child td {
+          border-bottom: 0;
+        }
+
+        .layout-picker-table a {
+          color: var(--accent-deep);
+          text-decoration: none;
+        }
+
+        .layout-picker-table a:hover {
+          text-decoration: underline;
+        }
+
+        .picker-brands .sep {
+          color: var(--faint);
+        }
+
+        @media (max-width: 960px) {
+          .layout-gallery {
+            grid-template-columns: repeat(2, minmax(0, 1fr));
+          }
+        }
+
+        @media (max-width: 640px) {
+          .layout-gallery {
+            grid-template-columns: 1fr;
+          }
+        }
+      </style>
+
+      <script define:vars={{ presets: LAYOUT_PRESETS }}>
+        let currentIdx = 0
+        let currentMode = 'preview'
+
+        const pItems = document.querySelectorAll('.pitem')
+        const pModes = document.querySelectorAll('.pmode')
+        const pFit = document.getElementById('pFit')
+        const pPreviewWrap = document.getElementById('pPreviewWrap')
+        const pIframe = document.getElementById('pIframe')
+        const pCodeWrap = document.getElementById('pCodeWrap')
+        const pCode = document.getElementById('pCode')
+        const copyBtn = document.getElementById('copyPresetBtn')
+
+        const BASE_VARS = `:root{--canvas:#fafafa;--sheet:#ffffff;--sheet-2:#f5f5f5;--line:#ebebeb;--ink:#171717;--ink-2:#4d4d4d;--muted:#666666;--accent:#171717;--on-accent:#ffffff;--stage:#171717;--stage-2:#1f1f1f;--on-stage:#ffffff;--font-body:"Inter",-apple-system,sans-serif;--font-mono:"JetBrains Mono",monospace;--radius-sm:6px;--radius-md:8px;--radius-lg:12px;}`
+
+        const scaleIframe = () => {
+          if (!pPreviewWrap || !pIframe) return
+          const scale = pPreviewWrap.clientWidth / 1200
+          pIframe.style.transform = `scale(${scale})`
+          pPreviewWrap.style.height = `${Math.round(680 * scale)}px`
+        }
+
+        const render = () => {
+          const p = presets[currentIdx]
+          if (!p) return
+          if (pFit) pFit.textContent = p.fit
+
+          if (currentMode === 'preview') {
+            if (pPreviewWrap) pPreviewWrap.hidden = false
+            if (pCodeWrap) pCodeWrap.hidden = true
+            if (pIframe) {
+              pIframe.title = `${p.name} 骨架预览`
+              pIframe.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><style>${BASE_VARS}\n${p.css}</style></head><body>${p.html}</body></html>`
+              scaleIframe()
+            }
+          } else {
+            if (pPreviewWrap) pPreviewWrap.hidden = true
+            if (pCodeWrap) pCodeWrap.hidden = false
+            if (pCode) pCode.textContent = currentMode === 'html' ? p.html : p.css
+          }
+        }
+
+        const selectPreset = (idx) => {
+          currentIdx = idx
+          for (const b of pItems) b.setAttribute('aria-selected', Number(b.dataset.idx ?? 0) === idx ? 'true' : 'false')
+          render()
+        }
+
+        for (const btn of pItems) {
+          btn.addEventListener('click', () => {
+            selectPreset(Number(btn.dataset.idx ?? 0))
+          })
+        }
+
+        for (const btn of document.querySelectorAll('.lcard-btn')) {
+          btn.addEventListener('click', () => {
+            const idx = Number(btn.getAttribute('data-preset-idx') ?? 0)
+            selectPreset(idx)
+            document.querySelector('.preset-bench')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          })
+        }
+
+        const hashMatch = window.location.hash.match(/^#preset=([a-z0-9-]+)$/i)
+        if (hashMatch) {
+          const foundIdx = presets.findIndex((p) => p.id === hashMatch[1])
+          if (foundIdx >= 0) currentIdx = foundIdx
+        }
+
+        for (const btn of pModes) {
+          btn.addEventListener('click', () => {
+            currentMode = btn.dataset.mode ?? 'preview'
+            for (const b of pModes) b.setAttribute('aria-selected', b === btn ? 'true' : 'false')
+            render()
+          })
+        }
+
+        if (copyBtn) {
+          copyBtn.addEventListener('click', async () => {
+            const p = presets[currentIdx]
+            if (!p) return
+            const text =
+              currentMode === 'html'
+                ? p.html
+                : currentMode === 'css'
+                  ? p.css
+                  : `<style>\n${p.css}\n</style>\n${p.html}`
+            try {
+              await navigator.clipboard.writeText(text)
+              copyBtn.textContent = '已复制'
+              setTimeout(() => (copyBtn.textContent = '复制当前'), 1500)
+            } catch {
+              copyBtn.textContent = '复制失败'
+            }
+          })
+        }
+
+        if (pPreviewWrap) new ResizeObserver(scaleIframe).observe(pPreviewWrap)
+        selectPreset(currentIdx)
+      </script>
+    </>
+  )
+}
+
+{
+  isBrands && (
+    <>
+      <style>
+        .brands-bench {
+          margin-top: var(--space-4);
+          border: 1px solid var(--line);
+          border-radius: var(--radius-md);
+          background: var(--sheet);
+          overflow: hidden;
+        }
+
+        .brands-toolbar {
+          display: flex;
+          flex-direction: column;
+          gap: var(--space-3);
+          padding: var(--space-4);
+          border-bottom: 1px solid var(--line);
+          background: var(--sheet-2);
+        }
+
+        .brands-filters {
+          display: flex;
+          flex-wrap: wrap;
+          gap: var(--space-1);
+        }
+
+        .bfilter {
+          padding: 4px 10px;
+          border: 1px solid var(--line);
+          border-radius: var(--radius-sm);
+          background: var(--sheet);
+          color: var(--ink-2);
+          font-size: var(--text-xs);
+          cursor: pointer;
+        }
+
+        .bfilter[aria-selected='true'] {
+          border-color: var(--ink);
+          background: var(--ink);
+          color: var(--on-accent);
+        }
+
+        .bcount {
+          opacity: 0.7;
+          font-variant-numeric: tabular-nums;
+        }
+
+        .brands-search-row {
+          display: flex;
+          flex-wrap: wrap;
+          align-items: center;
+          justify-content: space-between;
+          gap: var(--space-3);
+        }
+
+        .brands-search-row input {
+          flex: 1 1 260px;
+          height: 34px;
+          padding: 0 var(--space-3);
+          border: 1px solid var(--line);
+          border-radius: var(--radius-sm);
+          background: var(--sheet);
+          color: var(--ink);
+          font-size: var(--text-xs);
+        }
+
+        .brands-search-row a {
+          font-family: var(--font-mono);
+          font-size: var(--text-2xs);
+          color: var(--accent-deep);
+          text-decoration: none;
+        }
+
+        .brands-table-wrap {
+          overflow-x: auto;
+        }
+
+        .brands-table {
+          width: 100%;
+          border-collapse: collapse;
+          font-size: var(--text-xs);
+        }
+
+        .brands-table th {
+          padding: var(--space-2) var(--space-4);
+          border-bottom: 1px solid var(--line);
+          text-align: left;
+          font-weight: 500;
+          color: var(--muted);
+          white-space: nowrap;
+        }
+
+        .brands-table td {
+          padding: var(--space-2) var(--space-4);
+          border-bottom: 1px solid var(--line-soft);
+          vertical-align: top;
+        }
+
+        .brands-table tr:hover td {
+          background: var(--canvas);
+        }
+
+        .bname a {
+          color: var(--ink);
+          font-weight: 500;
+          text-decoration: none;
+        }
+
+        .bname a:hover,
+        .bsite a:hover,
+        .blayouts a:hover {
+          text-decoration: underline;
+        }
+
+        .bsite a {
+          font-family: var(--font-mono);
+          font-size: var(--text-2xs);
+          color: var(--muted);
+          text-decoration: none;
+          white-space: nowrap;
+        }
+
+        .blayouts {
+          white-space: nowrap;
+        }
+
+        .blayouts a {
+          color: var(--accent-deep);
+          text-decoration: none;
+        }
+
+        .blayouts .sep {
+          color: var(--faint);
+        }
+      </style>
+
+      <script>
+        let activeLayout = 'all'
+        const filterBtns = document.querySelectorAll('.bfilter')
+        const searchInput = document.getElementById('brandFilterInput')
+        const rows = document.querySelectorAll('.brow')
+
+        const applyFilter = () => {
+          const q = (searchInput instanceof HTMLInputElement ? searchInput.value : '').trim().toLowerCase()
+          for (const row of rows) {
+            if (!(row instanceof HTMLElement)) continue
+            const layouts = (row.dataset.layouts ?? '').split(',')
+            const hay = row.dataset.search ?? ''
+            const matchLayout = activeLayout === 'all' || layouts.includes(activeLayout)
+            const matchQuery = !q || hay.includes(q)
+            row.hidden = !(matchLayout && matchQuery)
+          }
+        }
+
+        for (const btn of filterBtns) {
+          btn.addEventListener('click', () => {
+            if (!(btn instanceof HTMLElement)) return
+            activeLayout = btn.dataset.layout ?? 'all'
+            for (const b of filterBtns) b.setAttribute('aria-selected', b === btn ? 'true' : 'false')
+            applyFilter()
+          })
+        }
+
+        searchInput?.addEventListener('input', applyFilter)
+      </script>
+    </>
+  )
+}

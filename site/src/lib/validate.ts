@@ -163,17 +163,22 @@ export function validateStarPoints(
     if (!p.domain || !sectionKeys.has(p.domain)) {
       errors.push(`${where}：domain 不是合法分区（${p.domain}）`)
     }
+    const taskKeys = Object.keys(tasks)
     if (
       !Array.isArray(p.tasks) ||
       p.tasks.length < 1 ||
       p.tasks.length > 3 ||
-      p.tasks.some((t) => !/^s([1-9]|1[0-9])$/.test(t))
+      new Set(p.tasks).size !== p.tasks.length ||
+      p.tasks.some((t) => !/^s([1-9]|1[0-9])$/.test(t) || (taskKeys.length > 0 && !(t in tasks)))
     ) {
-      errors.push(`${where}：tasks 必须是 1-3 个 s2..s8`)
+      errors.push(`${where}：tasks 必须是 1-3 个不重复的已定义场景（如 s2..s${Math.max(8, taskKeys.length)}），实际为 ${JSON.stringify(p.tasks)}`)
     }
     if (!Array.isArray(p.articles) || p.articles.length < 1) {
       errors.push(`${where}：articles 至少 1 个`)
     } else {
+      if (new Set(p.articles).size !== p.articles.length) {
+        errors.push(`${where}：articles 存在重复引用`)
+      }
       for (const a of p.articles) {
         if (!byFile.has(a)) errors.push(`${where}：文章不存在 content/${a}`)
       }

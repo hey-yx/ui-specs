@@ -258,3 +258,12 @@ Product mockups sit inside rounded white cards at 16–40px corners (`{rounded.m
 - Don't put heavy shadows on cards — elevation is a hairline or a whisper-soft float.
 - Don't cool or blue-shift the mint bands — the section wash is warm spring-mint `{colors.canvas-mint}`.
 - Don't square off the pills or the mockup cards — the rounded pill + 40px card silhouette is core to the friendly feel.
+
+## Responsive Behavior
+
+| Name | Width | Key Changes |
+|---|---|---|
+| Mobile | < 576px | Single column; nav → hamburger; feature rows stack; pills go full-width |
+| Tablet | 576–991px | Two-column feature rows collapse toward stacked; testimonials drop to 1–2 up |
+| Laptop | 992–1199px | Multi-column grids intact; tightened gutters |
+| Desktop | ≥ 1200px | Full layout; centered ~1200px column; full-bleed bands |

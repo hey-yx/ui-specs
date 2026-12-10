@@ -189,6 +189,8 @@ Geometry that is checkable rather than a matter of taste:
   - **A second input replaces the running animation.** Four presses of Next land on the fourth item; they don't queue four animations.
   - **Under reduced motion, keep the change and drop the movement.** A card flip becomes an instant reveal; the reveal is the function.
 - **Content is visible at rest.** A reveal enhances a section that already renders; it never holds one at opacity 0 waiting for an observer that may not fire — in a screenshot, a print, or a slow device.
+- **A reload is not a navigation.** Don't replay page-open animation on refresh: page fade, background fade, and staggered row pop all delay first paint and read as flicker. Keep hover/pressed transitions; when the request is "no transition on refresh", delete the entrance rules rather than shortening them.
+- **CSS `scroll-behavior: smooth` does not smooth the wheel.** It animates programmatic and anchor scrolls only. For a Lenis-style glide, listen to `wheel` with `{ passive: false }`, accumulate `target = clamp(target + deltaY)`, ease `current += (target - current) * 0.1` per rAF until within about 0.5px, and write with `scrollTo(0, current)`. Skip events whose target sits inside a nested scroll container (drawer, panel), bail on `prefers-reduced-motion` and coarse pointers, and while no rAF is active sync `target = current = scrollY` on `scroll` so keyboard or scrollbar movement isn't undone by the next wheel tick. Never combine this loop with a global `scroll-behavior: smooth` — every `scrollTo` animates and fights the loop.
 
 ## UX laws that change code decisions
 

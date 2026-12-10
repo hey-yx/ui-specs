@@ -255,3 +255,13 @@ Product UI composites use `srcset` with art-direction crops at major breakpoints
 5. Default body to `{typography.body-md}` (15px); use `{typography.body-tabular}` for any money / numeric cell.
 6. Apply `ss01` globally on the body; apply `tnum` per-element on numeric content.
 7. The gradient mesh is non-negotiable on marketing heroes — bare-canvas heroes break the brand.
+
+---
+
+## Sail / Sail Next 控制台样式表实测补充（2026-12-09）
+
+> 实测来源：`https://dashboard.stripe.com` 预加载静态样式表（`dashboard.*.css` & `login.*.css`）。
+
+- **Dashboard Chrome 骨架变量**：`--Chrome-maxWidth: 1690px`、`--Chrome-paddingLeft/Right: 20px`、`--Chrome-headerToolbar-height: 44px`、`--Chrome-headerTabs-height: 40px`（双层合高 `84px`）。
+- **字体栈与字阶**：展示字体 `sohne-var`（`woff2-variations`, `1 1000`），应用正文字体 `--font-set--latin: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", "Ubuntu"` + `Inter`、等宽 `--font-set--code: "Menlo", "Consolas"`；基础字号 `14px`（`--font-size--small: 13px`, `--font-size--x-small: 12px`, 表格头 `11px`, 数字 `--font-size--figure: 30px`）。
+- **Sail Next 色板与质感**：品牌 Blurple `--variant-icon-color: #635bff`（阶梯 `#f7f5fd → #675dff → #533afd → #100747`）、冷灰 Slate（`#F4F7FA → #E1EAF3 → #1A2C44 → #081524`）、经典画布 `#f0f3f5` / `#fbfcfd`；边框阴影 `--box-shadow--pinstripe: 0 0 0 1px rgba(0,0,0,.07)`、`--border-radius--small: 3px`、`--border-radius--input: 3px`。

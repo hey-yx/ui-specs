@@ -51,35 +51,42 @@ export type MainSource = {
   note?: string
   /** 移出项目选型主表，仅保留文章牵引 */
   archived?: boolean
+  /** 选型分层：core（常用首选参照，优先选用） / reference（扩展与标杆参考） */
+  tier?: 'core' | 'reference'
 }
 
 /** 按常用程度排序：中文产品 UI 置顶，原生应用在末位。顺序同时决定设计地图「项目选型方案」组、/ai/guide.md 对照表与 /ai/guide.json 的 main_sources。 */
 export const MAIN_SOURCES: MainSource[] = [
   {
-    context: "中文通用业务中后台 / 官网（表单 / 审批 / 目录 / 协作）",
-    id: "project-tdesign",
+    context: "公共服务查询（部委门户 / 公共查询 / 事业单位登录）",
+    id: "project-cn-public",
+    tier: "core",
     scenario: {
-      use: "中文通用业务中后台、多表单录入与审批流、职位/内容目录、SaaS 协作平台及常规中文企业/SaaS 官网；React 或 Vue 都有官方组件库。",
-      switchTo: "现代极简技术向 SaaS 官网与轻量看板/开关台换 Umami；工程控台、设备/硬件调试台、运维监控与实时轨迹表换 Carbon；代码协作/仓库/PR/CLI 文档换 Primer；商家/课程后台换 Polaris；创意/媒体解析换 Spectrum；Windows/M365 门户换 Fluent 2；消费级原生/多角色对话壳换 Apple HIG。",
+      use: "公共服务查询：按页型选一个子档，不三档混用。中央部委与厅局门户（国家税务总局）用于要闻、政策、信息公开与服务入口；公安、信用、备案查询（山东公安印章网）用于单任务表单；事业单位与干部教育登录（中国教育干部网络学院）用于左侧影像加右侧窄表单。",
+      switchTo: "通用中文业务后台换 TDesign；实时设备控台换 Carbon；商家后台换 Polaris；代码协作换 Primer；三个子档之间不跨档拼色板、字阶、圆角与动效。",
     },
     surfaceGrammar: {
-      canvas: "以留白或轻中性底为主，靠字重、间距与克制边界分出主次，避免整页大块死灰平铺",
-      header: "顶栏克制融于页面，靠标题字重与简洁文字操作立住层级，不堆砌多余装饰线或厚重深色块",
-      container: "同页保持一种清晰的容器语言（留白发丝线或轻界白卡），全站控件边框色统一，强调色只落主操作与选中态",
-      avoid: "AI 味装饰彩条、强行深色块拼贴、前后台样式互串",
+      canvas: "按子档取：部委白底加浅蓝导航带、查询深藏青横幅、登录浅蓝底加白卡；一个页面只用一套",
+      header: "按子档取：150px 白底页头、75px 深色横幅、无独立顶栏；不混用",
+      container: "按子档取：1200px、1200px、1136×640；圆角与阴影也随子档，一个页面只一套",
+      avoid: "把三个子档的色板、字阶、圆角合成一套；跨档拼值；把族行当成通用皮肤",
     },
-    short: "中文业务中后台与官网（TDesign）",
-    source: "TDesign（腾讯）",
-    stacks: [{ framework: 'react', pkg: 'tdesign-react' }, { framework: 'vue', pkg: 'tdesign-vue-next' }],
-    files: ["content/color/tdesign.tencent.com--color.md", "content/type/tdesign.tencent.com--fonts.md", "content/layout/tdesign.tencent.com--layout.md", "content/icons/tdesign.tencent.com--icon.md", "content/motion/tdesign.tencent.com--motion.md", "content/color/tdesign.tencent.com--dark.md", "content/patterns/tdesign.tencent.com--backoffice-tasks.md", "content/principles/tdesign.tencent.com--values.md", "content/components/tdesign.tencent.com--input.md", "content/components/tdesign.tencent.com--select.md", "content/components/tdesign.tencent.com--checkbox.md", "content/components/tdesign.tencent.com--radio.md", "content/components/tdesign.tencent.com--switch.md", "content/components/tdesign.tencent.com--table.md", "content/components/tdesign.tencent.com--dialog.md", "content/components/tdesign.tencent.com--message.md", "content/components/tdesign.tencent.com--tabs.md", "content/components/tdesign.tencent.com--pagination.md", "content/components/tdesign.tencent.com--date-picker.md", "content/components/tdesign.tencent.com--form.md", "content/components/tdesign.tencent.com--upload.md", "content/components/tdesign.tencent.com--tag.md", "content/components/tdesign.tencent.com--tooltip.md", "content/components/tdesign.tencent.com--button.md", "content/components/tdesign.tencent.com--cascader.md", "content/components/tdesign.tencent.com--divider.md", "content/components/tdesign.tencent.com--drawer.md", "content/components/tdesign.tencent.com--dropdown.md", "content/components/tdesign.tencent.com--icon.md", "content/components/tdesign.tencent.com--input-number.md", "content/components/tdesign.tencent.com--layout.md", "content/components/tdesign.tencent.com--list.md", "content/components/tdesign.tencent.com--loading.md", "content/components/tdesign.tencent.com--menu.md", "content/components/tdesign.tencent.com--popconfirm.md", "content/components/tdesign.tencent.com--search.md", "content/components/tdesign.tencent.com--slider.md", "content/components/tdesign.tencent.com--steps.md", "content/components/tdesign.tencent.com--textarea.md", "content/components/tdesign.tencent.com--tree.md"],
-    note: "token 级，数值全在正文。用于中文通用业务中后台（8px 栅格 + 侧栏/顶栏多表单与表格组合），与其他 6 套官方选型按产品同构平权分流（不以「中文工具」为由强行默认）；实时设备控台与监控运维台应分流至 Carbon；价值观篇 principles/tdesign.tencent.com--values.md 只作气质参照，不取数值",
+    short: "公共服务查询",
+    source: "公共服务查询（站点抽取）",
+    files: [
+      "content/brands/designmd--chinatax.gov.cn.md",
+      "content/brands/designmd--dzyz.gat.shandong.gov.cn.md",
+      "content/brands/designmd--estudy.enaea.edu.cn.md",
+    ],
+    note: "公共服务查询（derived）：三个子档各一张卡，按页型选一张，数值只从该卡取，不跨卡拼；三张卡均为 1440×900 Chrome computed styles，2026-12-02。上海市人民政府子档于 2026-12-03 撤下，城市形象式金色影像不作为公共服务查询样本。ICP 备案、gsxt、山东省人民政府三站因反爬或 TLS 握手失败未落卡。",
   },
   {
     context: "工程控台 / 监控运维 / 数据密集界面",
     id: "project-carbon",
+    tier: "core",
     scenario: {
       use: "工程控制室、设备/硬件调试台、监控与运维台、实时执行流水线、多维复杂数据表（不限企业规模；无 React 时直接用原生 HTML/CSS 落 Carbon 48px 顶栏、分层与 0px 语法）。",
-      switchTo: "中文通用多表单业务后台换 TDesign；轻量 KPI 看板或需要 12px 圆角与亮暗双主题的开关/密钥台换 Umami；代码仓库/PR/CLI 文档类开发者产品换 Primer。",
+      switchTo: "中文通用多表单业务后台、轻量看板或亮暗双主题开关/密钥台换 Umami；暗色键盘任务流工作台换 Linear；开发者基础设施与文档门户换 Vercel。",
     },
     surfaceGrammar: {
       canvas: "通铺白底（#ffffff）或深色层（#161616/#262626）逐层递进（layer-01/02），0px 直角齐平分区",
@@ -91,66 +98,7 @@ export const MAIN_SOURCES: MainSource[] = [
     source: "Carbon（IBM）",
     stacks: [{ framework: 'react', pkg: '@carbon/react' }],
     files: ["content/color/carbondesignsystem.com--color.md", "content/type/carbondesignsystem.com--typography.md", "content/layout/carbondesignsystem.com--spacing.md", "content/motion/carbondesignsystem.com--motion.md", "content/layout/carbondesignsystem.com--2x-grid.md", "content/layout/carbondesignsystem.com--2x-grid-usage.md", "content/motion/carbondesignsystem.com--motion-choreography.md", "content/color/carbondesignsystem.com--themes.md", "content/icons/carbondesignsystem.com--iconography.md", "content/components/carbondesignsystem.com--select-usage.md", "content/components/carbondesignsystem.com--text-input-usage.md", "content/components/carbondesignsystem.com--checkbox-usage.md", "content/components/carbondesignsystem.com--radio-button-usage.md", "content/components/carbondesignsystem.com--toggle-usage.md", "content/components/carbondesignsystem.com--dropdown-usage.md", "content/components/carbondesignsystem.com--notification-usage.md", "content/components/carbondesignsystem.com--tooltip-usage.md", "content/components/carbondesignsystem.com--progress-bar-usage.md", "content/components/carbondesignsystem.com--pagination-usage.md", "content/components/carbondesignsystem.com--breadcrumb-usage.md", "content/components/carbondesignsystem.com--tag-usage.md", "content/components/carbondesignsystem.com--search-usage.md", "content/components/carbondesignsystem.com--menu-usage.md", "content/components/carbondesignsystem.com--list-usage.md", "content/components/carbondesignsystem.com--link-usage.md", "content/components/carbondesignsystem.com--accordion-usage.md", "content/components/carbondesignsystem.com--date-picker-usage.md", "content/components/carbondesignsystem.com--slider-usage.md", "content/components/carbondesignsystem.com--tile-usage.md", "content/components/carbondesignsystem.com--loading-usage.md", "content/a11y/carbondesignsystem.com--a11y-color.md", "content/a11y/carbondesignsystem.com--a11y-keyboard.md", "content/a11y/carbondesignsystem.com--a11y-overview.md", "content/components/carbondesignsystem.com--button-usage.md", "content/components/carbondesignsystem.com--data-table-usage.md", "content/components/carbondesignsystem.com--modal-usage.md", "content/components/carbondesignsystem.com--tabs-usage.md", "content/patterns/carbon--common-actions.md", "content/patterns/carbon--dialog-pattern.md", "content/patterns/carbon--disabled-states.md", "content/patterns/carbon--disclosures-pattern.md", "content/patterns/carbon--empty-states-pattern.md", "content/patterns/carbon--filtering.md", "content/patterns/carbon--fluid-styles.md", "content/patterns/carbon--forms-pattern.md", "content/patterns/carbon--global-header.md", "content/patterns/carbon--loading-pattern.md", "content/patterns/carbon--login-pattern.md", "content/patterns/carbon--notification-pattern.md", "content/patterns/carbon--overflow-content.md", "content/patterns/carbon--read-only-states-pattern.md", "content/patterns/carbon--search-pattern.md", "content/patterns/carbon--status-indicator-pattern.md", "content/patterns/carbon--text-toolbar-pattern.md", "content/dataviz/carbondesignsystem.com--data-visualization-axes-and-labels.md", "content/dataviz/carbondesignsystem.com--data-visualization-chart-anatomy.md", "content/dataviz/carbondesignsystem.com--data-visualization-color-palettes.md", "content/dataviz/carbondesignsystem.com--data-visualization-dashboards.md", "content/dataviz/carbondesignsystem.com--data-visualization-flow-charts.md", "content/dataviz/carbondesignsystem.com--data-visualization-gantt-charts.md", "content/dataviz/carbondesignsystem.com--data-visualization-legends.md", "content/dataviz/carbondesignsystem.com--data-visualization-spatial-charts.md"],
-    note: "招牌语法为 48px #161616 Global Shell + 视图 Tab / Content Switcher + 0px 直角通铺分栏、1px 齐平指标带与 DataTable（忌圆角白卡墙、双层框套框与抽屉堆叠；无 React 时直接用原生 HTML/CSS 落地）；原文仅含黑白灰底色与字阶公式，语义色与字阶按 GAP_RULES 整套回源",
-  },
-
-
-  {
-    context: "商家后台 / 商家工具",
-    id: "project-polaris",
-    scenario: {
-      use: "商家后台、电商运营、订单与商品管理，尤其 Shopify 生态的 React 项目。",
-      switchTo: "中文通用后台换 TDesign；需要暗色模式时换 TDesign Dark 或 Umami；需要 IBM 数据密集语言换 Carbon。",
-    },
-    surfaceGrammar: {
-      canvas: "#f7f7f7 浅灰画布托举 #ffffff 12px 圆角索引卡（主工作区唯一使用灰底托白卡的体系）",
-      header: "顶栏与左侧导航同属深色/浅色 Frame 壳层，页面标题与主操作直接落在内容区顶部",
-      container: "12px 圆角白卡 + 1px 极淡边线，过滤条件收进 IndexFilters 与 IndexTable 一体条",
-      avoid: "把过滤胶囊散堆在表格外面，或混用直角与大圆角",
-    },
-    short: "商家后台（Shopify Polaris）",
-    source: "Polaris（Shopify）",
-    stacks: [{ framework: 'react', pkg: '@shopify/polaris' }],
-    files: ["content/color/polaris.shopify.com--color.md", "content/type/polaris.shopify.com--typography.md", "content/layout/polaris.shopify.com--layout.md", "content/icons/polaris.shopify.com--iconography.md", "content/motion/polaris.shopify.com--motion.md", "content/layout/polaris.shopify.com--depth.md", "content/dataviz/polaris.shopify.com--data-visualizations.md", "content/components/polaris.shopify.com--button.md", "content/components/polaris.shopify.com--form-layout.md", "content/components/polaris.shopify.com--index-table.md", "content/layout/polaris.shopify.com--density.md", "content/layout/polaris.shopify.com--layout-tokens.md", "content/motion/polaris.shopify.com--creating-motion.md", "content/principles/polaris.shopify.com--interaction-states.md", "content/type/polaris.shopify.com--font-and-typescale.md", "content/type/polaris.shopify.com--using-type.md", "content/components/polaris--button.md", "content/components/polaris--button-group.md", "content/components/polaris--link.md", "content/components/polaris--badge.md", "content/components/polaris--banner.md", "content/components/polaris--empty-state.md", "content/components/polaris--progress.md", "content/components/polaris--checkbox.md", "content/components/polaris--choice-list.md", "content/components/polaris--date-picker.md", "content/components/polaris--form.md", "content/components/polaris--select.md", "content/components/polaris--switch.md", "content/components/polaris--text-field.md", "content/components/polaris--text-area.md", "content/components/polaris--table.md", "content/components/polaris--page.md", "content/components/polaris--section.md", "content/components/polaris--modal.md", "content/components/polaris--popover.md", "content/components/polaris--avatar.md", "content/components/polaris--chip.md", "content/components/polaris--tooltip.md", "content/tokens/polaris.shopify.com--tokens.md"],
-    note: "文章只给原则，数值取同版本官方 CSS token 快照 tokens/polaris.shopify.com--tokens.md（@shopify/polaris@13.9.5）；#F7F7F7 浅灰画布托举 #FFFFFF 圆角 12px 索引卡与 IndexFilters + IndexTable（忌把过滤胶囊散堆表外，按钮高 32px / 圆角 8px）；官方不支持暗色模式，要暗色换行或按缺口兜底",
-  },
-  {
-    context: "代码协作 / 仓库 / CLI 文档与提示词工具",
-    id: "project-primer",
-    scenario: {
-      use: "代码协作、Git 仓库、Issue/PR 工单流、CLI 文档与提示词索引等偏阅读与研发协作的产品。",
-      switchTo: "实时设备/硬件控制台、运维监控与执行轨迹表换 Carbon；轻量指标看板与开关/密钥配置台换 Umami；普通中文业务表单后台换 TDesign。",
-    },
-    surfaceGrammar: {
-      canvas: "纯白 #ffffff 主画布，局部 PageHead / 表头用 #f6f8fa 浅灰底区分",
-      header: "PageHeader + UnderlineNav 下划线页签，顶栏与正文同宽或浅灰通栏，不堆厚重卡片",
-      container: "6px 圆角紧凑 Box 列表与 1px #d0d7de 边线，状态靠 Label/StateLabel 表达",
-      avoid: "大块圆角阴影卡片墙与花哨渐变",
-    },
-    short: "代码协作与文档（GitHub Primer）",
-    source: "Primer（GitHub）",
-    stacks: [{ framework: 'react', pkg: '@primer/react' }],
-    files: ["content/color/primer.style--color.md", "content/color/primer.style--color-overview.md", "content/color/primer.style--base-scales.md", "content/color/primer.style--theming.md", "content/tokens/primer.style--color-themes.md", "content/type/primer.style--typography.md", "content/icons/primer.style--octicons-guidelines.md", "content/layout/primer.style--layout.md", "content/patterns/primer--notification-messaging.md", "content/layout/primer.style--responsive.md", "content/patterns/primer--data-visualization.md", "content/patterns/primer--degraded-experiences.md", "content/patterns/primer--empty-states.md", "content/patterns/primer--feature-onboarding.md", "content/patterns/primer--forms-overview.md", "content/patterns/primer--loading.md", "content/patterns/primer--navigation.md", "content/patterns/primer--progressive-disclosure.md", "content/patterns/primer--saving.md", "content/tokens/primer.style--primitives-token-names.md", "content/components/primer--action-bar.md", "content/components/primer--action-list.md", "content/components/primer--action-menu.md", "content/components/primer--autocomplete.md", "content/components/primer--avatar-pair.md", "content/components/primer--avatar-stack.md", "content/components/primer--avatar.md", "content/components/primer--banner.md", "content/components/primer--blankslate.md", "content/components/primer--box.md", "content/components/primer--branch-name.md", "content/components/primer--breadcrumbs.md", "content/components/primer--button-group.md", "content/components/primer--button.md", "content/components/primer--checkbox-group.md", "content/components/primer--checkbox.md", "content/components/primer--comment-box.md", "content/components/primer--data-table.md", "content/components/primer--dialog.md", "content/components/primer--form-control.md", "content/components/primer--heading.md", "content/components/primer--icon-button.md", "content/components/primer--icon.md", "content/components/primer--inline-message.md", "content/components/primer--label.md", "content/components/primer--link.md", "content/components/primer--nav-list.md", "content/components/primer--overlay.md", "content/components/primer--page-header.md", "content/components/primer--pagehead.md", "content/components/primer--pagination.md", "content/components/primer--popover.md", "content/components/primer--progress-bar.md", "content/components/primer--radio-group.md", "content/components/primer--radio.md", "content/components/primer--relative-time.md", "content/components/primer--segmented-control.md", "content/components/primer--select.md", "content/components/primer--selectpanel.md", "content/components/primer--skeleton-box.md", "content/components/primer--skeleton-text.md", "content/components/primer--spinner.md", "content/components/primer--split-page-layout.md", "content/components/primer--state-label.md", "content/components/primer--subnav.md", "content/components/primer--tab-nav.md", "content/components/primer--tab-panels.md", "content/components/primer--text-input-with-tokens.md", "content/components/primer--text-input.md", "content/components/primer--text.md", "content/components/primer--textarea.md", "content/components/primer--timeline.md", "content/components/primer--toggle-switch.md", "content/components/primer--tooltip.md", "content/components/primer--tree-view.md", "content/components/primer--truncate.md", "content/components/primer--underline-nav.md", "content/components/primer--underline-panels.md"],
-    note: "看板/仓库类走 PageHeader + UnderlineNav + 单行 hairline 指标带 + 紧凑 Box 列表/表（32px 控件，忌大块方框墙）；实时硬件/监控控制室不选 Primer 而转 Carbon；字阶、间距、动效按 GAP_RULES 成套补齐",
-  },
-  {
-    context: "创意与内容工具",
-    id: "project-spectrum",
-    scenario: {
-      use: "创意、内容、媒体工具，Adobe 生态，React 项目。",
-      switchTo: "数据密集后台换 Carbon；中文通用后台换 TDesign；非创意产品换行。",
-    },
-    surfaceGrammar: {
-      canvas: "中性灰阶工作台（light-gray / dark-gray 分层），工具栏与属性面板平齐贴合",
-      header: "紧凑工具顶栏，直接承载工具切换与导出动作，不做营销式大图头",
-      container: "4px 小圆角控件（默认高 32px），静默边线 + 清晰的激活态高亮",
-      avoid: "把工具面板做成松散的营销卡片",
-    },
-    short: "创意工具（Adobe Spectrum）",
-    source: "Spectrum（Adobe）",
-    stacks: [{ framework: 'react', pkg: '@adobe/react-spectrum' }],
-    files: ["content/color/spectrum.adobe.com--color.md", "content/type/spectrum.adobe.com--typography.md", "content/type/spectrum.adobe.com--typography-system.md", "content/layout/spectrum.adobe.com--spacing.md", "content/motion/spectrum.adobe.com--motion.md", "content/icons/spectrum.adobe.com--iconography.md", "content/layout/spectrum.adobe.com--component-spacing.md", "content/layout/spectrum.adobe.com--layout-spacing.md", "content/tokens/spectrum.adobe.com--tokens.md"],
-    note: "文章只给原则，数值取同版本官方 CSS token 快照 tokens/spectrum.adobe.com--tokens.md（@adobe/react-spectrum@3.47.7）；控件默认高 32px",
+    note: "招牌语法为 48px #161616 Global Shell + 视图 Tab / Content Switcher + 0px 直角通铺分栏、1px 齐平指标带与 DataTable（忌圆角白卡墙、双层框套框与抽屉堆叠；无 React 时直接用原生 HTML/CSS 落地）；原文仅含黑白灰底色与字阶公式，语义色从 Carbon 官方 Core tokens 取，字阶按 GAP_RULES 派生并记账",
   },
   {
     context: "复刻既有站点（Hallmark 识别）",
@@ -168,190 +116,191 @@ export const MAIN_SOURCES: MainSource[] = [
     files: [],
     note: "见 brands 分区里对应品牌的 DESIGN.md",
   },
-
   {
-    context: "Windows / Microsoft 365 应用（Fluent 生态）",
-    id: "project-fluent-2",
-    scenario: {
-      use: "Windows、Microsoft 365 生态应用，React 项目。",
-      switchTo: "跨平台 Web 后台换 TDesign 或 Carbon；Apple 原生换 Apple HIG；Android 原生按平台规范手写。",
-    },
-    surfaceGrammar: {
-      canvas: "浅中性底或品牌浅底画布（如 #ebf3fc / #fafafa）托起清晰白色层",
-      header: "品牌色/浅色顶栏或导航窗格，配合粘性右栏与清晰层级",
-      container: "4px/8px 圆角 + Fluent 轻阴影（elevation）与极淡描边",
-      avoid: "硬黑线重边框",
-    },
-    short: "Fluent 2",
-    source: "Fluent 2（Microsoft）",
-    stacks: [{ framework: 'react', pkg: '@fluentui/react-components' }],
-    files: ["content/tokens/fluent-2--tokens.md", "content/principles/fluent-2--introduction.md", "content/principles/fluent-2--styling.md", "content/color/fluent-2--color.md", "content/type/fluent-2--typography.md", "content/layout/fluent-2--layout.md", "content/motion/fluent-2--motion.md", "content/layout/fluent-2--elevation.md", "content/tokens/fluent-2--design-tokens.md", "content/a11y/fluent-2--focus.md", "content/components/fluent-2--button.md", "content/components/fluent-2--dialog.md", "content/components/fluent-2--menu.md", "content/markdown/learn.microsoft.com--brand-voice-above-all-simple-human.md", "content/markdown/learn.microsoft.com--top-10-tips-style-voice.md"],
-    note: "Fluent UI 官方文档、官方站基础页与 token：支持品牌浅底画布（如 #ebf3fc）+ 清晰层级与粘性右栏存根；Windows / M365 生态走这一行，Web 通用后台不拿它当默认",
-  },
-  {
-    context: "原生应用（iOS / macOS / visionOS）",
-    id: "project-apple-hig",
-    scenario: {
-      use: "iOS / macOS / visionOS 原生应用，或明确需要 Apple 半透明材质顶栏与分组分层气质的消费级多角色对话壳。",
-      switchTo: "常规 Web 通用中后台换 TDesign；开发者与控制台产品换 Primer 或 Umami；Windows / M365 生态换 Fluent 2。",
-    },
-    surfaceGrammar: {
-      canvas: "Grouped 分组底色（浅灰底配大圆角白色分组行，或纯白配半透明材质）",
-      header: "半透明毛玻璃（backdrop-filter）顶栏配大标题折叠，不用硬边框切割",
-      container: "10px–16px 连续圆角分组，列表项用内缩 hairline 分隔",
-      avoid: "直角硬边框表格与桌面端 1px 网格",
-    },
-    short: "Apple HIG",
-    source: "Apple HIG（人机界面规范）",
-    files: [
-      "content/color/developer.apple.com--color.md",
-      "content/color/developer.apple.com--dark-mode.md",
-      "content/color/developer.apple.com--materials.md",
-      "content/type/developer.apple.com--typography.md",
-      "content/type/developer.apple.com--writing.md",
-      "content/layout/developer.apple.com--layout.md",
-      "content/layout/developer.apple.com--right-to-left.md",
-      "content/layout/developer.apple.com--spatial-layout.md",
-      "content/icons/developer.apple.com--icons.md",
-      "content/icons/developer.apple.com--app-icons.md",
-      "content/icons/developer.apple.com--images.md",
-      "content/icons/developer.apple.com--sf-symbols.md",
-      "content/a11y/developer.apple.com--accessibility.md",
-      "content/a11y/developer.apple.com--inclusion.md",
-      "content/principles/developer.apple.com--branding.md",
-      "content/principles/developer.apple.com--immersive-experiences.md",
-      "content/principles/developer.apple.com--privacy.md",
-      "content/motion/developer.apple.com--motion.md",
-      "content/patterns/developer.apple.com--charting-data.md",
-      "content/patterns/developer.apple.com--collaboration-and-sharing.md",
-      "content/patterns/developer.apple.com--drag-and-drop.md",
-      "content/patterns/developer.apple.com--entering-data.md",
-      "content/patterns/developer.apple.com--feedback.md",
-      "content/patterns/developer.apple.com--file-management.md",
-      "content/patterns/developer.apple.com--going-full-screen.md",
-      "content/patterns/developer.apple.com--launching.md",
-      "content/patterns/developer.apple.com--live-viewing-apps.md",
-      "content/patterns/developer.apple.com--loading.md",
-      "content/patterns/developer.apple.com--managing-accounts.md",
-      "content/patterns/developer.apple.com--managing-notifications.md",
-      "content/patterns/developer.apple.com--modality.md",
-      "content/patterns/developer.apple.com--multitasking.md",
-      "content/patterns/developer.apple.com--offering-help.md",
-      "content/patterns/developer.apple.com--onboarding.md",
-      "content/patterns/developer.apple.com--playing-audio.md",
-      "content/patterns/developer.apple.com--playing-haptics.md",
-      "content/patterns/developer.apple.com--playing-video.md",
-      "content/patterns/developer.apple.com--printing.md",
-      "content/patterns/developer.apple.com--ratings-and-reviews.md",
-      "content/patterns/developer.apple.com--searching.md",
-      "content/patterns/developer.apple.com--settings.md",
-      "content/patterns/developer.apple.com--undo-and-redo.md",
-      "content/patterns/developer.apple.com--workouts.md",
-      "content/components/developer.apple.com--charts.md",
-      "content/components/developer.apple.com--image-views.md",
-      "content/components/developer.apple.com--text-views.md",
-      "content/components/developer.apple.com--web-views.md",
-      "content/components/developer.apple.com--boxes.md",
-      "content/components/developer.apple.com--collections.md",
-      "content/components/developer.apple.com--column-views.md",
-      "content/components/developer.apple.com--disclosure-controls.md",
-      "content/components/developer.apple.com--labels.md",
-      "content/components/developer.apple.com--lists-and-tables.md",
-      "content/components/developer.apple.com--lockups.md",
-      "content/components/developer.apple.com--outline-views.md",
-      "content/components/developer.apple.com--split-views.md",
-      "content/components/developer.apple.com--tab-views.md",
-      "content/components/developer.apple.com--activity-views.md",
-      "content/components/developer.apple.com--buttons.md",
-      "content/components/developer.apple.com--context-menus.md",
-      "content/components/developer.apple.com--dock-menus.md",
-      "content/components/developer.apple.com--edit-menus.md",
-      "content/components/developer.apple.com--home-screen-quick-actions.md",
-      "content/components/developer.apple.com--menus.md",
-      "content/components/developer.apple.com--ornaments.md",
-      "content/components/developer.apple.com--pop-up-buttons.md",
-      "content/components/developer.apple.com--pull-down-buttons.md",
-      "content/components/developer.apple.com--the-menu-bar.md",
-      "content/components/developer.apple.com--toolbars.md",
-      "content/components/developer.apple.com--path-controls.md",
-      "content/components/developer.apple.com--search-fields.md",
-      "content/components/developer.apple.com--sidebars.md",
-      "content/components/developer.apple.com--tab-bars.md",
-      "content/components/developer.apple.com--token-fields.md",
-      "content/components/developer.apple.com--action-sheets.md",
-      "content/components/developer.apple.com--alerts.md",
-      "content/components/developer.apple.com--page-controls.md",
-      "content/components/developer.apple.com--panels.md",
-      "content/components/developer.apple.com--popovers.md",
-      "content/components/developer.apple.com--scroll-views.md",
-      "content/components/developer.apple.com--sheets.md",
-      "content/components/developer.apple.com--windows.md",
-      "content/components/developer.apple.com--color-wells.md",
-      "content/components/developer.apple.com--combo-boxes.md",
-      "content/components/developer.apple.com--digit-entry-views.md",
-      "content/components/developer.apple.com--image-wells.md",
-      "content/components/developer.apple.com--pickers.md",
-      "content/components/developer.apple.com--segmented-controls.md",
-      "content/components/developer.apple.com--sliders.md",
-      "content/components/developer.apple.com--steppers.md",
-      "content/components/developer.apple.com--text-fields.md",
-      "content/components/developer.apple.com--toggles.md",
-      "content/components/developer.apple.com--virtual-keyboards.md",
-      "content/components/developer.apple.com--activity-rings.md",
-      "content/components/developer.apple.com--gauges.md",
-      "content/components/developer.apple.com--progress-indicators.md",
-      "content/components/developer.apple.com--rating-indicators.md",
-      "content/components/developer.apple.com--app-shortcuts.md",
-      "content/components/developer.apple.com--complications.md",
-      "content/components/developer.apple.com--controls.md",
-      "content/components/developer.apple.com--live-activities.md",
-      "content/components/developer.apple.com--notifications.md",
-      "content/components/developer.apple.com--snippets.md",
-      "content/components/developer.apple.com--status-bars.md",
-      "content/components/developer.apple.com--top-shelf.md",
-      "content/components/developer.apple.com--watch-faces.md",
-      "content/components/developer.apple.com--widgets.md",
-    ],
-    note: "Apple HIG 分栏应用采用半透明材质顶栏与分组分层；原文缺十六进制色板、px 间距与 ms 动效表，这三项按 GAP_RULES 成套回源并记账",
-  },
-  {
-    context: "轻量看板 / 开关与配置面板 / 极简 SaaS 官网（Umami）",
+    context: "中文业务中后台 / 轻量看板 / 开关与配置面板 / 极简 SaaS（Umami · 含 React 组件库）",
     id: "project-umami",
+    tier: "core",
     scenario: {
-      use: "轻量流量与业务分析看板、API/Webhook 密钥与配置台、Feature Flag 开关面板、现代极简技术向 SaaS 官网，以及需要原生亮/暗双主题、1px 细边框与 12px 圆角卡片的工具台。",
-      switchTo: "重型多视图工程控台、设备调试台与高密度执行轨迹表换 Carbon；代码协作/仓库/文档类开发者工具换 Primer；中文多表单通用业务中后台与稳健型企业官网换 TDesign；明确复刻特定品牌官网换品牌规范。",
+      use: "中文通用业务中后台、多表单配置台、轻量流量与业务看板、Feature Flag 开关面板及现代极简 SaaS 官网；React 工程可直接安装使用官方 MIT 组件库 `@umami/react-zen`（无需从零手搓基础控件），支持原生亮/暗双主题。",
+      switchTo: "重型多视图工程控台、设备调试台与高密度监控表换 Carbon；暗色键盘效率工作台换 Linear；硬件仪器与工业面板换 Teenage Engineering。",
     },
     surfaceGrammar: {
-      canvas: "纯白 #ffffff（或暗色 #111111）主画布，靠极淡 1px 细边框与 12px 圆角卡片立住结构",
-      header: "无重边框的极简顶栏（同底色或微透明吸顶 + 底部极细发丝线），左侧品牌字标 + 右侧简洁动作",
-      container: "12px 圆角卡片配连体 KPI 条，控件 6px 圆角",
+      canvas: "纯白 #ffffff 画布，暗色 #262626；1px 细边框分区分层，卡片与浮层用 #ffffff / #171717",
+      header: "无重边框的极简顶栏（同底色或微透明吸顶 + 底部 1px 发丝线），左侧品牌字标 + 右侧简洁动作",
+      container: "卡片 12px 圆角（站点实例实测，上游无此覆盖），控件高 36px，按钮与输入框用上游 .rounded 4px",
       avoid: "厚重灰底、大阴影与繁复的多层导航壳",
     },
     short: "轻量看板与开关台（Umami）",
-    source: "Umami（站点抽取）",
+    source: "Umami（Zen 开源设计体系）",
     stacks: [{ framework: 'react', pkg: '@umami/react-zen' }],
-    files: ["content/brands/designmd--umami.md"],
-    note: "只取表面语言与数值（#3080ff 主色、Light/Dark 双色板、Inter 字阶、6px/12px 圆角、150ms 微交互及 300ms 弹簧弹窗/加载动效，配连体 KPI 条与 Modal 渐进披露）；React 项目可直接选用 MIT 开源组件库 @umami/react-zen；页面版式与外壳结构不锁定原站，由 Hallmark 与 layouts 设计点自由选配",
-  }
+    files: [
+      "content/color/zen.umami.is--colors.md",
+      "content/color/zen.umami.is--themes.md",
+      "content/type/zen.umami.is--fonts.md",
+      "content/layout/zen.umami.is--spacing.md",
+      "content/layout/zen.umami.is--breakpoints.md",
+      "content/tokens/zen.umami.is--tokens.md",
+      "content/brands/designmd--umami.md",
+    ],
+    note: "基准取 @umami/react-zen 0.255.0（commit ec284fb）的 Zen token 与官方文档；主色、Inter 字体与 14px 正文取 Umami v3.5.0 应用层 global.css；站点实例另把主色改成 #3080ff、卡片圆角改成 12px，属实例覆盖（上游主色 #2b7fff、控件 4px、浮层 8px），两层不得混用，页面按选定层取值并记账。组件库 MIT；页面版式与外壳结构不锁定原站，由 Hallmark 与 layouts 设计点自由选配",
+  },
+  {
+    context: "AI 写作 / 长文阅读 / 知识库与人文出版平台（暖羊皮纸陶土风 · 网站参考）",
+    id: "project-claude-editorial",
+    tier: "core",
+    scenario: {
+      use: "AI 对话写作台、深度研究与知识出版、个人/团队专栏、长文编辑与需要温润人文纸感的消费级产品。",
+      switchTo: "高密度工程运维换 Carbon；多表单中文业务后台与看板换 Umami；暗色键盘任务流换 Linear。",
+    },
+    surfaceGrammar: {
+      canvas: "#faf9f5 暖羊皮纸底 + #efe9de 暖米辅面 + #181715 深炭代码块展示面，大面积留白、尽量简洁克制",
+      header: "无重边框的浅暖顶栏（同 #faf9f5 底色），衬线展示标 + 紧凑动作",
+      container: "优先单栏阅读流与宽裕留白（少卡片、少侧栏），深色代码展示区配 12px/16px 柔圆角，文字链/按钮用深珊瑚 #a9583e",
+      avoid: "三栏密集信息堆砌、多层边框线、卡片套卡片、冷灰蓝调工业框线、生硬全屏纯白或默认蓝钮",
+    },
+    short: "暖纸编辑与 AI 写作（Claude · 网站参考）",
+    source: "Claude（站点参考 · 暖纸陶土风）",
+    files: [
+      "content/brands/designmd--claude.md",
+      "content/tokens/claude.com--runtime.md",
+    ],
+    note: "由 claude.com 品牌规范卡与 1440×900 Chrome 实测补全组成；小字按钮用深压珊瑚 #a9583e（4.95:1），暖羊皮纸 #faf9f5 配衬线标题与 120-500ms 过渡",
+  },
+  {
+    context: "开发者基础设施 / 技术门户 / 极简几何工具站（黑白几何极简 · 网站参考）",
+    id: "project-vercel-mono",
+    tier: "core",
+    scenario: {
+      use: "云基础设施、AI/Deploy 开发者门户、API 计费与产品官网，强调极致黑白几何对比、代码与终端清晰度。",
+      switchTo: "需要暖色人情味与长文阅读换 Claude；需要中文通用后台多组件换 Umami；需要暗色键盘任务流换 Linear。",
+    },
+    surfaceGrammar: {
+      canvas: "#fafafa 柔白画布 + #ffffff 纯白卡片 + #eaeaea 1px 清晰网格线，局部用薄荷青 #50e3c2 / 紫 #7928ca / 粉 #ff0080 作图表与技术标签点缀",
+      header: "64px 通透轻底顶栏 + Geist 清晰字距 + #171717 纯黑主按钮",
+      container: "6px 规整控件圆角 + 8px 卡片圆角 + 1px 轻边线，依靠字号反差（64px vs 16px）立住层级",
+      avoid: "大面积饱和渐变背景墙、圆胖重阴影",
+    },
+    short: "黑白几何技术官网（Vercel · 网站参考）",
+    source: "Vercel（站点参考 · 黑白几何极简）",
+    files: [
+      "content/brands/designmd--vercel.md",
+      "content/tokens/vercel.com--runtime.md",
+    ],
+    note: "由 vercel.com 品牌规范卡与 1440×900 Chrome 实测补全组成；主按钮 #171717、同板辅色薄荷青/紫/品红仅作高亮与图表分层，过渡 150ms/300ms",
+  },
+  {
+    context: "消费级效率 / 跨区工具 / 轻量金融与计算器页（鲜柠深森林绿 · 网站参考）",
+    id: "project-wise-lime",
+    tier: "core",
+    scenario: {
+      use: "汇率/费用计算、跨境或消费级金融工具、健康/出行类高频效率页与需要强烈视觉辨识度的消费端产品。",
+      switchTo: "消费级触感钱包与账单页换 Family；企业内部多表单业务后台换 Umami；长文阅读与知识库换 Claude。",
+    },
+    surfaceGrammar: {
+      canvas: "#ffffff 纯白与 #e8ebe6 鼠尾草灰底分区，深森林绿 #163300 区块与 #e2f6d5 浅柠带交替节奏",
+      header: "76px 通栏轻顶栏 + 9999px 全胶囊 CTA（#9fe870 鲜柠绿底配 #163300 深森林字，9.9:1）",
+      container: "16px 大圆角计算卡与 9999px 胶囊动作条，白底正文与链接一律落深森林绿 #163300/#2f5711",
+      avoid: "把高明度鲜柠绿 #9fe870 直接当白底文字色（对比度不足）",
+    },
+    short: "消费级计算与金融（Wise · 网站参考）",
+    source: "Wise（站点参考 · 鲜柠深森林绿）",
+    files: [
+      "content/brands/designmd--wise.md",
+      "content/tokens/wise.com--runtime.md",
+    ],
+    note: "由 wise.com 品牌规范卡与 1440×900 Chrome 实测补全组成；#9fe870 仅配 #163300 深绿文字，白底主字用 #0e0f0c/#454745，过渡 150-350ms",
+  },
+  {
+    context: "暗色优先键盘工作台 / 任务流与研发工具（深空微光精度 · 网站参考）",
+    id: "project-linear-dark",
+    tier: "core",
+    scenario: {
+      use: "暗色优先的研发任务流、Issue/Roadmap 看板、命令面板驱动的桌面效率工具与高精度 SaaS 产品站。",
+      switchTo: "工业监控与运维控台换 Carbon；亮暗双主题轻量统计与后台换 Umami；需要暖色纸感长文换 Claude。",
+    },
+    surfaceGrammar: {
+      canvas: "#08090a / #010102 极暗底，靠四级微差暗表面（#0f1011 / #141517 / #191a1d）与 1px #23252a 发丝线分层",
+      header: "低噪半透明暗色顶栏 + 快捷键提示（⌘K）+ 暮光紫 #5e6ad2/#828fff 聚焦点缀",
+      container: "6px/8px 克制圆角暗表面块 + 1px 发丝边（交互控件轮廓 ≥ 3:1），状态绿 #27a644 仅落状态点",
+      avoid: "在极暗底上堆高亮度大白卡或花哨霓虹光晕",
+    },
+    short: "暗色键盘工作台（Linear · 网站参考）",
+    source: "Linear（站点参考 · 深空精度风）",
+    files: [
+      "content/brands/designmd--linear.app.md",
+      "content/tokens/linear.app--runtime.md",
+    ],
+    note: "由 linear.app 品牌规范卡与 1440×900 Chrome 实测补全组成；极暗四阶表面、#5e6ad2/#828fff 暮光紫与 100-200ms 干脆过渡",
+  },
+  {
+    context: "硬件仪器 / 合成器 / 物联网与工程面板目录（包豪斯工业 · 设计标杆）",
+    id: "project-teenage-engineering",
+    tier: "core",
+    scenario: {
+      use: "精密硬件仪器、音频合成器/物联网设备官网、工业工程面板与物理参数产品目录。",
+      switchTo: "重型多列 B2B 监控运维台换 Carbon；暗色键盘效率工具换 Linear；温柔人文长文换 Claude。",
+    },
+    surfaceGrammar: {
+      canvas: "#000000 / #0f0e12 纯黑顶脚托起 #d3d4d7 / #f5f5f5 工业冷灰面板，拒绝柔和渐变背景",
+      header: "极简纯黑单层精密图标+等宽字标顶栏，0px 边界或极细 1px 隔栅",
+      container: "1px #e5e5e5 / #b2b2b2 精密格栅配 0px 或收敛 8px 流体小圆角，微浮雕立体几何取代阴影堆叠",
+      avoid: "圆润糖果大圆角卡片、彩色营销渐变或花哨玻璃特效",
+    },
+    short: "硬件仪器与工业面板（Teenage Engineering · 设计标杆）",
+    source: "Teenage Engineering（站点抽取 · 包豪斯工业风）",
+    files: [
+      "content/brands/designmd--teenage.engineering.md",
+    ],
+    note: "基于 teenage.engineering 主页及 /products、/store 与 375×812 实测抽取；含 --te-grey-* 变量体系、1px 格栅与 150-200ms cubic-bezier(.3,0,.2,1) 过渡",
+  },
+  {
+    context: "消费级移动 App 官网 / 数字钱包 / 轻金融与触感交互界面（Display-P3 亲和 · 设计标杆）",
+    id: "project-family",
+    tier: "core",
+    scenario: {
+      use: "C 端 iOS/移动端产品官网、个人数字钱包与日常理财、零门槛亲和力及主打细腻 Tray 抽屉分步交互的消费应用。",
+      switchTo: "跨境汇率计算器与高对比金融效率页换 Wise；暗色键盘效率工作台换 Linear；硬核数据控制台换 Carbon。",
+    },
+    surfaceGrammar: {
+      canvas: "#fbfaf9 奶油微暖底配 #f6f4ef 暖沙浅面与 #ffffff 悬浮框，深炭 #282624 / #343433 作主墨与主钮",
+      header: "干净轻量导航 + 6px 导航芯片 + 9999px 胶囊动作按钮（移动端 ≥ 44px）",
+      container: "6px→12px→24px→72px 多层果冻圆角容器 + 1px #e8e8e8 细边，用 P3 紫/金/绿/蓝做图形与插画辅色分层",
+      avoid: "生硬直跳切屏、把浅亮蓝/绿直接当白底正文或白字按钮背景",
+    },
+    short: "C 端应用与触感交互（Family · 设计标杆）",
+    source: "Family（站点抽取 · 奶油 P3 亲和风）",
+    files: [
+      "content/brands/designmd--family.co.md",
+    ],
+    note: "基于 family.co 主页及 /developers、/features 与 375×812 实测抽取；奶油底 #fbfaf9、果冻多层圆角与 cubic-bezier(0.19,1,0.22,1) 指数动效",
+  },
+  {
+    context: "AI 语音/文本生产力工具官网 / 极简零阴影扁平叙事页（设计标杆）",
+    id: "project-typeless",
+    tier: "reference",
+    scenario: {
+      use: "AI 语音输入与写作工具官网、桌面端效率软件介绍页、前后对比演示页。",
+      switchTo: "高密度多维监控台或工业设备控制台换 Carbon / Umami；暗色键盘流开发者 IDE 换 Linear / Vercel。",
+    },
+    surfaceGrammar: {
+      canvas: "#ffffff 纯白画布配 #f5f5f5 柔灰容器面，仅在功能卡片顶部点缀薄荷/浅紫/暖杏/浅蓝四组低噪柔彩",
+      header: "88px 纯白吸顶页头，box-shadow: none，仅靠留白与单色胶囊主按钮收口",
+      container: "32px 外层大容器 / 24px 玻璃态内卡，全程零扩散阴影（box-shadow: none），靠明度差与 1px rgba(119,119,119,0.15) 细边分层",
+      avoid: "给平铺卡片或页头加投影、使用高饱和彩虹渐变光斑或堆叠粗边框",
+    },
+    short: "极简零阴影叙事（Typeless · 设计标杆）",
+    source: "Typeless（站点抽取 · 零阴影扁平柔彩风）",
+    files: [
+      "content/brands/designmd--typeless.md",
+    ],
+    note: "基于 typeless.com 1440×900 实测抽取；#ffffff/#f5f5f5 零阴影扁平分层、Prompt+Inter 字阶与双色阶主标题",
+  },
 ]
-
-/** 数值文章缺口与派生：examples/ 各站（含测试批次）的 FINDINGS.md 反复踩到的缺口收敛成回源规则。
- * 数值文章没覆盖的维度禁止现场各自派生（五站曾组合出五套互不对齐的间距）：先按下表回源取次源，
- * 回不到才走兜底档；例外与派生值连同理由记进 DECISIONS，缺口记进 FINDINGS。 */
-export type GapRule = {
-  /** 缺口维度 */
-  dim: string
-  /** 回源文章：数值文章缺这维度时改从这些原文取值，仍记 文件:行号 */
-  files: string[]
-  /** 处理与兜底 */
-  rule: string
-}
-
 export const GAP_RULES: GapRule[] = [
   {
     dim: '间距',
     files: ['content/layout/uisdc.com--code-for-design-of-spacing.md', 'content/layout/polaris.shopify.com--layout-tokens.md'],
-    rule: '数值文章没有 spacing scale 时从回源文章整套取一种尺度（8px 基数、优设 8/16/24/32/48/64、Polaris 4px 基数），全站只用这一套；批次默认取 8px 基数，换用别套回源必须在 DECISIONS 记理由；禁止拿字阶步进自己组合。',
+    rule: '数值文章没有 spacing scale 时从回源文章整套取一种尺度（8px 基数、优设 8/16/24/32/48/64、Polaris 4px 基数），全站只用这一套；默认取 8px 基数并标 derived；禁止拿字阶步进自己组合。',
   },
   {
     dim: '动效时长与缓动',
@@ -397,17 +346,17 @@ export const GAP_RULES: GapRule[] = [
   {
     dim: '组件阴影与底边',
     files: [],
-    rule: '数值文章只给按钮形态、没给阴影 hex 时，先查该组件的官方 CSS 取实际 box-shadow；拿不到才用 2px 当前文字色或主色压深做底边，标 derived 记进 DECISIONS；浅灰底只做填充，不承担控件边界。',
+    rule: '数值文章只给按钮形态、没给阴影 hex 时，先查该组件的官方 CSS 取实际 box-shadow；拿不到才用 2px 当前文字色或主色压深做底边，标 derived；浅灰底只做填充，不承担控件边界。',
   },
   {
     dim: '色值',
-    files: ['content/color/tdesign.tencent.com--color.md'],
-    rule: '数值文章只有语义规则没给色板数值时，要么回源取色板原文值（TDesign 色阶）做整套 token，要么成套派生逐条标 derived 记 FINDINGS；两半混用是缺陷。',
+    files: [],
+    rule: '数值文章只有语义规则没给色板数值时，从该选型自己的官方 token 或组件 CSS 取整套原文值；取不到就整套派生逐条标 derived，不得改用别的体系的色板。两半混用是缺陷。',
   },
   {
     dim: '字阶',
-    files: ['content/type/tdesign.tencent.com--fonts.md'],
-    rule: '数值文章没给字号时，回源取一套字阶原文值（TDesign 字阶）或派生 3-4 档标 derived；全站只用这一套，行高同源定。',
+    files: [],
+    rule: '数值文章没给字号时，从该选型自己的官方 token 取一套字阶原文值；取不到就派生 3-4 档标 derived。全站只用这一套，行高同源定，不拿别的体系的字阶顶替。',
   },
   {
     dim: '正文行长',
@@ -427,12 +376,22 @@ export const GAP_RULES: GapRule[] = [
   {
     dim: '触控目标与焦点环',
     files: ['content/a11y/w3c--wcag-2.2.md'],
-    rule: '数值文章没给目标尺寸时：桌面端紧贴选中选型原生控件高度（32px-36px，不强拉 44px 大块胶囊），任意可点目标高度 >= 24px（满足 WCAG 2.2 SC 2.5.8）；移动端（< 768px 或 coarse 指针）通过媒体查询抬高至 >= 44px；焦点环用 2px 实线加 2px 偏移高对比样式；标 derived。',
+    rule: '数值文章没给目标尺寸时：桌面端紧贴选中选型原生控件高度（32-44px，按选中行组件原文；原文没给按 32px 派生，不强拉 44px 大块胶囊），任意可点目标高度 >= 24px（满足 WCAG 2.2 SC 2.5.8）；移动端（< 768px 或 coarse 指针）通过媒体查询抬高至 >= 44px；焦点环用 2px 实线加 2px 偏移高对比样式；标 derived。',
   },
   {
     dim: '金额排版',
     files: [],
     rule: '数值文章没给金额排版时：两位小数、千分位分隔、负号在币种符号前、金额用 tabular-nums（数字字体缺字时按「数字字体」条降级），全站一套；标 derived。',
+  },
+  {
+    dim: 'raised（浮层与次级表面）',
+    files: [],
+    rule: '数值文章没有浮层色时从选中行色板内同族淡化一档（比 sheet 浅或深半档，保住层次），对比不达标再修；不从其他体系借色，标 derived。',
+  },
+  {
+    dim: 'danger / success（信号色）',
+    files: [],
+    rule: '数值文章没给信号色时整站各取一档：danger 与 success 的文字或图标对白底 ≥ 4.5:1（不达标在同族加深），只用于状态与报错，不当装饰色，标 derived。',
   },
 ]
 
@@ -446,7 +405,7 @@ export type MobilePattern = {
 export const MOBILE_PATTERNS: MobilePattern[] = [
   {
     component: '多列数据表（Table）',
-    rule: '二选一：① 改为结构化单列卡片列表（保留主标识、状态、核心 2–3 字段与操作按钮）；② 保留横向滚动容器 + 首列粘性 + 明确最小列宽。',
+    rule: '二选一：① 改为结构化单列卡片列表（保留主标识、状态、核心 2-3 字段与操作按钮）；② 保留横向滚动容器 + 首列粘性 + 明确最小列宽。',
     avoid: '直接 display:none 隐藏关键列，或硬挤导致文字竖排换行。',
   },
   {
@@ -455,9 +414,14 @@ export const MOBILE_PATTERNS: MobilePattern[] = [
     avoid: '临时手搓带 mask-image 渐隐 + 圆形浮动箭头按钮的奇异滚动条。',
   },
   {
+    component: '图表与趋势舞台（Chart / SVG Stage）',
+    rule: '图表容器必须设置 width: 100%; min-width: 0，SVG 使用 viewBox 自适应宽度；X 轴时间刻度自动抽稀至 3–4 个，时间窗切换钮与右侧数值不得被裁切。',
+    avoid: '固定像素宽度撑破 375px 视口，或用 sin/cos 生成规律假波浪。',
+  },
+  {
     component: '顶栏与多操作区（Header Actions）',
     rule: '主操作保留，次级操作超过 2 个时统一收进单一「更多」按钮或抽屉；无需顶栏的公开单页直接以页面标题起手。',
-    avoid: '白底加 1px 灰边空荡顶栏，或把 4–5 个链接硬塞成多行折行。',
+    avoid: '白底加 1px 灰边空荡顶栏，或把 4-5 个链接硬塞成多行折行。',
   },
   {
     component: '查询/表单 + 结果预览双栏',
@@ -495,15 +459,15 @@ export const REQUIRED_RULES: RequiredRule[] = [
   { key: 'review', label: '评审', title: '评审底线', tasks: ['s17'], desc: '按评审清单与逐页走查验收', stage: 'review' },
 ]
 
-/** 场景必选：命中就要走完的点层，不靠 AI 自己挑；对不上的场景直接跳过，命中但本期决定不做，在 DECISIONS 写一句理由 */
+/** 场景必选：命中就要走完的点层，不靠 AI 自己挑；对不上的场景直接跳过 */
 /** 必读点：场景命中就全读，由本库判定，AI 不许自己减。points 里的 id 必须能在设计地图找到，check-map 会校验 */
 export const REQUIRED_SCENARIOS: { id: string; when: string; why: string; points: string[] }[] = [
   { id: 's2', when: '所有项目', why: '骨架、栅格、信息架构与留白决定主画布克制与数值落地', points: ['flow-layout-basics', 'howto-visual-hierarchy', 'howto-ui-polish', 'patterns-progressive-disclosure'] },
-  { id: 's3', when: '所有项目', why: '色字距动效的取值口径与色板原文，缺一项就会出现裸值', points: ['flow-values', 'type-hierarchy-recipe', 'layout-spacing-values', 'motion-duration'] },
+  { id: 's3', when: '所有项目', why: '色字距动效的取值口径、色板原文与组件过渡微动效，缺一项就会出现裸值或生硬跳变', points: ['flow-values', 'type-hierarchy-recipe', 'layout-spacing-values', 'motion-duration', 'motion-semantics', 'motion-implementation'] },
   { id: 's16', when: '有界面就要验', why: '对比度、焦点与键盘是可访问性底线，高于任何风格', points: ['flow-a11y', 'a11y-wcag-checklist', 'a11y-contrast-threshold'] },
   { id: 's4', when: '有文案', why: '语气与微文案决定空态、报错、按钮说不说得清', points: ['flow-copywriting', 'markdown-cn-copywriting'] },
   { id: 's17', when: '所有项目', why: '评审底线是交付前最后一道逐条走查', points: ['flow-review', 'patterns-review-checklist'] },
-  { id: 's8', when: '有状态变化的功能', why: '空态、加载、错误、成功与过渡反馈要逐态造出来看', points: ['flow-states', 'patterns-feedback-criteria', 'motion-implementation'] },
+  { id: 's8', when: '有状态变化的功能', why: '空态、加载、错误、成功与组件过渡反馈要逐态造出来看', points: ['flow-states', 'patterns-feedback-criteria', 'motion-implementation', 'motion-disclosure', 'motion-inplace'] },
   { id: 's9', when: '有表单或提交', why: '校验时机、报错文案与错误恢复不能临场编', points: ['flow-form', 'components-form', 'a11y-form-structure'] },
   { id: 's5', when: '用了组件库或自建控件', why: '控件形态与组件库默认样式要按点对齐，不许留默认皮肤', points: ['flow-components', 'components-button-hierarchy'] },
   { id: 's7', when: '多页面或多分区', why: '导航层级与当前位置决定用户找不找得到', points: ['flow-navigation', 'patterns-global-nav'] },
@@ -524,12 +488,10 @@ export function requiredRulesFor(point: { id: string; tasks: string[] }): Requir
 export type UsageStep = {
   n: number
   title: string
-  /** 提示词原文（含审计模式）：AUDIT_PROMPT 由这一步拼，desc 是指南里的展开说明 */
+  /** 唯一提示词真源：AI_PROMPT、guide.json 与首页展示统一使用此字段 */
   prompt: string
-  /** 面向外部业务项目的精简提示词（去掉审计五件套/仓库脚本/多站批噪音，带显式门禁）；AI_PROMPT 优先使用此字段 */
-  publicPrompt?: string
   desc: string
-  /** 每步的判断依据：没有这条产物就算没走完，用来防「声称完成」 */
+  /** 每步的判断依据 */
   gate: string
   branch?: { title: string; desc: string }[]
 }
@@ -544,51 +506,45 @@ export const SHOW_PROJECT_SELECTION = true
 export const USAGE_STEPS: UsageStep[] = [
   {
     n: 1,
-    title: '拉包与定语境',
-    prompt: '先拉 `<站点地址>/ai/routing.json` 与 `<站点地址>/ai/reference-screens.json`（仓库内直接读本库源码与 `skills/hallmark/references/`；完整包在 `/ai/design-points.json`）。写三句：产品是什么、谁在用、他这次要完成的一件事；价格、时效、资质等未给硬事实以常规行内文字标 `[待确认]`（不套彩色徽标），不编。按产品同构从 `routing.json` 的 `main_sources`（7 套官方选型 TDesign / Carbon / Primer / Polaris / Spectrum / Fluent 2 / Apple HIG 与 Umami 平权分流，禁止拿英文品牌 `DESIGN.md` 硬套普通中文产品，也不预设默认落 TDesign）确定唯一选型行并写理由；若项目同时包含「公开用户端/移动端查询页」与「内部管理台」等多面应用，两面按各自端形态独立选型或独立画布与 CSS 入口（共享品牌色与字阶，但禁止后台 CSS 覆盖前台或互串边框色）。真实读取选中行 `files` 核心 token 原文与 `surface_grammar`（仓库外按需拉 `/md/<path>`）；点名主场景 `sX` 与附加场景。',
-    publicPrompt: '先拉 `<站点地址>/ai/routing.json` 与 `<站点地址>/ai/reference-screens.json`。用三句话明确产品、目标用户与核心任务（缺失事实标 `[待确认]`）。从 `main_sources` 按产品同构择一主源（多面应用如「公开用户端 vs 内部管理台」须拆面独立落画布与 CSS 入口，共享品牌色但不互串），真实读取 `files` 核心 token 原文与该选型的 `surface_grammar`，并点名命中场景。',
-    desc: '先拉总路由与首屏参考；写产品、用户、主任务三句；按产品同构定选型行、读核心 token 原文并点名命中场景；硬事实缺的标 [待确认]。',
-    gate: '包拿到手；产品、用户、主任务三句齐全；选型行已定、已读核心原文并写了理由；主场景与附加场景已点名并写了命中理由；补全项有标记。',
+    title: "定 Product Layout × Brand",
+    prompt: "若可联网，先拉 `https://hey-yx.com/ui-specs/ai/routing.json`、`https://hey-yx.com/ui-specs/ai/brands.json` 与 `https://hey-yx.com/ui-specs/ai/reference-screens.json`。**用户只需给大白话需求（哪怕只有一句话），以下设计规格全部由 AI 自动补全，不反问用户**：① 自动写清产品、用户、主任务（没给的硬事实标 `[待确认]`，同时自动编出 8–12 条能互相对账的真实业务样本数据，禁用「示例1/测试A」）；② **先按产品核心动作选 1 个 Product Layout**（只管骨架拓扑与疏密节奏，不写死色值，见 `/md/layouts/product--*.md`）：AI 入口/检索 → `product--single-focal-prompt`；实时参数/样张生成工具 → `product--bottom-dock-workbench`；代码/图表/AI 对比编辑 → `product--dual-pane-split-stage`；工单/缺陷/笔记/权限台 → `product--three-column-triage`；目录/更新日志/档案站 → `product--asymmetric-ledger-index`；白板/节点画布 → `product--spatial-infinite-canvas`；长文教程/硬件发布 → `product--full-bleed-band-editorial`；政务查询/汇率计算 → `product--single-task-form-receipt`；数据看板/监控驾驶舱 → `product--cockpit-dashboard`；③ **再结合 `/ai/brands.json` 的 `layout_affinity` 与 `/md/layouts/product-picker.md` 速查表，从全库 `content/brands/` 任选 1 套 Brand 锁定单源 Token**（不限制在少数几个首选，全库 80+ 品牌设计语言均可按产品气质直接选用；有官方组件库如 `Umami` / `Carbon` 直接选用，无官方组件库的 React + Tailwind 工程统一搭配 `shadcn/ui` 原语底座 + 该 Brand Token；下方仅列常见场景首选参考）：\n中文业务中后台、多表单配置台、轻量看板、极简 SaaS → `project-umami`（React 工程直接选用 `@umami/react-zen`）\n政务门户、公共服务查询、事业单位登录 → `project-cn-public`（族内三子档按页型三选一：部委门户 `chinatax` / 公安查询 `dzyz` / 单位登录 `estudy`，不跨档混用）\n工程控台、监控运维、高密度数据与设备调试 → `project-carbon`\n暗色优先的键盘工作台、任务流工具 → `project-linear-dark`\nAI 写作、长文阅读、知识库、出版 → `project-claude-editorial`（页面尽量简洁克制，优先单栏与宽裕留白）\n开发者基础设施、黑白几何技术官网 → `project-vercel-mono`\n跨境汇款、消费级计算与亮绿金融页 → `project-wise-lime`\n消费级移动 App 官网、圆润果冻触感钱包与账单 → `project-family`\n硬件仪器、合成器、工业面板目录 → `project-teenage-engineering`\n④ **AI 自动拍板 1 个产品专属实体视觉锚**（如：分诊/运维配真实日志流与 SLA 进度带，账单/工具配实时计算/样张舞台，看板配真实折线/柱图，阅读配刊头与批注，政务查询配证书样张与回执单），绝不交出只有纯表格/纯表单的素页面。联网拉 `https://hey-yx.com/ui-specs/md/<path>` 读选中 Layout 与 Brand 核心 token 原文。",
+    desc: "拉包；自动补全规格；按 9 套 Product Layout 定骨架疏密 + 从全库 Brand 单源锁 Token；React 中文后台优先用 @umami/react-zen。",
+    gate: "包拿到手；三句齐全；Product Layout 与 Brand 已定并已读核心原文；场景已点名。",
   },
   {
     n: 2,
-    title: '定方向与选点',
-    prompt: '按 `routing.json` 的 `method_required` 与 `required_scenarios`（场景必选表），命中的必读点全部拉取点详情（仓库外按需拉 `<站点地址>/ai/points/<id>.json`）并核对 `select` 与 `checks` 自测题，`points` 列出的 id 一个不漏，不自选删减；带 `method` 的点先读方法篇。读取点内 `articles` 原文（`/md/<path>`）时：必读本库原创合成篇（`ui-specs--*`）、通用研究/实操篇（`howto/`、`nngroup`、`learnui`、`uisdc`、`inclusive-components`）及属于第 1 步所选选型行的官方篇目；其余 6 套未选中选型的专属篇目跳过不读，W3C 长标准与百条速查表按需查验条款，不整篇灌入上下文。读完按 `点 id | 约束一句 | 落点件位` 对齐到本页（用不上的写 `不适用 + 理由`）。需要借鉴局部手法时定一个语气极端并从 `brands-*` 挑两个同源腔调锚比选（只借手法与气质，不硬套皮肤），至少 1 个手法改变主数据形状、至少 1 个承担产品动作。',
-    publicPrompt: '本地有 UISpecs 仓库时直接跑 `python3 <UISpecs>/scripts/pack-brief.py --source <选型id> --scenarios <sX,sY>` 一次拉齐所有必读点；线上模式则按 `routing.json` 的 `method_required` 与命中场景拉 `/ai/points/<id>.json` 提取核心 `checks` 并按需读选中选型原文（跳过其余未选中选型）。',
-    desc: '按 `method_required` 与 `required_scenarios` 全拉命中必读点并核对 `checks`；精读原创合成篇、通用研究实操与选中选型篇目（跳过其余 6 套未选体系），逐条对齐页面落点。',
-    gate: '方法篇与场景命中的必读点全部拉取并核对 `checks`，已按所选选型过滤精读原文，约束逐条有落点或不适用理由；如借用品牌手法则同源且有取舍与动作落点；数值主源已定。',
+    title: "定方向与选点",
+    prompt: "按 `routing.json` 的 `method_required` 与命中场景，拉取 `https://hey-yx.com/ui-specs/ai/points/<id>.json` 核对 `checks`，并**真正去读原文学做法、不只是抄色值**：① 读选中 Brand 对应品牌卡（`/md/brands/designmd--*.md`）与 `tokens/` 原文，学它的表面景深、材质层次与色彩语义，同时读选中 `Product Layout` 卡（`/md/layouts/product--*.md`）确认疏密分配；② 读命中设计点下的通用原文（`/md/patterns/*`、`/md/components/*`、`/md/dataviz/*`、`/md/a11y/*`）以及**动效动画指导**（`/md/motion/ui-specs--motion-implementation.md`、`/md/motion/nngroup.com--animation-duration.md` 与 `transitions.dev--*` 系列），把渐进披露、疏密节奏、组件过渡微动效、四态交互与无障碍做法真正用进页面，同时把 hex/px/ms 数值严格锁定在第 1 步选定的 Brand（离线时按本提示词内置规则执行）。",
+    desc: "按 `method_required` 与 `required_scenarios` 全拉命中点并核对 `checks`；通用文章（含动效指导）的结构与状态照收，数值只认选中 Brand。",
+    gate: "命中点全部拉取并核对 `checks`；数值主源锁定在唯一 Brand。",
   },
   {
     n: 3,
-    title: '定版式与灰模',
-    prompt: '按 `hallmark` skill 流程（读 `references/macrostructures.md`、`references/layout.md` 与 `references/flow.md`，仓库外拉 `/ai/reference-screens.json`、`routing.json` 的 `recent_macrostructures` 与 `layouts` 点）按产品动作与选中选型的招牌拓扑独立选 `macro`、`nav`、`footer` 与页底 `base`，避开最近 3 条 `macrostructure`（改版已有工具/控制台时禁止沿用旧卡片骨架只换皮肤，须按所选体系重构壳层与信息拓扑）。遵循渐进披露：在 `1280×800` 首屏直接露出核心舞台或主图/主表，低频配置与次级筛选按渐进披露点收进次级容器或视图标签页。做 3 套结构方案比选（审计模式出 3 张 480px 真数据无色灰模并记入 `DECISIONS.md`；业务项目在内部完成 2–3 套首屏结构比选，明确淘汰全页平铺表单方案），选定后再写 CSS。多站批声明 `<meta name="frame" content="batch=...; nav=...; footer=...; base=#xxxxxx">` 并满足同批避重。',
-    publicPrompt: '读取 `hallmark` 的 `references/macrostructures.md` 与 `references/layout.md`，结合 `reference-screens.json` 按产品动作与所选体系选定 `macro`、`nav`、`footer` 与 `base`（改版重构壳层不沿用旧皮）。**【写代码前硬门禁】写第一行 HTML/CSS 前，必须先输出一段 ≤ 15 行的设计决策单（① 选型与拆面方案；② 命中的 `required_scenarios` 点 ID；③ `hallmark` 2 套首屏结构比选与淘汰理由），未输出前禁止建文件。**',
-    desc: '按 `hallmark` 自由定 `macro`、`nav`、`footer`、`base` 并避重；改版重构壳层拓扑不留旧皮；1280×800 首屏直出核心工件并做渐进披露；完成 3 套结构比选后再写 CSS。',
-    gate: '已定 `macro`/`nav`/`footer` 与页底 `base` 且避开最近 3 条记录（多站批另含 `batch` 且 `nav`/`footer` 满足同批避重）；核心工件首屏直出；3 套结构比选有选定与淘汰理由。',
+    title: "定内容契约与视觉方向",
+    prompt: "按第 1 步选定的 `Product Layout` 与主任务确定首屏结构与内容密度，不跨布局混搭；1280×800 首屏把核心工作区完整露完。**反 AI 模板与去廉价感铁律（违者回炉）**：① **严禁通用 SaaS 粘性顶栏壳（Header Trap）**：后台/工作台禁止套用「48–56px 顶部粘性导航（Logo + 3–5 个按功能命名的平铺 Tab 如 概览/接口/测试台/密钥 + 状态/主题切换）+ 下方单列拼盘」，必须严格按选中 `Product Layout` 落外壳（如左侧常驻队列/导航 + 右侧主工作区），视图按**用户动作/对象流**命名；② 禁用顶部横排 3–4 格独立圆角 KPI 统计卡，且**禁止把趋势图/事件流/漏斗/来源硬压缩进 1280×800 首屏 2×2 网格**（主舞台舒展留白，次要拆解放下方自然延伸或进抽屉）；③ 禁用满屏浅底彩色胶囊标签（全屏非按钮胶囊 ≤ 6 个）；④ **严禁边框线嵌套与卡片套卡片**：不要外框套中框套内框、不要给列表和每行都加生硬 `1px` 灰框，独立浮层/面板改用**半透明描边环（`0 0 0 1px rgba(...)`）+ 多层定向柔影**，结构分层优先用**背景明度差（三阶表面景深）+ 留白 + 单侧极淡发丝线**；⑤ **禁止 AI 模糊彩虹光斑与拟物贴纸道具**：不要在标题背后垫彩虹光斑；现代金融/工具禁止硬画假印章、假条形码、锯齿纸边贴纸；主按钮加克制内高光与柔影；⑥ **禁止过度堆砌文本，讲究疏密关系与排印重心**：大号标题（`>= 36px`）收紧字距（`-0.02em` ~ `-0.03em`）与紧凑行高（`1.05`–`1.15`）；⑦ **警示/消息块左侧竖线禁圆角**：必须保持直角（`border-radius: 0`）；⑧ **禁止汉字单字头像与密集列表像素头像阵列**：列表人物直接用纯文本姓名 + 状态圆点 + 角色文字，Identicon 仅用于账号切换器；⑨ **禁止退化成素线框**：必须做出三阶表面景深与真实产品视觉锚。",
+    desc: "按 Product Layout 定结构与疏密，严守反 AI 模板、去边框、无圆角竖线、无汉字头像与质感铁律。",
+    gate: "布局结构与主任务对齐；首屏核心区完整露全；无边框嵌套与素线框退化。",
   },
   {
     n: 4,
-    title: '取值与落稿',
-    prompt: '数值一律只从第 1 步选中选型行 `files` 取，同一 token 只落一篇原文、不跨源拼值（缺失维度按 `GAP_RULES` 回源；审计模式逐条记 `content/完整路径:行号`）。先落原始字阶、间距、色板、圆角，再表面 token（`canvas / sheet / raised / inverse`），最后语义 token，组件不写裸值。画布底色、顶栏做法与容器边界严格按选中选型的 `surface_grammar` 落地（禁止整页铺死灰底 `#f3f3f3` + 白底带 1px 灰框顶栏的三明治默认皮肤，全站控件统一同一中性边框色，禁框套框）。移动端（`< 768px`）严格按 `routing.json` 的 `mobile_patterns` 降级（表格转卡片或清晰横滑、侧栏收为自然横滑 Tab 或抽屉、多操作收进更多菜单），禁止临时手搓奇异组件。按 `ui-ux-design` skill 与场景必读点把主流程可点态、四态（空/错/加载/超长）、ARIA 无障碍与克制的状态过渡动效写进初稿；文案只写产品真实事实，不贴「演示口径」自检词。',
-    publicPrompt: '数值只从第 1 步选型行取（缺失按 `GAP_RULES` 兜底）；先定义基础/表面/语义 token，组件不写裸值且控件边框色全站统一（用 `display: flex/grid` 时同步声明 `[hidden] { display: none !important; }`）。保持表面克制、少装饰（参考 `surface_grammar` 气质，不堆多余彩条、重色块与框套框）；`< 768px` 移动端按 `mobile_patterns` 降级。按 `ui-ux-design` 与必读点 `checks` 一次写入可点态、四态、ARIA 与克制过渡动效。',
-    desc: '按选中选型行唯一主源取值（审计模式记 `content/完整路径:行号`）；按选型与必读点分化表面分层、控件三级与图标质感；a11y、四态与克制过渡进初稿。',
-    gate: '同一 token 只认一篇原文，裸值为零（审计模式每个值有行号）；表面与控件层次贴合选型和必读点且无自检演示腔；a11y、四态与状态过渡在初稿；第 2 步必读约束均能指到落点。',
+    title: "取值与落稿",
+    prompt: "按固定顺序落稿：① `:root` 九个变量（canvas/sheet/raised/text/muted/line/accent/on-accent/radius），值只从第 1 步选中行取，同色板辅色与对比度修正只在选中行色板内同族派生，不跨源；② 骨架 header/main/footer，宽度与间距档对齐选型；③ 区块按第 3 步的内容契约与视觉方向写，页型件一个不少，信息疏密有致；④ 控件尺寸与圆角统一（桌面 32–44px，移动 ≥ 44px），**严禁多层四边边框线嵌套**（靠三阶底色明度差、半透明描边环+多层柔影与留白分层，主按钮带克制内高光；左侧带竖线的提示块禁圆角）；⑤ 状态与组件过渡动效：补齐默认/悬停/聚焦/选中/禁用/空/加载/错误四态，悬停与选中态要有清晰的表面色调变化；**按第 2 步动效指导为 Tab 切换、面板展开、弹层、数字/状态变化加入克制顺滑的微动效（150–260ms，只动 `transform`/`opacity`，不阻碍正常操作，支持 `prefers-reduced-motion: reduce`）**。人物头像与 Logo 用几何 SVG 算法生成，不用汉字单字。样式底线：`html` 与 `body` 都写 `overflow-x: clip`，色值与 font-family 全部走 `:root` 变量不写裸值，数字列用 `tabular-nums` 右对齐，动态大数字用 `clamp()` 自适应防止溢出容器，标题、标签、结果、表格里的金额与币种来自同一组当前状态。",
+    desc: "九个变量、骨架、区块、控件、状态与组件微动效按顺序落稿；数值全部走 `:root` token，讲究疏密关系。",
+    gate: "没有裸色值；区块与第 3 步内容契约一致；状态与组件过渡动效齐全。",
   },
   {
     n: 5,
-    title: '验收',
-    prompt: '四档 320 / 375 / 768 / 1280 无横向溢出、无控制台报错；正文对比度 ≥ 4.5:1、大字与控件边界 ≥ 3:1；键盘顺序完整且焦点环高对比瞬时可见；桌面控件贴合原生 32–36px 密度（≥ 24px），移动端 `< 768px` 触控目标 ≥ 44px；`prefers-reduced-motion` 下无动画；未开框架外部请求为 0。交付前按 `hallmark`（`sloplint`）、`interfaces`（`better-interface` 七域评审）与 `impeccable`（`craft-floor` / `critique-rubric`）完整复审一轮，并用去 logo 与主色复判是否仍认得出产品，不过线直接回炉重修（审计模式将各项实测读数写进 `FINDINGS.md`，仓库内跑 `check-ledger.py` 与 `check-frame.py`）。',
-    publicPrompt: '**机械脚本 + 浏览器看图 5 项挑刺（必做闭环）**：本地有 UISpecs 仓库时先跑 `python3 <UISpecs>/scripts/verify-site.py <目标目录>`；随后在 `320 / 375 / 768 / 1280` 截图自查，对照 `impeccable`（`craft-floor` / `critique-rubric`）与 `interfaces` 逐项核对：① 同行 `<select>`/`<input>`/`<button>` 文字垂直居中齐平（`<select>` 设匹配 `line-height` 与右内边距防压箭头）；② 不出现孤立折行单钮；③ 无文字贴边裁切；④ `375×812` 首屏主内容占比 ≥ 50%（次级控件已收拢）；⑤ 砍掉多余装饰线/重色块/框套框。中任一项即回炉修完复测。',
-    desc: '四档无溢出；对比度、键盘、逐态、桌面 >=24px/移动 >=44px 目标、减少动效、外部请求逐项实测；过 hallmark / interfaces / impeccable 复审与去 logo 主色复判（审计模式记入 FINDINGS 并跑 `check-ledger` / `check-frame`）。',
-    gate: '四档与对比度、键盘、逐态、触控、减少动效、外部请求均有实测验证；4-skill 复审与去 logo 主色复判通过（审计模式另有 `FINDINGS.md`、`check-ledger` 与 `check-frame` 结果）。',
+    title: "验收",
+    prompt: "**浏览器看图与四项硬门禁（缺一项禁止交付）**：① **五档视口实测**：在 `1440×900`、`1280×800`、`768×1024`、`375×812`、`320×568` 下均满足 `scrollWidth <= innerWidth`、无文字裁切、无侧栏内部滚动截断控件；`375×812` 首屏主内容 ≥ 50%（至少露出 4–6 行主队列/主表），`1280×800` 完整露全核心工作区；正文对比度 ≥ 4.5:1，桌面可点目标 ≥ 24px，移动 ≥ 44px；② **全状态实测**：在 DOM 中实际切换验证 `disabled`（禁用态）、`empty`（空态）与 `error`（错误态）的视觉一致性；③ **外壳自检**：确认未偷懒退回「52px 粘性顶栏 + 平铺功能 Tab」通用 SaaS 壳；④ **反 AI 味终检**：无顶部 3–4 格 KPI 卡、无首屏 2×2 硬塞、无多层边框嵌套、无圆角竖线提示块、无拟物贴纸、无汉字单字头像及密集列表像素头像阵列。**若第一眼像「白底/黑底 + 细线框」或通用后台模板，必须自己减信息、改骨架后再交付**。",
+    desc: "五档视口实测（1440/1280/768/375/320）、禁用/空/错误态实测、外壳自检与反AI味终检。",
+    gate: "五档视口无溢出；禁用/空/错误态实测一致；未套用通用顶栏壳。",
   },
   {
     n: 6,
-    title: '回炉与定稿',
-    prompt: '逐个真点主流程（筛选、排序、切换、提交、撤销、抽屉/弹窗显隐），核对操作前后状态与过渡，改完复测受影响项；多页项目加跨页一致性检查（页头、页脚、编号、线型与字阶同形）。定稿过评审底线 `s17`：普通业务项目默认直接交付可运行代码 + 5 行以内简短说明（所用选型行、必读点与 4 个 skill 执行情况、外壳 `nav/footer/base`、渐进披露收纳项、待确认项），不在业务仓库生成五件套过程文档；本库 `examples/` 或需求明确要求「审计模式」时，跑 `scripts/score-case.py <案例目录>` 并记入 `.hallmark/log.json`，交付 `index.html`、`DECISIONS.md`、`FINDINGS.md`、`preview.png`、`meta.json` 五件套。',
-    publicPrompt: '逐个实操主流程交互（切换、提交、弹窗显隐、快捷键与边界态）并复测受影响项。过 `s17` 底线后直接交付可运行代码，并附**极简验收清单**（如实写明：选型行、外壳 `nav/footer/base`、实测视口与交互项、4 个 skill 复审结果、以及任何未走完或降级项——**严禁未实测却声称全过**）。',
-    desc: '逐个真点主流程并记前后状态；定稿过评审底线 s17，业务项目直接交付代码与简短说明，审计模式（examples/）跑评分记 `.hallmark/log.json` 并交付五件套。',
-    gate: '主流程每步交互与过渡实测通过；多页项目跨页一致；评审底线通过；业务项目交付可运行代码与简短说明，审计模式五件套齐全且有评分与 log 记录。',
+    title: "键盘实操、减法评审与定稿",
+    prompt: "用 `Tab` 与 `Enter` 逐一实操主流程与全部交互控件（记录实测项，不可跳过）；对着 `1280×800` 实景图完成第二轮「去掉 Logo 与主色仍认得出产品」的减法评审（删掉废话副标题与无动机装饰）。四项硬门禁全部过关后交付可运行代码，附极简实测清单：Layout × Brand、外壳形态、五档视口实测值、禁用/空/错误态与键盘实操记录、减法删改点；没实测严禁写「通过」。",
+    desc: "Tab/Enter 实操全部控件 + 第二轮去 Logo 减法评审 + 输出四项硬门禁实测清单。",
+    gate: "Tab/Enter 走通全部控件；完成第二轮减法评审；实测清单完整无缺项。",
   },
 ]
 
@@ -618,20 +574,19 @@ export const TYPE_BY_DOMAIN: Record<string, InfoType> = {
   cases: 'cases',
 }
 
-/** 公开 AI 提示词（统一 6 步流程真源）：首页「复制提示词」直接复制这份 */
-export const AI_PROMPT = [
-  '【前置检查】确认当前环境可读取 `hallmark`、`ui-ux-design`、`interfaces`、`impeccable` 4 个 skill 的 `SKILL.md`（在 `~/.agents/skills/`、`~/.claude/skills/`、`.agents/skills/` 或 UISpecs `skills/`）。若缺失，先停下列出缺失项并提示用户从 `<UISpecs>/skills/` 复制到全局目录。',
-  '按 UISpecs + 4-Skill 融合闭环出稿：UISpecs 定选型与 `surface_grammar` → `hallmark` 比选 2–3 套骨架 → `ui-ux-design` 落四态与 ARIA → 写代码（不硬套旧模板）→ 浏览器 `1280×800` / `375×812` 真机截图挑刺 + `interfaces` / `impeccable` 复审修完再交。优先适配当前项目技术栈，无工程时产出零外部请求单文件 HTML。',
-  '底线（五条）：1. 7 套官方选型与 Umami 平权按产品同构择一；2. 公开用户端与内部管理台拆面独立落 CSS，不互串覆盖；3. 保持克制少装饰（参考 `surface_grammar` 气质，不堆 AI 味彩条、重色块与框套框）；4. `< 768px` 按 `mobile_patterns` 降级；5. 必须对着真实浏览器截图做一轮减法评审，去掉 logo 与主色仍认得出产品。',
-  ...USAGE_STEPS.map((s) => `${s.n}. ${s.title}：${s.publicPrompt ?? s.prompt}`),
-].join('\n\n')
+/** 公开 AI 提示词（唯一 6 步流程真源）：首页「复制提示词」与 guide.json 统一使用这份 */
+export const PROMPT_VERSION = '0.14'
 
-/** 仓库审计提示词（6 步严格模式）：用于 UISpecs 案例验收与行号溯源 */
-export const AUDIT_PROMPT = [
-  '按 UISpecs 审计模式出界面稿（交五件套与行号台账）。选中选型行是唯一数值源并逐条记 `content/完整路径:行号`，禁止拿英文品牌 DESIGN.md 硬套中文产品；外壳（`nav`/`footer`/`base`）按 `skills/hallmark/references/` 轮换并由 `check-frame.py` 验重。',
-  '运行环境：仓库内按本地路径读；仓库外按需拉 `<站点地址>/ai/routing.json`、`/ai/points/<id>.json`、`/ai/reference-screens.json` 与原文 `/md/<path>`，不读本地文件、不跑本地脚本。',
+export const AI_PROMPT = [
+  `【提示词版本 ${PROMPT_VERSION}】若可联网，执行前核对 https://hey-yx.com/ui-specs/ai/guide.json 的 prompt_version。`,
+  '【零依赖说明】本提示词可直接在任意环境独立运行，不依赖本地 UISpecs 仓库或本地技能文件；若能联网，按第 1、2 步拉取 https://hey-yx.com/ui-specs/ai/... 与 /md/... 原文；若无法联网，直接严格按本提示词内置的 Product Layout × Brand 口径、反 AI 模板铁律与反线框质感要求执行。',
+  '按下面 6 步走，流程不跳步：Product Layout 定骨架与疏密，Brand 定唯一官方 Token，数值走 `:root` token，验收看真机截图。优先适配当前项目技术栈（React 中文后台优先 `@umami/react-zen`），无工程时产出零外部请求单文件 HTML。',
+  '底线（五条）：1. Product Layout（9 类产品布局定骨架与疏密）× Brand（从全库 `content/brands/` 单源锁定 1 套品牌体系，含 9 套常用优选参照）两步定型，严禁只抄 Brand 颜色圆角却套用「52px 粘性顶栏 + 4 个平铺功能 Tab」通用 SaaS 壳；2. 公开用户端与内部管理台拆面独立落 CSS，不互串覆盖；3. 讲究设计师思维（单主角聚焦与 40%–60% 留白，禁止首屏 2×2 硬塞）与三阶表面景深，禁止多层边框嵌套、AI 模糊彩虹光斑、拟物贴纸道具（假印章/条形码）、圆角警示竖线、汉字单字头像及密集列表像素头像阵列；4. `< 768px` 按 `mobile_patterns` 降级，375 首屏露出 4–6 行主队列；5. 必须对着真实浏览器截图与 Tab/Enter 键盘实操做一轮减法评审，去掉 logo 与主色仍认得出产品。',
   ...USAGE_STEPS.map((s) => `${s.n}. ${s.title}：${s.prompt}`),
 ].join('\n\n')
+
+/** 兼容导出别名：与 AI_PROMPT 保持同一份提示词真源 */
+export const AUDIT_PROMPT = AI_PROMPT
 
 /** 维护规则：从旧 AGENTS.md 收敛成的短条目；页面不再展示，机器可读版在 /ai/guide.json 的 maintenance 字段 */
 export const MAINTENANCE_RULES: { title: string; items: string[] }[] = [
@@ -660,11 +615,11 @@ export const MAINTENANCE_RULES: { title: string; items: string[] }[] = [
     ],
   },
   {
-    title: '回流',
+    title: '校验',
     items: [
-      '每站 FINDINGS 收官把新缺口回填「数值文章缺口与派生」，取值记录格式问题回填模板',
-      '同一缺口不许在两个站重复出现：第二次出现说明规则没写进 guide',
-      '取值记录交付前跑 scripts/check-ledger.py 过格式；外壳避重跑 scripts/check-frame.py；改过设计地图跑 scripts/check-map.py 核对场景、点与文章三者一致',
+      '新收或删改文章后跑 python3 scripts/check-source-coverage.py 查覆盖与全库引用坏链',
+      '改过设计地图跑 python3 scripts/check-map.py 核对场景、点与文章三者一致',
+      '改过 skills/ 跑 python3 scripts/check-skills.py，构建后跑 python3 scripts/check-dist-links.py site/dist --base /ui-specs',
     ],
   },
   {
@@ -692,13 +647,15 @@ export function buildGuideMarkdown(
   const lines: string[] = []
   lines.push('# 指南：怎么用本库')
   lines.push('')
+  lines.push(`提示词版本 ${PROMPT_VERSION}（与 /ai/guide.json 的 prompt_version 同源）。`)
+  lines.push('')
   lines.push('先按语境选一行项目选型，数值只从这一行的原文取，一个值不跨来源拼；可访问性底线高于任何风格。')
   lines.push('')
   lines.push('## 分工')
-  lines.push('结构与数值解耦、7 套选型平权分流：按产品语境从项目选型方案确定唯一数值底座（TDesign / Carbon / Primer / Polaris / Spectrum / Fluent 2 / Apple HIG，不把任一体系或 `#ffffff/#f3f3f3` 当默认通用外壳，也不拿英文品牌 `DESIGN.md` 硬套中文产品）。结构与外壳在仓库内走 Hallmark 件库（`macro`、`nav`、`footer` 配合 `.hallmark/log.json` 与 `check-frame.py` 避重），在仓库外参考 `/ai/reference-screens.json` 与 `howto`/`layouts` 设计点自由组合；控制台、看板、比价表在 1280×800 首屏直接露出主图表或主表行，多指标用 1px 齐平分割带且桌面保留 32-36px 原生控件密度（移动端 < 768px 扩至 ≥ 44px）。')
+  lines.push('Product Layout × 全库 Brand 正交定型、全库文章通用、Skill 按需协同：先按产品核心动作从 9 套 `Product Layout`（`/ai/layout-presets.json`）定骨架拓扑与疏密节奏，再从全库 `content/brands/` 任选 1 套 Brand 锁定唯一官方 Token（带官方组件库或运行时 Token 的优选参照见下方 `main_sources`；无官方组件库的 React + Tailwind 工程统一搭配 `shadcn/ui` 原语底座，见 `content/patterns/ui-specs--shadcn-tailwind-architecture.md`）。**全库文章通用**：模式、组件交互、图表解剖、无障碍、布局与动效编排等通用文章适用于全部选型，只将 hex/px/ms 数值锁定在选中 Brand；交互主色单源取，同时鼓励从同色板取非主色相做辅色分层（分区底带、信息图形、数据图谱、状态标签），不因怕错而保守退缩。**Skill 按需协同**：`uispecs` 自动补全规格并串起全流程，`anti-ai-slop` 守住反模板与双视口约束，`hallmark` / `ui-ux-design` / `interfaces` / `impeccable` 分别负责构图、四态与 ARIA、对齐减法与视觉底线。')
   lines.push('')
   lines.push('## 一次生成多个站怎么挑版式与配色')
-  lines.push('一次生成多个站时，需求写产品、用户、主任务与关键内容，缺的事实标 [待确认] 或演示口径；版式与强调色在开批前按表分配，每站一份版式骨架与一个强调色，并写一句为什么是这组，选完直接用在这次生成里，不写进项目文件。挑件依据是 Hallmark 版式与布局规范（`skills/hallmark/references/macrostructures.md` 与 `layout.md`）：先按产品形态定位，再挑合适的结构与壳层，不强行凑件数。强调色只在该站色彩点的色板原文里取，挑完写一句为什么。单站生成不按这条批量流程走；版式交给 Hallmark，强调色按色彩点的色板当场挑。')
+  lines.push('一次生成多个站时，自动补全产品、用户、主任务与 8–12 条可互相对账的业务数据，在 `Product Layout × 全库 Brand` 下按产品动作错开布局与色相（暖纸陶土/紫橙/森林绿/鲜柠绿/猩红/奶油黄橙/黑白几何/深空暗色/石墨灰/蓝），禁止整批全落蓝系与同一骨架。强调色与辅色只在该站选中 Brand 的色彩原文里取；单站生成同样先定 Layout 再锁 Brand 落稿。')
   lines.push('')
   lines.push('## 场景必选')
   lines.push('按项目实际功能判：表里的场景对得上就走完对应设计点，对不上就跳过，不硬凑；命中但本期决定不做，写一句理由。标「所有项目」的三行（S2、S3、S17）是所有项目都要过的底子。')
@@ -728,12 +685,12 @@ export function buildGuideMarkdown(
     lines.push('')
   }
   if (SHOW_PROJECT_SELECTION) {
-    lines.push('## 项目选型方案')
-    lines.push('一个项目只选一行。这一行是数值的唯一源头：间距、字阶、色板、圆角、线型只从它的基准规范文章取，别的来源只出原则与反例。按语境选，不按「哪个常见」选。')
+    lines.push('## Brand 品牌指引（官方 Token 单源）')
+    lines.push('一个项目只从全库 `content/brands/` 单源锁定 1 套 Brand（下表列出带官方组件库或运行时 Token 的优选参照），搭配 1 个 Product Layout 骨架。选中 Brand 是数值的唯一源头：间距、字阶、色板、圆角、线型只从它的基准规范文章取。')
     lines.push('')
     lines.push('| 产品语境 | 基准规范 | 框架 / 组件库 | 数值文章 |')
     lines.push('| --- | --- | --- | --- |')
-    for (const m of MAIN_SOURCES.filter((x) => !x.archived)) {
+    for (const m of MAIN_SOURCES.filter((x) => !x.archived && x.files.length > 0)) {
       const files = m.files.length ? `${m.files.length} 篇（见该行 \`project-*\` 点的 articles）` : m.note || '见 brands 分区'
       const stacks = m.stacks?.map((s) => `${s.framework === 'react' ? 'React' : 'Vue'} 用 ${s.pkg}`).join('、') || '无'
       lines.push(`| ${m.context} | ${m.source} | ${stacks} | ${files} |`)
@@ -743,7 +700,7 @@ export function buildGuideMarkdown(
     lines.push('')
   }
   lines.push('## 数值文章缺口与派生')
-  lines.push('数值文章没覆盖的维度禁止现场各自派生（五个案例曾组合出五套互不对齐的间距）：先按下表回源取次源，回不到才走兜底档；例外与派生值连同理由记进 DECISIONS，缺口记进 FINDINGS。')
+  lines.push('数值文章没覆盖的维度禁止现场各自派生：先按下表回源取次源，回不到才走兜底档并标 `derived`。')
   lines.push('')
   lines.push('| 缺口维度 | 回源文章 | 处理与兜底 |')
   lines.push('| --- | --- | --- |')

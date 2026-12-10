@@ -69,3 +69,18 @@ SwiftUI provides a powerful and streamlined way to add motion to your app. If yo
 | June 10, 2024 | Added game-specific examples and enhanced guidance for using motion in games. |
 | February 2, 2024 | Enhanced guidance for minimizing peripheral motion in visionOS apps. |
 | June 21, 2023 | Updated to include guidance for visionOS. |
+
+## 官方 API 默认时长（非 HIG 规定）
+
+HIG 的 Motion 篇只给动效原则，不给毫秒或秒数。下面这些是 Apple 官方 API 文档里的默认时长，供实现参考，不和 HIG 规范混为一谈。
+
+| API | 默认时长 | 来源 |
+| --- | --- | --- |
+| SwiftUI `Animation.default`（iOS 17 起） | response 0.55 秒，dampingFraction 1.0，blendDuration 0.0 | [Animation.default](https://developer.apple.com/documentation/swiftui/animation/default) |
+| SwiftUI `Animation.easeInOut` | 0.35 秒 | [easeInOut](https://developer.apple.com/documentation/swiftui/animation/easeinout) |
+| SwiftUI `Animation.easeIn` | 0.35 秒 | [easeIn](https://developer.apple.com/documentation/swiftui/animation/easein) |
+| SwiftUI `Animation.easeOut` | 0.35 秒 | [easeOut](https://developer.apple.com/documentation/swiftui/animation/easeout) |
+| SwiftUI `Animation.linear` | 0.35 秒 | [linear](https://developer.apple.com/documentation/swiftui/animation/linear) |
+| UIKit `UIView.setAnimationDuration(_:)` | 0.2 秒 | [setAnimationDuration](https://developer.apple.com/documentation/uikit/uiview/setanimationduration(_:)) |
+| Core Animation `CALayer.add(_:forKey:)` 未设 duration 时 | 0.25 秒 | [CALayer.add](https://developer.apple.com/documentation/quartzcore/calayer/add(_:forkey:)) |
+| AppKit `NSViewAnimation` | 0.5 秒 | [NSViewAnimation](https://developer.apple.com/documentation/appkit/nsviewanimation) |

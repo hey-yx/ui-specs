@@ -376,3 +376,13 @@ Product tiles are square-cornered and close to 1:1 on the home page; category ca
 - Don't use pure black for text; use `{colors.ink}`.
 - Don't add drop shadows to tiles or cards; keep shadows for floating buttons and the sticky purchase bar.
 - Don't set headings heavier than 600 or track type positively.
+
+## Responsive Behavior
+
+| Name | Width | Key Changes |
+|---|---|---|
+| Wide | ≥ 1200px | Full desktop grids, 1200px store container |
+| Desktop | 1024–1199px | Store gallery and purchase column tighten |
+| Tablet | 769–1023px | Nav condenses; two-up tiles remain |
+| Mobile | ≤ 768px | Nav collapses to a menu; tiles, comparison columns and the store split stack to one column |
+| Small | ≤ 456px | Compact type and tile heights |

@@ -7,7 +7,7 @@
 
 用法：
   python3 scripts/check-source-coverage.py            两项都跑，输出 markdown
-  python3 scripts/check-source-coverage.py --write    把报告写进 site/design/source-coverage.md
+  python3 scripts/check-source-coverage.py --write    把报告写进 design-coverage.md
   python3 scripts/check-source-coverage.py --check    只比对报告与当前数据，不一致退出 1（每日巡检用）
   python3 scripts/check-source-coverage.py --json     覆盖结果输出 JSON
   python3 scripts/check-source-coverage.py --refs     只跑引用体检
@@ -102,7 +102,7 @@ def ref_targets():
             continue
         if rel == "scripts/check-source-coverage.py":
             continue
-        if rel == "site/design/source-coverage.md" or rel.startswith("site/public/"):
+        if rel == "design-coverage.md" or rel.startswith("site/public/"):
             # 报告自身与 public 下的构建副本：前者会把坏链表算成新引用，后者是生成物
             continue
         try:
@@ -114,7 +114,7 @@ def ref_targets():
     return found
 
 
-REPORT = ROOT / "site/design/source-coverage.md"
+REPORT = ROOT / "design-coverage.md"
 
 
 def render(rows: list, bad: int, refs: list, broken: list) -> str:
@@ -168,7 +168,7 @@ def main() -> int:
         current = REPORT.read_text(encoding="utf-8") if REPORT.exists() else ""
         if current != text:
             print(
-                "site/design/source-coverage.md 与当前数据不一致："
+                "design-coverage.md 与当前数据不一致："
                 "跑 python3 scripts/check-source-coverage.py --write"
             )
             return 1

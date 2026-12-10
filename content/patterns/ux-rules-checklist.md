@@ -418,7 +418,7 @@ publisher: "ui-ux-pro-max 规则速查"
 
 - **上游一手规范**：WCAG 2.2 Focus、GitHub Primer 交互模式
 - **排序**：按上游编号（主题连续顺序），严重度逐条标注
-- **库内对应文章**：`content/a11y/web.dev--a11y-focus.md`、`content/patterns/primer--navigation.md`
+- **库内对应文章**：`content/a11y/web.dev--a11y-focus.md`、`content/patterns/carbon--global-header.md`
 
 **28. Focus States** · 严重度 高（High）
 
@@ -652,7 +652,7 @@ publisher: "ui-ux-pro-max 规则速查"
 
 - **上游一手规范**：GitHub Primer 通知消息、IBM Carbon 通知模式
 - **排序**：按上游编号（主题连续顺序），严重度逐条标注
-- **库内对应文章**：`content/patterns/primer--notification-messaging.md`、`content/patterns/carbon--notification-pattern.md`
+- **库内对应文章**：`content/patterns/carbon--notification-pattern.md`
 
 **78. Loading Indicators** · 严重度 高（High）
 
@@ -712,7 +712,7 @@ publisher: "ui-ux-pro-max 规则速查"
 
 - **上游一手规范**：GitHub Primer 新功能引导
 - **排序**：按上游编号（主题连续顺序），严重度逐条标注
-- **库内对应文章**：`content/patterns/primer--feature-onboarding.md`
+- **库内对应文章**：`content/patterns/primer--progressive-disclosure.md`
 
 **88. User Freedom** · 严重度 中（Medium）
 
@@ -796,7 +796,7 @@ publisher: "ui-ux-pro-max 规则速查"
 
 - **上游一手规范**：Polaris 字体与字阶、Practical Typography
 - **排序**：按上游编号（主题连续顺序），严重度逐条标注
-- **库内对应文章**：`content/type/polaris.shopify.com--font-and-typescale.md`、`content/markdown/practicaltypography.com--type-composition.md`
+- **库内对应文章**：`content/type/polaris.shopify.com--using-type.md`、`content/markdown/practicaltypography.com--type-composition.md`
 
 **72. Line Height** · 严重度 中（Medium）
 

@@ -29,6 +29,17 @@ export interface SearchIndex {
   inv: Record<string, string>
 }
 
+/** 纯文本 → 可索引词集合（构建期与客户端共用分词口径） */
+export function tokenizeText(text: string): Set<string> {
+  const terms = new Set<string>()
+  const lower = text.toLowerCase()
+  for (const w of lower.match(/[a-z][a-z0-9+#.-]{1,}/g) ?? []) terms.add(w)
+  for (const seg of lower.match(/[一-鿿]+/g) ?? []) {
+    for (let i = 0; i < seg.length - 1; i++) terms.add(seg.slice(i, i + 2))
+  }
+  return terms
+}
+
 /** 正文 → 可索引词集合 */
 export function tokenize(body: string): Set<string> {
   const text = body
@@ -38,14 +49,8 @@ export function tokenize(body: string): Set<string> {
     .replace(/[#>*_`|~-]/g, ' ')
     .replace(/\s+/g, ' ')
     .trim()
-    .toLowerCase()
 
-  const terms = new Set<string>()
-  for (const w of text.match(/[a-z][a-z0-9+#.-]{1,}/g) ?? []) terms.add(w)
-  for (const seg of text.match(/[一-鿿]+/g) ?? []) {
-    for (let i = 0; i < seg.length - 1; i++) terms.add(seg.slice(i, i + 2))
-  }
-  return terms
+  return tokenizeText(text)
 }
 
 /**

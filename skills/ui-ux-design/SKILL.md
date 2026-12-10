@@ -5,7 +5,7 @@ license: MIT
 argument-hint: "[screen | flow | states | components | tokens | ethics | audit]"
 metadata:
   author: Antonin Januska
-  version: "0.1"
+  version: "0.2"
   tags: [ux, ui, interaction-design, information-architecture, design-tokens, accessibility, usability, deceptive-patterns, aria]
 ---
 
@@ -91,6 +91,7 @@ Then vary those by **permission and user type** — an admin, a read-only viewer
 Nine, not five: default, hover, pressed, focus, disabled, loading, success, error, selected. The last four are the ones that get skipped, and each carries a behavioral rule rather than just a style — the full table, its CSS hooks, and a reference implementation are in [INTERACTION.md](references/INTERACTION.md).
 
 - **Transitions run 100–200ms**, 150ms as the default — slower reads as sluggish, faster gets missed.
+- **A reload is not an entrance.** This user rejects decorative page-load animation: a refresh renders content at first paint, with only hover/pressed/focus transitions. A page fade, staggered card pop, or background fade on every reload delays content and reads as flicker, not polish.
 - **On touch, active and loading carry the whole feedback burden**, since hover never fires. An affordance that only appears on hover is invisible on a phone, and hover-triggered tooltips need a tap-triggered equivalent.
 - **Primary and secondary actions must be distinguishable at a glance**, or users hesitate on every choice.
 

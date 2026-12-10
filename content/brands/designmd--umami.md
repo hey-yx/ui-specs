@@ -6,7 +6,7 @@ tag: "品牌规范"
 fetched: 2026-11-23
 status: full
 id: brands-83
-publisher: "Umami 站点抽取"
+publisher: "Umami 应用层实测"
 ---
 
 # Umami · 品牌设计语言（DESIGN.md）
@@ -17,7 +17,9 @@ publisher: "Umami 站点抽取"
 
 Umami v3.5.0（基于 Zen UI + Tailwind v4）是一套**极简高对比、1px 细边框（Hairline）驱动的现代数据看板与工具型表面语言**：中性灰阶画布托举纯白（暗色模式下为炭黑）卡片，以克制的电光蓝 `#3080ff` 作为唯一主交互与数据主色，搭配等宽对齐的粗体数字与轻量状态反馈。
 
-> **选型调配边界**：本卡只锁定**表面语言、色板、字阶、圆角、组件质感与动效数值**；**页面版式与外壳结构不锁定 Umami 原站的左侧悬浮栏**，生成具体页面时由 Hallmark 与 `layouts` 设计点根据产品动作灵活调配（可用于顶部导航、分栏工作台、单栏仪表盘或紧凑工具页）。
+> **搭配边界**：本卡只锁定**表面语言、色板、字阶、圆角、组件质感与动效数值**；**页面版式与外壳结构不锁定 Umami 原站的左侧悬浮栏**，生成具体页面时由 Product Layout 与 `hallmark` 根据产品动作灵活调配（可用于顶部导航、分栏工作台、单栏仪表盘或紧凑工具页）。
+
+**数值口径**：本卡是 `umami.hey-yx.com` 实例实测，与组件库默认值不完全相同。上游 `@umami/react-zen@0.255.0`（commit ec284fb）的默认值见 `content/tokens/zen.umami.is--tokens.md`；生成页面时选一层取值，不混用。已知差异：主色 `#3080ff` 对上游 `#2b7fff`；按钮与输入框圆角 `6px` 对上游 `.rounded` 的 `4px`；卡片 `12px` 对上游浮层的 `8px`；Info / Success / Warning 三个状态色的取色与上游不同，按本卡值为准。`36px` 控件、`14px` 正文、灰阶与 `150/200/300ms` 动效与上游一致。
 
 **核心特征：**
 - **双主题原生对等**：通过 `html[data-theme="light" | "dark"]` 切换，亮色浅灰画布 `#fafafa` + 纯白卡片 `#ffffff`；暗色深灰画布 `#262626` + 炭黑卡片 `#171717`，主品牌蓝 `#3080ff` 在双模式下保持一致。
@@ -43,7 +45,7 @@ Umami v3.5.0（基于 Zen UI + Tailwind v4）是一套**极简高对比、1px �
 | 卡片 / 浮层 | `--zen-surface` / `--zen-surface-overlay` | `#ffffff` | `#171717` | 内容卡片、侧栏容器、下拉浮层 |
 | 反色表面 | `--zen-surface-inverted` | `#171717` | `#f5f5f5` | Tooltip 等反色提示胶囊底色 |
 | 凹陷 / 激活底 | `--zen-surface-sunken` / `--zen-interactive-bg` | `#f5f5f5` | `#262626` | 激活导航项、次级按钮默认底、Switch 未选轨道 |
-| 交互悬停 / 按下 | `--zen-interactive-hover` / `--zen-interactive-pressed` | `#e5e5e5` / `#d4d4d4` | `#404040` / `#525252` | 次级/幽灵按钮 hover 与 active |
+| 交互悬停 / 按下 | `--zen-interactive-bg-hover` / `--zen-interactive-bg-pressed` | `#e5e5e5` / `#d4d4d4` | `#404040` / `#525252` | 次级/幽灵按钮 hover 与 active |
 | 主文字 | `--zen-fg` | `#171717` | `#f5f5f5` | 标题、KPI 数值、正文 |
 | 次要文字 | `--zen-fg-muted` | `#737373` | `#a1a1a1` | 副标题、说明、未激活 Tab |
 | 禁用文字 | `--zen-fg-disabled` | `#a1a1a1` | `#737373` | 禁用控件、占位符 |
@@ -75,6 +77,20 @@ Umami v3.5.0（基于 Zen UI + Tailwind v4）是一套**极简高对比、1px �
 | 正文与控件 | `14px`（`0.875rem`） | `400` / `500` | `1.4`–`1.5` | 按钮（`500`）、导航项、表格与说明正文 |
 | 移动端输入 | `16px` | `400` | `1.5` | 避免 iOS Safari 聚焦自动缩放 |
 | 辅助元信息 / 胶囊 | `12px–13px` | `500` | `1.3` | 涨跌徽章、图例、轴刻度 |
+
+---
+
+## v3 控制台壳层与数据看板实测（1440×900，2026-12-09）
+
+> 实测来源：`https://cloud.umami.is` 与 `https://umami.hey-yx.com`（Next.js + Tailwind v4 + `@umami/react-zen`）。
+
+- **整体骨架拓扑**：
+  - **左侧悬浮圆角侧边栏**：`240px` 宽，四周外边距 `8px`（`m-2`），白底 `--zen-surface`（`#ffffff`）+ `1px solid #d4d4d4` 边框 + `6px` 圆角（`--zen-radius: 0.375rem`），悬浮在 `--zen-surface-raised`（`#fafafa`）画布上；导航项高 `36px`（`min-h-9`），激活态 `bg-surface-sunken`（`#f5f5f5`）。Settings 独立页切换为 `260px` 左侧导航（容器 `max-width: 1000px`）。
+  - **无通栏顶栏的主工作区**：左上角浮放团队/站点下拉按钮（`36px` 高），主内容居中容器 `max-width: 1320px`，页头 `py-6 mb-6 border-b border-edge`（`h2` 桌面端 `30px` / 行高 `36px`）。
+- **看板组件密度**：
+  - **扁平无阴影卡片**：`bg-surface border border-edge rounded-[6px] px-6 py-6`（无外阴影）。
+  - **5 列联排 KPI 指标卡**：`grid-template-columns: repeat(auto-fit, minmax(160px, 1fr))`，单元格以内部 `1px` 边框分隔，数字 `36px` bold + 涨跌状态胶囊。
+  - **主柱状图与分析表格**：`1071×400` Canvas 双色柱状图（访客 `#3080ff` + 浏览量浅蓝）+ 带 Tab 切换的拆解卡片（路径/来源/环境/位置/流量热力图）。
 
 ## 间距与圆角（Spacing & Radii）
 

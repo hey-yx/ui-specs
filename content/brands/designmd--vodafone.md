@@ -275,3 +275,12 @@ The brand does not use soft drop shadows; depth comes from polarity-flip between
 - Don't drop a soft drop-shadow on cards. The brand relies on surface-colour contrast, not shadow.
 - Don't substitute the speechmark logo orb with a wordmark or a different shape. The orb is the iconic mark.
 - Don't pair the weight 800 display face with letter-spacing 0 at 144 px — the `-1px` tracking is part of the brand's calibration.
+
+## Responsive Behavior
+
+| Name | Width | Key Changes |
+|---|---|---|
+| Mobile | < 600px | Hero display scales down to ~64 px; story-card grid drops to 1-up; nav collapses to hamburger. |
+| Tablet | 600–1023px | Story-card grid 2-up; display headlines drop to 90 – 110 px. |
+| Desktop | 1024–1399px | Full display headline at 126 – 144 px; 2-up story grid. |
+| Ultra-wide | ≥ 1400px | Container caps at ~1400 px; bands stay edge-to-edge in colour. |

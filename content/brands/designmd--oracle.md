@@ -378,3 +378,15 @@ All six band variants are full-bleed, square-cornered and padded `48px 0`. They 
 - Don't underline `{components.link-inline}`; `{colors.link}` alone carries the affordance.
 - Don't add a fourth or fifth tint between the ladder rungs. They are already close enough that another step would be invisible.
 - Don't give `{components.hero-eyebrow-rule}` a second colour or a second instance per page; one 40 × 4px gold bar is the whole ornament budget.
+
+## Responsive Behavior
+
+| Name | Width | Key Changes |
+|---|---|---|
+| Small mobile | ≤ 450px | Single column throughout; masthead collapses to hamburger, wordmark and icons; tile row stacks |
+| Mobile | 451–600px | The system's heaviest breakpoint — sub-navigation becomes a scrolling strip, card grids go 1-up, hero type drops to its floor |
+| Tablet | 601–770px | The second heaviest — grids go 2-up, the search field collapses to an icon, channel columns stack and lose their dividers |
+| Laptop | 771–974px | 2-up and 3-up grids, side gutters tighten from 72px toward the container minimum |
+| Desktop | 975–1344px | Full multi-column grids, sub-navigation shows all items inline |
+| Wide | 1345–1744px | Content reaches the 1600px context cap; bands continue full-bleed |
+| Ultra-wide | ≥ 1744px | Outer container caps; surplus width is absorbed by the band fills on either side |

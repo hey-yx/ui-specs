@@ -282,3 +282,12 @@ Buttons render at ~44 px (12 px vertical padding + 25.6 px line-height). WCAG AA
 - Don't use chromatic accents as button backgrounds. They're surface fills, not actions.
 - Don't render CTAs as pills. The brand's button geometry is tight 4 px rectangle.
 - Don't introduce a sixth accent colour. The 5-stop palette is the system.
+
+## Responsive Behavior
+
+| Name | Width | Key Changes |
+|---|---|---|
+| Mobile | < 479px | Hero stacks; all grids 1-up. |
+| Mobile-Large | 479–767px | Same as Mobile. |
+| Tablet | 768–991px | 2-up grids. |
+| Desktop | ≥ 992px | Full multi-up grids. |

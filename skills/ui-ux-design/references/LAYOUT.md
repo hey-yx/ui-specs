@@ -22,6 +22,7 @@ Numbers rather than judgment, so they can be checked against a built screen:
 - **Never place two hard divides adjacent** — a background transition immediately beside a container edge or a rule reads as a rendering bug.
 - **Reduce icon contrast when an icon sits beside text**, via opacity or color, or the icon out-shouts the label it's supporting.
 - **Even pixel values only.** Odd values invite sub-pixel rendering.
+- **Inset before a leading icon in a directory row: 12–14px.** 2–6px reads as clipped against a frosted or dark row; keep the icon and the label on the same 4px rhythm as the rest of the grid.
 
 ## Build order
 
@@ -55,6 +56,7 @@ img, video { max-width: 100%; height: auto; }
 
 ## Layout traps
 
+- **Stretching the odd last card to fill the row.** One widened tile breaks the scan and reads as a bug; keep every item the same width and let the last row end short, or choose a column count that divides the group. The empty cell is the cheaper artifact. When the column count is user-configurable, drive the grid from a CSS custom property and still clamp it at narrow breakpoints.
 - **`minmax(0, 1fr)` in any fixed-height grid.** A bare `1fr` keeps a `min-content` floor, so a real photo pushes the track past the container and over the caption.
 - **CSS columns only when order means nothing.** `columns: 3 13rem` with `break-inside: avoid` reflows with no breakpoints, but reading and tab order run down each column, so a ranked list reads 1, 2, 3 down the left. Space stacked cards with their own margin; `column-gap` is horizontal only.
 - **Hairline separators come from a 1px grid gap** over a border-colored container, with each tile painting the surface. Pin column counts to divisors of the tile count (four tiles: 4 → 2 → 1), because `auto-fit` leaves empty cells that paint as solid blocks.

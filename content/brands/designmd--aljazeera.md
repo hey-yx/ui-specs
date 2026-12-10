@@ -289,3 +289,13 @@ The scale is bimodal: editorial imagery and badges stay near-square (2-10px) whi
 - Don't mix the network's gold/amber/indigo family into the news surface, or the orange eyebrow system into corporate pages.
 - Don't soften the eyebrows — they stay uppercase, light-weight, and barred.
 - Don't introduce new accent hues; the palette's color budget is spent on orange, live-red, and the network's gold and rails.
+
+## Responsive Behavior
+
+| Name | Width | Key Changes |
+|---|---|---|
+| Desktop | 1280px | Full news grid with right rail |
+| Laptop | 1024px | Rail folds under; grids step to 2-up |
+| Tablet | 768-992px | Nav condenses; carousels show fewer cards |
+| Mobile-lg | 600px | Single-column stacking; thumbnails shift beside headlines |
+| Mobile | 480px and below | Full-width media; pills persist at compact size |

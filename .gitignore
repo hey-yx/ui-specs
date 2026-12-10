@@ -2,8 +2,7 @@ node_modules/
 .serena/
 .zcode/
 .codegraph/
-.hallmark/*
-!.hallmark/log.json
+.hallmark/
 
 # Python
 __pycache__/

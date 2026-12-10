@@ -1,6 +1,6 @@
 import { buildGuideMarkdown } from '../../data/guide.ts'
 import { buildProjectPoints } from '../../data/project-points.ts'
-import { promptOrigin } from '../../lib/prompt-origin.ts'
+import { promptOrigin } from '../../lib/url.ts'
 import starData from '../../data/star-points.json'
 
 export const prerender = true

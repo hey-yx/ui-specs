@@ -14,7 +14,7 @@ import re
 import sys
 import urllib.parse
 
-PAT = re.compile(r'(?:href|src)="([^"]+)"')
+PAT = re.compile(r'(?:href|src)="([^"]+)"', re.I)
 # 代码块里的 href/src 是示例文本，页面不会产生真链接，必须剥掉再扫
 # script 里的 'href="' + item.href + '"' 是运行时拼串，静态扫不出真实目标，同样剥掉
 CODE_BLOCK = re.compile(r'<pre\b[\s\S]*?</pre>|<code\b[\s\S]*?</code>|<script\b[\s\S]*?</script>', re.I)
@@ -57,9 +57,13 @@ def main() -> int:
                 if not clean:
                     continue
                 if not clean.startswith('/'):
-                    clean = '/' + os.path.relpath(
-                        os.path.normpath(os.path.join(dp, clean)), root
-                    )
+                    joined = os.path.normpath(os.path.join(dp, clean))
+                    if joined != root and not joined.startswith(root + os.sep):
+                        broken[clean] += 1
+                        where.setdefault(clean, rel)
+                        areas['越界路径'] += 1
+                        continue
+                    clean = '/' + os.path.relpath(joined, root)
                 elif base:
                     if clean == base:
                         clean = '/'

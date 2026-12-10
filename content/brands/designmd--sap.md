@@ -297,3 +297,16 @@ Photographs appear inside `{rounded.lg}` frames, never full-bleed and never crop
 - Don't add letter-spacing. The typeface is metrically tuned for these sizes and needs no correction.
 - Don't crop the product illustrations to a uniform ratio. Each composition is sized to what it explains.
 - Don't let a hero band and a content band sit adjacent without a white interval. The rhythm depends on white returning between coloured zones.
+
+## Responsive Behavior
+
+| Name | Width | Key Changes |
+|---|---|---|
+| Small mobile | < 480px | Single column; tab rail scrolls horizontally; hero type drops to the 36px tier |
+| Mobile | 480–767px | Single column; nav collapses to a menu; two-column features stack |
+| Tablet | 768–1023px | Two-column features hold; breadcrumb truncates; hero image moves below its text |
+| Laptop | 1024–1279px | Full grid; tab rail shows all tabs; hero returns to side-by-side |
+| Desktop | 1280–1439px | Centred content column at full width |
+| Wide | ≥ 1440px | Gutters absorb the extra width; bands stay full-bleed |
+
+The system declares an unusually dense set of media queries — well over thirty across the three templates — which is what a catalogue this large needs when the same chrome has to host very different page bodies.

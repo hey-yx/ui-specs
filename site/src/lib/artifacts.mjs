@@ -69,20 +69,18 @@ export function buildMetaJson() {
 /** usage：核心规则 + 按信息类型的用法协议（不同信息给 AI 的导向不同） */
 const USAGE = {
   core: [
-    '按需拉取优先：仓库外优先拉轻端点 /ai/routing.json、/ai/reference-screens.json，再按需拉 /ai/points/<id>.json 与原文 /md/<path>，避免一次性加载整包被截断。仓库内可直接读本地路径。',
-    '选型与骨架解耦：按产品同构从 /ai/routing.json 的 main_sources（TDesign / Carbon / Primer / Polaris / Spectrum / Fluent 2 / Apple HIG / Umami）定唯一数值底座；结构层在仓库内由 Hallmark（skills/hallmark/references/，对照 .hallmark/log.json 避重）决定，在仓库外参考 /ai/reference-screens.json 与 layouts/howto 设计点自由组合，不套用固定预制外壳。',
-    '表面语法与外壳自由分化：brands-* 仅用于明确复刻某品牌或抽取局部手法，禁止拿英文品牌 DESIGN.md 硬套普通中文产品。页底色、顶栏形态、页脚形态与分隔方式必须从选中选型与产品品类长出来（如 0px 直角格栅、深色全局顶栏、品牌浅底带、半透明分栏、极简两极或报头导航），禁止把「#ffffff / #f3f3f3 白卡灰底 + 同一单行页脚」当默认通用皮肤；多站生成时确保同批顶栏不重复、页脚每种不超过 2 次、灰底不超过半数。',
-    '反 AI Slop 底线：去掉 logo 和主色后仍能认出这是什么产品；首屏必须有真实业务物件或数据（数据型首屏给足行密度或核心指标），不做满屏居中空 hero 与三列图标卡片；强调色面积克制；文案写具体事实与动作，页面不写设计说明或「演示口径」自检词，标题与页脚不对仗、不喊生活方式口号。',
-    '交互、动效与图表：有状态变化时必须覆盖空态、加载、错误、超长四态；入场先给初态，出场等过渡结束再隐藏，prefers-reduced-motion 关动画；悬停态包进 @media (hover: hover)；图表一律内联 SVG，不引外部图表库。',
-    '可访问性底线高于任何风格：正文对比度 >= 4.5:1、大字与控件边界 >= 3:1、键盘路径完整且焦点环高对比可见、独立触控目标 >= 44px（桌面次要链接 >= 24px）；320 / 375 / 768 / 1280 四档无横向溢出。',
-    '统一流程与两种交付物：所有项目统一按完整 6 步流程选型、读必读点、定骨架、落稿、过三重视觉复审并真点回炉；区分仅在最终交付物——业务项目默认只做首页（除非需求指定多页），适配项目技术栈（无工程则单文件 HTML）并直接交付可运行代码与简短说明；仓库内案例验收（examples/）或明确要求审计模式时，另跑 scripts/score-case.py 并交付 index.html、DECISIONS.md、FINDINGS.md、preview.png、meta.json 五件。',
-    '原文端点 /md/<path>（path 即 articles[].path）；点带 method 的先读 method 方法篇，数值仍按裁决优先级从主源取；缺口按 guide 的「数值文章缺口与派生」回源或兜底。',
-    '需求已有名字就沿用；没给名字才走 NameYouLike 口径（起名提示词与核验：https://github.com/hey-yx/NameYouLike）：英文产品名、绑产品事实、落一次真碰撞检索。',
+    '按需拉取优先：仓库外优先拉轻端点 /ai/routing.json、/ai/layout-presets.json、/ai/reference-screens.json，再按需拉 /ai/points/<id>.json 与原文 /md/<path>，避免一次性加载整包被截断。仓库内可直接读本地路径。',
+    'Product Layout × 全库 Brand 两步定型：先按产品核心动作从 9 套 Product Layout（/ai/layout-presets.json）定骨架拓扑与疏密节奏，再从全库 content/brands/ 任选 1 套 Brand 锁定唯一官方 Token（优选参照见 main_sources；无官方组件库的 React + Tailwind 工程统一搭配 shadcn/ui 原语底座）。',
+    '自动补全规格：用户只给一句话时由 AI 自动补全产品、用户、主任务、8–12 条可互相对账的业务样本数据与 1 个产品专属实体视觉锚，不反问、不写 CONCEPT/DECISIONS/VISUAL/FINDINGS 考评台账。',
+    '全库文章通用、数值单源锁定：patterns/components/dataviz/a11y/howto/layouts/motion 等设计知识文章对全部选型通用，只把 hex/px/ms 具体数值锁定在选中 Brand；按需协同 uispecs / anti-ai-slop / hallmark / ui-ux-design / interfaces / impeccable 落稿并打磨质感。',
+    '同色板辅色分层与表面景深：交互主色单源锁定选中 Brand，同时鼓励从同一色板取非主色相及浅底档用于分区底带、信息型 SVG 图形与数据可视化；靠三阶表面明度差、半透明描边环与多层柔影拉开层次，严禁多层四边边框嵌套、顶部 3–4 格独立 KPI 卡、满屏浅底胶囊、圆角警示竖线与汉字单字头像。',
+    '可访问性、微动效与双视口验收：正文对比度 >= 4.5:1、非文本 >= 3:1、补齐四态与组件克制过渡微动效（150–260ms，respect prefers-reduced-motion）；交付前用无头浏览器截取 1280×800 与 375×812 实景图，确保零横向溢出、无截断且首屏质感饱满。',
+    '原文端点 /md/<path>（path 即 articles[].path）；缺口按 guide 的「数值文章缺口与派生」回源或兜底。',
   ],
   type_by_domain: TYPE_BY_DOMAIN,
   protocols: {
     values:
-      '规范值：仓库审计模式下数值必须连 文件:行号 记进取值记录；同一 token 只认一篇数值原文；checks 是自测题，出稿前逐题自查。',
+      '规范值：数值只认选中 Brand 的原文或同源官方 token 快照；checks 是自测题，出稿前逐题自查。',
     patterns:
       '场景模式：逐字段文案、错误提示与行为规则可照抄原文（官方模式文章自带完整可抄代码与错误文案）；模式内部数值以主源为准。',
     layouts:

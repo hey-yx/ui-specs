@@ -212,6 +212,31 @@ visionOS system colors use the default dark color values.
 | Gray (4) | [`systemGray4`](https://developer.apple.com/documentation/uikit/uicolor/systemgray4) | ![R-209,G-209,B-214](https://developer.apple.com/tutorials/images/com.apple.HIG/ios-default-systemgray4@2x.png) | ![R-58,G-58,B-60](https://developer.apple.com/tutorials/images/com.apple.HIG/ios-default-systemgray4dark@2x.png) | ![R-188,G-188,B-192](https://developer.apple.com/tutorials/images/com.apple.HIG/ios-accessible-systemgray4@2x.png) | ![R-68,G-68,B-70](https://developer.apple.com/tutorials/images/com.apple.HIG/ios-accessible-systemgray4dark@2x.png) |
 | Gray (5) | [`systemGray5`](https://developer.apple.com/documentation/uikit/uicolor/systemgray5) | ![R-229,G-229,B-234](https://developer.apple.com/tutorials/images/com.apple.HIG/ios-default-systemgray5@2x.png) | ![R-44,G-44,B-46](https://developer.apple.com/tutorials/images/com.apple.HIG/ios-default-systemgray5dark@2x.png) | ![R-216,G-216,B-220](https://developer.apple.com/tutorials/images/com.apple.HIG/ios-accessible-systemgray5@2x.png) | ![R-54,G-54,B-56](https://developer.apple.com/tutorials/images/com.apple.HIG/ios-accessible-systemgray5dark@2x.png) |
 | Gray (6) | [`systemGray6`](https://developer.apple.com/documentation/uikit/uicolor/systemgray6) | ![R-242,G-242,B-247](https://developer.apple.com/tutorials/images/com.apple.HIG/ios-default-systemgray6@2x.png) | ![R-28,G-28,B-30](https://developer.apple.com/tutorials/images/com.apple.HIG/ios-default-systemgray6dark@2x.png) | ![R-235,G-235,B-240](https://developer.apple.com/tutorials/images/com.apple.HIG/ios-accessible-systemgray6@2x.png) | ![R-36,G-36,B-38](https://developer.apple.com/tutorials/images/com.apple.HIG/ios-accessible-systemgray6dark@2x.png) |
+
+### 十六进制换算（派生）
+
+上表四列的 RGB 值写在色块图片的 alt 文本里，Apple 原文不给 hex。下表按 sRGB 直接换算，供 CSS 取用；性质是派生值，不是原文写法。
+
+| 颜色 | 默认（亮） | 默认（暗） | 增强对比（亮） | 增强对比（暗） |
+| --- | --- | --- | --- | --- |
+| Red | `#ff383c` | `#ff4245` | `#e9152d` | `#ff6165` |
+| Orange | `#ff8d28` | `#ff9230` | `#c55300` | `#ffa056` |
+| Yellow | `#ffcc00` | `#ffd600` | `#a16a00` | `#fedf43` |
+| Green | `#34c759` | `#30d158` | `#008932` | `#4ad968` |
+| Mint | `#00c8b3` | `#00dac3` | `#008575` | `#54dfcb` |
+| Teal | `#00c3d0` | `#00d2e0` | `#008198` | `#3bddec` |
+| Cyan | `#00c0e8` | `#3cd3fe` | `#007eae` | `#6dd9ff` |
+| Blue | `#0088ff` | `#0091ff` | `#1e6ef4` | `#5cb8ff` |
+| Indigo | `#6155f5` | `#6d7cff` | `#564ade` | `#a7aaff` |
+| Purple | `#cb30e0` | `#db34f2` | `#b02fc2` | `#ea8dff` |
+| Pink | `#ff2d55` | `#ff375f` | `#e7124d` | `#ff8ac4` |
+| Brown | `#ac7f5e` | `#b78a66` | `#956d51` | `#dba679` |
+| Gray | `#8e8e93` | `#8e8e93` | `#6c6c70` | `#aeaeb2` |
+| Gray (2) | `#aeaeb2` | `#636366` | `#8e8e93` | `#7c7c80` |
+| Gray (3) | `#c7c7cc` | `#48484a` | `#aeaeb2` | `#545456` |
+| Gray (4) | `#d1d1d6` | `#3a3a3c` | `#bcbcc0` | `#444446` |
+| Gray (5) | `#e5e5ea` | `#2c2c2e` | `#d8d8dc` | `#363638` |
+| Gray (6) | `#f2f2f7` | `#1c1c1e` | `#ebebf0` | `#242426` |
 In SwiftUI, the equivalent of `systemGray` is [`gray`](https://developer.apple.com/documentation/swiftui/color/gray).
 ## Change log
 | Date | Changes |

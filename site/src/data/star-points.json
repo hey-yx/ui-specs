@@ -99,7 +99,8 @@
       "articles": [
         "howto/nngroup.com--visual-hierarchy-ux-definition.md",
         "howto/awwwards.com--understanding-web-ui-visual-hierarchy.md",
-        "howto/adhamdannaway.com--ui-design-tips.md"
+        "howto/adhamdannaway.com--ui-design-tips.md",
+        "principles/ui-specs--visual-hierarchy-and-contrast.md"
       ]
     },
     {
@@ -467,7 +468,8 @@
       "articles": [
         "brands/designmd--cursor.md",
         "brands/designmd--elevenlabs.md",
-        "brands/designmd--lovable.md"
+        "brands/designmd--lovable.md",
+        "components/ui-specs--ai-streaming-chat.md"
       ],
       "checks": [
         {
@@ -486,7 +488,7 @@
       "id": "brands-dev-platform",
       "name": "开发者产品品牌",
       "domain": "brands",
-      "select": "做开发者工具、文档平台或基建产品官网选它，两种走向：工程感与记忆点。Composio 近黑底加一支深电蓝立住 AI 工具集成的工程感；Expo 纯白底加天空蓝渐变晕染做安静的基建品牌；Mintlify 营销页用云插画天空渐变、文档页收成密集的工程排版。Sentry 用深夜紫画布配荧光青柠和手绘插画；PostHog 在暖奶油画布上散手绘刺猬；Supabase 白配近黑加一个祖母绿按钮。产品截图当主视觉，吉祥物或荧光色做记忆点。",
+      "select": "做开发者工具、文档平台或基建产品官网选它，两种走向：工程感与记忆点。Composio 近黑底加一支深电蓝立住 AI 工具集成的工程感；Expo 纯白底加天空蓝渐变晕染做安静的基建品牌；Mintlify 营销页用云插画天空渐变、文档页收成密集的工程排版。Sentry 用深夜紫画布配荧光青柠和手绘插画；Supabase 白配近黑加一个祖母绿按钮。产品截图当主视觉，吉祥物或荧光色做记忆点。",
       "tasks": [
         "s13",
         "s11"
@@ -495,7 +497,6 @@
         "brands/designmd--composio.md",
         "brands/designmd--expo.md",
         "brands/designmd--mintlify.md",
-        "brands/designmd--posthog.md",
         "brands/designmd--sentry.md",
         "brands/designmd--supabase.md"
       ],
@@ -1238,7 +1239,6 @@
         "layout/every-layout.dev--sidebar.md",
         "layout/every-layout.dev--switcher.md",
         "layout/developer.apple.com--layout.md",
-        "layout/developer.apple.com--spatial-layout.md",
         "layout/polaris.shopify.com--layout-tokens.md",
         "layout/polaris.shopify.com--layout.md",
         "layout/primer.style--layout.md"
@@ -1273,6 +1273,40 @@
         "layout/fluent-2--layout.md",
         "layout/developer.mozilla.org--viewport-meta.md",
         "layout/primer.style--responsive.md"
+      ]
+    },
+    {
+      "id": "layout-product-archetypes",
+      "name": "产品布局形态（Product Layout）",
+      "domain": "layouts",
+      "select": "先按产品核心动作挑 1 个产品布局骨架（单主角居中工作台、底部悬浮控制坞、左右双窗对照、三栏主从分诊、非对称档案账本、全屏自由画布、通栏色带叙事、单任务查询与回执），再与 Brand 品牌视觉和官方 Token 正交搭配；Layout 只管骨架拓扑与疏密节奏，不写死色值。",
+      "checks": [
+        {
+          "q": "非对称档案账本与索引目录如何通过疏密对比消除视觉疲劳？",
+          "a": "左侧索引列保持极高纯度，右侧留出 45%–55% 纯净负空间，极密与极疏直接并置。",
+          "cite": "content/layouts/product--asymmetric-ledger-index.md:38"
+        },
+        {
+          "q": "底部悬浮控制坞工作台如何安排预览舞台与参数控件？",
+          "a": "把 80% 以上的屏幕空间让给中央实时预览舞台，所有参数控件收进底部一条紧凑的悬浮控制坞。",
+          "cite": "content/layouts/product--bottom-dock-workbench.md:18"
+        }
+      ],
+      "tasks": [
+        "s2",
+        "s11",
+        "s12"
+      ],
+      "articles": [
+        "layouts/product--single-focal-prompt.md",
+        "layouts/product--bottom-dock-workbench.md",
+        "layouts/product--dual-pane-split-stage.md",
+        "layouts/product--three-column-triage.md",
+        "layouts/product--asymmetric-ledger-index.md",
+        "layouts/product--spatial-infinite-canvas.md",
+        "layouts/product--full-bleed-band-editorial.md",
+        "layouts/product--single-task-form-receipt.md",
+        "layouts/product--cockpit-dashboard.md"
       ]
     },
     {
@@ -1801,8 +1835,7 @@
         "components/carbondesignsystem.com--radio-button-usage.md",
         "components/fluent-2--button.md",
         "components/polaris--button-group.md",
-        "components/polaris--button.md",
-        "components/polaris.shopify.com--button.md"
+        "components/polaris--button.md"
       ],
       "checks": [
         {
@@ -1834,7 +1867,8 @@
         "components/primer--tab-nav.md",
         "components/primer--underline-nav.md",
         "components/carbondesignsystem.com--breadcrumb-usage.md",
-        "components/carbondesignsystem.com--dropdown-usage.md"
+        "components/carbondesignsystem.com--dropdown-usage.md",
+        "components/ui-specs--command-palette.md"
       ],
       "checks": [
         {
@@ -1860,14 +1894,9 @@
       ],
       "articles": [
         "components/inclusive-components.design--cards.md",
-        "layouts/layout--bento-grid-showcase.md"
+        "bento/setproduct.com--bento-grid-layout-design-guide.md"
       ],
       "checks": [
-        {
-          "q": "卡片网格在没有悬停、且系统要求减少动效时要保证什么？",
-          "a": "Keep cards usable without hover and suppress tilt/stagger/video motion under reduced motion.",
-          "cite": "content/layouts/layout--bento-grid-showcase.md:68"
-        },
         {
           "q": "卡片里的标题在源码顺序上应该放在什么位置？",
           "a": "Remember that headings should *begin* sections.",
@@ -1950,7 +1979,8 @@
         "s17"
       ],
       "articles": [
-        "patterns/ux-rules-checklist.md"
+        "patterns/ux-rules-checklist.md",
+        "principles/ui-specs--progressive-disclosure-and-cognitive-load.md"
       ],
       "checks": [
         {
@@ -2035,125 +2065,107 @@
       ],
       "articles": [
         "patterns/ui-specs--test-walkthrough.md",
-        "patterns/developer.apple.com--feedback.md"
+        "patterns/developer.apple.com--feedback.md",
+        "principles/ui-specs--feedback-and-error-recovery.md"
       ]
     },
     {
       "id": "layouts-product-page",
       "name": "产品页版型",
       "domain": "layouts",
-      "select": "区块顺序是主视觉、价值主张、功能、CTA、页脚，功能区只放少量区块，CTA 在首屏吸底加页尾各放一次。按钮文字对按钮底色的对比度有最低要求，只有明确冲 AAA 级文字对比才用更严档位；有演示视频时把视频样例放进功能区。",
+      "select": "产品展示或叙事页优先用通栏明暗色带交替组织章节，正文行宽保持克制留白，交互演示切进深色或对比舞台，不用三列特性卡片墙硬撑。",
       "tasks": [
         "s11"
       ],
       "articles": [
-        "layouts/layout--hero-features-cta.md",
-        "layouts/layout--product-demo-features.md"
+        "layouts/product--full-bleed-band-editorial.md",
+        "layouts/product--single-focal-prompt.md"
       ],
       "checks": [
         {
-          "q": "CTA 按钮文字对按钮底色至少要多少对比度，什么情况下才用 7:1？",
-          "a": "For CTA label text, verify at least 4.5:1 against the button fill; use 7:1 only when the product explicitly targets AAA normal-text contrast.",
-          "cite": "content/layouts/layout--hero-features-cta.md:68"
-        },
-        {
-          "q": "什么时候才值得用可交互的产品演示？",
-          "a": "Use an interactive demo only when it explains value better than static media.",
-          "cite": "content/layouts/layout--product-demo-features.md:68"
+          "q": "通栏色带叙事的正文行宽与舞台融合怎么处理？",
+          "a": "正文栏严格控制行宽 38em–44em 与充足行距，交互演示单独切进深色通栏舞台，底边可用 mask-image 渐隐融进画布。",
+          "cite": "content/layouts/product--full-bleed-band-editorial.md:35"
         }
       ]
     },
     {
       "id": "layouts-pricing-comparison",
-      "name": "定价对比版型",
+      "name": "对照与双窗版型",
       "domain": "layouts",
-      "select": "定价页每张套餐卡里放 CTA，导航里再放吸顶 CTA，突出匹配目标受众的套餐，年付省多少写真实数字，用 FAQ 解顾虑。对比页把 CTA 放表格右列和表下，高亮自家产品行，价格行写明免费试用。",
+      "select": "对比或实时编辑场景采用左右平行双窗对照，两栏等高独立滚动，辅助缩放控件收进角落悬浮小条，移动端切换为分段 Tab 单窗展示。",
       "tasks": [
         "s11"
       ],
       "articles": [
-        "layouts/layout--pricing-page-cta.md"
+        "layouts/product--dual-pane-split-stage.md"
       ],
       "checks": [
         {
-          "q": "定价页要突出哪个套餐，年付优惠怎么写？",
-          "a": "Highlight the plan that matches the intended audience and show actual annual savings transparently.",
-          "cite": "content/layouts/layout--pricing-page-cta.md:68"
+          "q": "左右双窗对照在移动端窄屏下如何降级？",
+          "a": "取消左右并排，改为顶部 Segmented 切换 Tab，一次只完整展示一窗。",
+          "cite": "content/layouts/product--dual-pane-split-stage.md:43"
         }
       ]
     },
     {
       "id": "layouts-conversion-lead",
-      "name": "转化留资版型",
+      "name": "单任务表单与回执",
       "domain": "layouts",
-      "select": "三步漏斗每步放一个 mini CTA，最后一步放主 CTA，每步只给必要信息并显示进度。留资表单只收交付必需的字段，先预览资料价值再让填表；用户评价和信任背书放在 CTA 之前撑场，候补名单页同理。",
+      "select": "查询、核验或计算类页面一屏只办一件事，左侧摆必填输入项与唯一主按钮，右侧直接摆真实回执单或报价明细，禁止在顶部加无关统计卡。",
       "tasks": [
         "s11"
       ],
       "articles": [
-        "layouts/layout--funnel-3-step-conversion.md",
-        "layouts/layout--hero-testimonials-cta.md",
-        "layouts/layout--trust-authority-conversion.md"
+        "layouts/product--single-task-form-receipt.md"
       ],
       "checks": [
         {
-          "q": "三步漏斗里每一步只展示什么、靠什么指示进度？",
-          "a": "Show only essential info per step. Use progress indicators.",
-          "cite": "content/layouts/layout--funnel-3-step-conversion.md:68"
-        },
-        {
-          "q": "用户评价该放在 CTA 的什么位置、用什么样的评价内容？",
-          "a": "Social proof before CTA. Use a concise set of verified testimonials with photo, name, and role.",
-          "cite": "content/layouts/layout--hero-testimonials-cta.md:68"
+          "q": "单任务查询与回执单在移动端首屏怎么排布？",
+          "a": "改为单列纵排，表单主输入框与提交按钮置顶，保证首屏直接可填可点，回执单顺次排在下方。",
+          "cite": "content/layouts/product--single-task-form-receipt.md:43"
         }
       ]
     },
     {
       "id": "layouts-showcase-story",
-      "name": "展示叙事版型",
+      "name": "展示叙事与Bento",
       "domain": "layouts",
-      "select": "Bento 网格和作品集追求可扫读的高密度，卡片不依赖 hover 也能用，reduced motion 下关掉倾斜和交错动效。视频首屏给字幕和可见暂停键，滚动叙事在没有动效时也要读得通；活动页写清截止日期，FAQ 页把搜索框放显眼处并给联系入口。",
+      "select": "Bento 网格和作品集追求可扫读的疏密节奏，卡片不依赖 hover 也可读，减弱动效下停掉倾斜与交错动效；需要参数调试时用中央舞台加底部控制坞。",
       "tasks": [
         "s11"
       ],
       "articles": [
-        "layouts/layout--bento-grid-showcase.md",
-        "layouts/layout--scroll-triggered-storytelling.md",
-        "layouts/layout--video-first-hero.md",
-        "layouts/layout--event-conference-landing.md"
+        "bento/freecodecamp.org--bento-grids-in-web-design.md",
+        "layouts/product--bottom-dock-workbench.md"
       ],
       "checks": [
         {
-          "q": "Bento 网格在 reduced motion 下对倾斜、交错和卡片可用性怎么处理？",
-          "a": "Keep cards usable without hover and suppress tilt/stagger/video motion under reduced motion.",
-          "cite": "content/layouts/layout--bento-grid-showcase.md:68"
-        },
-        {
-          "q": "视频首屏要为可访问性和减弱动效各提供什么？",
-          "a": "Provide captions and a visible pause control; use a static poster when reduced motion is requested.",
-          "cite": "content/layouts/layout--video-first-hero.md:63"
+          "q": "底部悬浮控制坞工作台在桌面首屏有什么约束？",
+          "a": "中央预览区四周保持干净，参数全部横排收进底部控制坞，一屏完整露全。",
+          "cite": "content/layouts/product--bottom-dock-workbench.md:38"
         }
       ]
     },
     {
       "id": "layouts-dashboard-density",
-      "name": "看板密度",
+      "name": "驾驶舱与看板密度",
       "domain": "layouts",
-      "select": "数据密集型看板适合 BI 和运营场景，KPI 卡加多图表加紧凑留白，不适合营销看板。高管摘要型只放少量大指标和趋势一眼看懂，不适合技术深挖和运营监控。",
+      "select": "把仪表盘当驾驶舱而非数据壁画：只留可行动的核心指标进页头内联摘要带，首屏主区域给唯一主趋势舞台与实况健康流，深层筛选与日志收进滑出抽屉。",
       "tasks": [
         "s12",
         "s11"
       ],
       "articles": [
-        "layouts/layout--dashboard-data-dense-dashboard.md",
+        "layouts/product--cockpit-dashboard.md",
         "patterns/tdesign.tencent.com--backoffice-tasks.md",
         "components/tdesign.tencent.com--table.md"
       ],
       "checks": [
         {
-          "q": "数据密集型看板一屏里筛选条、KPI 卡、主图和明细表怎么排，适合谁用？",
-          "a": "一屏塞进最多指标：筛选条常驻顶部，KPI 卡横排，主图与明细表并排或上下叠。适合运营、客服、财务这类需要一眼看完当天数据的人。",
-          "cite": "content/layouts/layout--dashboard-data-dense-dashboard.md:21"
+          "q": "精简驾驶舱仪表盘如何替代传统四格大粗数字 KPI 卡片？",
+          "a": "砍掉顶部四格大粗数字 KPI 卡与满屏圆角灰框墙，用单行内联指标带 + 1 个聚焦主趋势舞台 + Top-5 实况排行/健康流在首屏说清系统健康度。",
+          "cite": "content/layouts/product--cockpit-dashboard.md:18"
         },
         {
           "q": "表格内容超高滚动时表头怎么处理，高度用什么参数设置？",
@@ -2164,55 +2176,42 @@
     },
     {
       "id": "layouts-dashboard-analytics",
-      "name": "分析下钻",
+      "name": "分诊与分析工作台",
       "domain": "layouts",
-      "select": "从总量逐层下钻到明细并保留上下文，展开式分区给交互式下钻路径。用户行为分析给漏斗路径，对比分析支持同比环比、A/B 结果和分区并排比。",
+      "select": "需要连续切换对象或从列表钻取详情的工作流采用三栏主从分诊，密在中栏单行队列、疏在右栏详情正文，三栏之间用明度差或单侧发丝线切分。",
       "tasks": [
         "s12",
         "s10"
       ],
       "articles": [
-        "layouts/layout--dashboard-drill-down-analytics.md",
-        "layouts/layout--dashboard-comparative-analysis-dashboard.md"
+        "layouts/product--three-column-triage.md"
       ],
       "checks": [
         {
-          "q": "排仪表盘区块之前要先定哪三件事，才去排区块？",
-          "a": "仪表盘版型：后台与数据面板怎么切区块。和落地页版型不同，这里先定「要看什么、多快刷新、谁能操作」，再排区块。",
-          "cite": "content/layouts/layout--dashboard-drill-down-analytics.md:19"
-        },
-        {
-          "q": "并排对比两个对象或时间段时，差异和同比环比要怎么呈现？",
-          "a": "两个对象或两个时间段并排比：差异要能直接读出来，别让读者自己算。同比环比要标明基准期。",
-          "cite": "content/layouts/layout--dashboard-comparative-analysis-dashboard.md:21"
+          "q": "三栏主从分诊工作台如何分配疏密与边框？",
+          "a": "密在中栏列表、疏在右栏详情；三栏之间只用底色明度差或单侧发丝线切分，禁止外框套中框。",
+          "cite": "content/layouts/product--three-column-triage.md:38"
         }
       ]
     },
     {
       "id": "layouts-dashboard-specialized",
-      "name": "专项看板",
+      "name": "空间画布与实时流",
       "domain": "layouts",
-      "select": "实时监控看板给流式更新、状态指示和告警通知，适合 DevOps 和行情，不适合历史分析。预测看板画预测线、置信区间和场景推演；财务销售看板给收支、预算、现金流、营收指标和审计线索。",
+      "select": "白板或拓扑编排把绝大部分视口面积交给可平移缩放画布，工具栏拆成四角轻量小浮坞；实时面板须标注数据口径与更新时间，不拿静止假数据冒充实时流。",
       "tasks": [
         "s12",
         "s10"
       ],
       "articles": [
-        "layouts/layout--dashboard-real-time-monitoring.md",
-        "layouts/layout--dashboard-predictive-analytics.md",
-        "layouts/layout--dashboard-financial-dashboard.md",
-        "layouts/layout--dashboard-sales-intelligence-dashboard.md"
+        "layouts/product--spatial-infinite-canvas.md",
+        "layouts/product--cockpit-dashboard.md"
       ],
       "checks": [
         {
-          "q": "实时面板为什么必须在界面上标出延迟与刷新频率？",
-          "a": "每秒都在变的面板：状态条置顶标健康度，日志滚动，告警按严重度排。延迟与刷新频率要在界面上说明，否则读的人不知道数字是几秒前的。",
-          "cite": "content/layouts/layout--dashboard-real-time-monitoring.md:21"
-        },
-        {
-          "q": "财务看板里金额精度、对账状态和视觉效果哪个优先，哪些信息必须写在界面上？",
-          "a": "财务场景：金额精度与对账状态优先于视觉效果。币种、单位、账期必须在界面上写清楚。",
-          "cite": "content/layouts/layout--dashboard-financial-dashboard.md:21"
+          "q": "全屏自由画布如何安排工具栏而不遮挡主画布？",
+          "a": "画布底面铺极淡点阵或网格占满视口，工具按钮按职责拆到四角小浮坞。",
+          "cite": "content/layouts/product--spatial-infinite-canvas.md:38"
         }
       ]
     },
@@ -2220,123 +2219,103 @@
       "id": "layouts-page-selection-chain",
       "name": "页面三步法",
       "domain": "layouts",
-      "select": "接到「做个 XX 页面」的需求按三步走：先定版型，用 product-picker 按产品类型查该用什么版型，或直接读落地页版型文章；表面与强调色从品牌文章的手法来，数值从数值文章取，版型文章的配色策略只作配色方向；最后定组件与交互。三个维度互相独立，不要用版型决定组件。触控一体机类页面触控目标有最小尺寸要求，标准产品页走 hero 加功能加 CTA 的顺序，文案为主就用极简单栏。",
+      "select": "接到建站需求按三步走：先按产品核心动作从产品布局挑骨架，再从品牌指引与选型单源取官方 Token，最后按交互需要补组件与无障碍。",
       "tasks": [
         "s11",
         "s5"
       ],
       "articles": [
         "layouts/product-picker.md",
-        "layouts/layout--hero-features-cta.md",
-        "layouts/layout--minimal-single-column.md"
+        "layouts/product--single-focal-prompt.md",
+        "layouts/product--asymmetric-ledger-index.md",
+        "patterns/ui-specs--shadcn-tailwind-architecture.md"
       ],
       "checks": [
         {
-          "q": "要给某类产品挑落地页版型时，第一步先查什么，然后再去读哪里的文章？",
-          "a": "拿到产品类型先查这一篇：它给出该类产品推荐的落地页版型、配色方向与注意事项，再去 `content/layouts/` 读对应文章。",
+          "q": "要给某类产品挑产品布局时，第一步先查什么？",
+          "a": "拿到产品类型先查 product-picker 与对应 product--*.md，按核心动作定骨架拓扑，再与 Brand 正交搭配。",
           "cite": "content/layouts/product-picker.md:19"
-        },
-        {
-          "q": "CTA 按钮文字和按钮底色的对比度至少要多少，何时才升到 7:1？",
-          "a": "For CTA label text, verify at least 4.5:1 against the button fill; use 7:1 only when the product explicitly targets AAA normal-text contrast.",
-          "cite": "content/layouts/layout--hero-features-cta.md:68"
         }
       ]
     },
     {
       "id": "layouts-product-official",
-      "name": "产品官网版型",
+      "name": "产品官网与索引",
       "domain": "layouts",
-      "select": "做产品官网或营销首页选版型时用它。主视觉优先版型把首屏大图加单一价值条和主按钮排到底，功能展示版型用功能卡加社会证明收尾，App Store 式版型用截图轮播加评分评论，前后对比版型用对比滑块引出转化按钮。",
+      "select": "官网、目录与更新日志可用非对称档案账本索引或通栏色带叙事，靠极密条目与大片负空间直接并置来消除视觉疲劳。",
       "tasks": [
         "s11",
         "s2"
       ],
       "articles": [
-        "layouts/layout--hero-centric-design.md",
-        "layouts/layout--feature-rich-showcase.md",
-        "layouts/layout--app-store-style-landing.md"
+        "layouts/product--asymmetric-ledger-index.md",
+        "layouts/product--full-bleed-band-editorial.md"
       ],
       "checks": [
         {
-          "q": "主视觉版型里 CTA 文字与按钮底色的对比度最低要求是多少，什么时候才用 7:1？",
-          "a": "Verify CTA label text against the button fill at 4.5:1 minimum; use 7:1 only for an explicit AAA normal-text target.",
-          "cite": "content/layouts/layout--hero-centric-design.md:61"
-        },
-        {
-          "q": "功能展示版型要求每张功能卡讲几个信息点？",
-          "a": "Clear feature hierarchy. One key message per card.",
-          "cite": "content/layouts/layout--feature-rich-showcase.md:68"
+          "q": "非对称档案账本索引如何组织行间分隔？",
+          "a": "每行仅两到三列等宽对齐文本，无边框、无胶囊、无圆角盒，行间只用极淡虚线或纯靠行高呼吸。",
+          "cite": "content/layouts/product--asymmetric-ledger-index.md:38"
         }
       ]
     },
     {
       "id": "layouts-content-community",
-      "name": "内容社区版型",
+      "name": "检索与单主角入口",
       "domain": "layouts",
-      "select": "做内容订阅、社区或目录型平台的落地页时用它。订阅版型把价值主张和订阅表单放首屏、再摆往期内容和订阅数，社区版型展示热门话题和活跃成员后放加入按钮，目录版型以搜索框为首屏重点再按分类列条目。",
+      "select": "检索、AI 对话或社区目录首屏把视觉重心压在唯一居中的输入框上，周围保留宽裕干净留白，下方仅放少数轻量预设。",
       "tasks": [
         "s11",
         "s2"
       ],
       "articles": [
-        "layouts/layout--newsletter-content-first.md",
-        "layouts/layout--marketplace-directory.md"
+        "layouts/product--single-focal-prompt.md"
       ],
       "checks": [
         {
-          "q": "订阅版型对表单字段和样刊链接的规则是什么？",
-          "a": "Keep the form to the fields actually required and link to a sample issue.",
-          "cite": "content/layouts/layout--newsletter-content-first.md:63"
-        },
-        {
-          "q": "订阅人数什么时候才能展示？",
-          "a": "Show a subscriber count only when it is current, verified, and dated; otherwise use qualitative social proof.",
-          "cite": "content/layouts/layout--newsletter-content-first.md:63"
+          "q": "单主角居中工作台首屏如何安排疏密？",
+          "a": "首屏大部分区域保持低噪留白，仅在居中输入框与下方预设条集中交互控制，禁止在首屏加 KPI 指标卡或特性三栏。",
+          "cite": "content/layouts/product--single-focal-prompt.md:37"
         }
       ]
     },
     {
       "id": "layouts-enterprise-event",
-      "name": "企业活动版型",
+      "name": "多端与响应式降级",
       "domain": "layouts",
-      "select": "做企业获客或活动报名页时用它。企业入口版型按行业和角色分两层解决方案，以联系销售为主按钮、登录为次按钮；报名版型把主题、倒计时和表单放首屏右侧，往下讲收获和讲师，底部再放一次表单。",
+      "select": "窄屏下不保留桌面并排多栏，主动作与主输入置顶保证首屏直接可操作，次要导航收进分段 Tab 或抽屉，触控目标不低于无障碍底线。",
       "tasks": [
         "s11"
       ],
       "articles": [
-        "layouts/layout--enterprise-gateway.md"
+        "layouts/product--three-column-triage.md",
+        "layouts/product--single-task-form-receipt.md"
       ],
       "checks": [
         {
-          "q": "企业入口版的 Logo 轮播在键盘操作和暂停上有什么硬性要求？",
-          "a": "Logo carousel controls must be keyboard operable; pause moving media offscreen/hidden and render a static final state under reduced motion.",
-          "cite": "content/layouts/layout--enterprise-gateway.md:68"
+          "q": "三栏主从工作台在窄屏下默认首屏优先展示什么？",
+          "a": "左侧导航收进顶部抽屉或底部切换，默认首屏先完整展示中栏队列，点击任一行后钻取进入详情视图。",
+          "cite": "content/layouts/product--three-column-triage.md:43"
         }
       ]
     },
     {
       "id": "layouts-data-proof",
-      "name": "数据佐证版型",
+      "name": "实况与数据佐证",
       "domain": "layouts",
-      "select": "产品优势要靠数据或口碑说话时用它。实时运营版型在首屏放产品实况预览加关键指标，看完指标再给试用按钮；评分版型按聚合评分、评分分布、单条评价的顺序铺开，购买按钮跟评价并排。",
+      "select": "产品优势靠真实运行结果或实时舞台说话时，直接展示可交互舞台或真实实况流，标注数据口径与更新时间，不用假指标和正弦波充数。",
       "tasks": [
         "s11",
         "s12"
       ],
       "articles": [
-        "layouts/layout--real-time-operations-landing.md"
+        "layouts/product--cockpit-dashboard.md"
       ],
       "checks": [
         {
-          "q": "数据什么时候才可以标成 live？",
-          "a": "Label telemetry as live only when backed by a current source, with update time and stale state.",
-          "cite": "content/layouts/layout--real-time-operations-landing.md:63"
-        },
-        {
-          "q": "实时数据看板对滚动数据和预览区要提供哪些控制，降级时怎么处理？",
-          "a": "Provide pause/hide or update-frequency controls for tickers and previews, stop offscreen/hidden work, support keyboard controls, and render a static final snapshot under reduced motion.",
-          "cite": "content/layouts/layout--real-time-operations-landing.md:63"
+          "q": "驾驶舱看板的语义色应当如何克制使用？",
+          "a": "整屏在纯黑白灰下必须结构清晰；彩色仅用于真实状态点与唯一一条主趋势线。",
+          "cite": "content/layouts/product--cockpit-dashboard.md:40"
         }
       ]
     },
@@ -2968,7 +2947,8 @@
         "components/primer--dialog.md",
         "components/tdesign.tencent.com--dialog.md",
         "components/developer.apple.com--sheets.md",
-        "components/tdesign.tencent.com--drawer.md"
+        "components/tdesign.tencent.com--drawer.md",
+        "components/ui-specs--drawer-bottom-sheet.md"
       ]
     },
     {
@@ -3533,7 +3513,8 @@
       ],
       "articles": [
         "components/carbondesignsystem.com--notification-usage.md",
-        "components/developer.apple.com--notifications.md"
+        "components/developer.apple.com--notifications.md",
+        "components/ui-specs--toast-notification.md"
       ],
       "checks": [
         {
@@ -3800,8 +3781,7 @@
         "components/carbondesignsystem.com--radio-button-usage.md",
         "components/fluent-2--button.md",
         "components/polaris--button-group.md",
-        "components/polaris--button.md",
-        "components/polaris.shopify.com--button.md"
+        "components/polaris--button.md"
       ],
       "checks": [
         {
@@ -3925,7 +3905,7 @@
         "components/carbondesignsystem.com--pagination-usage.md",
         "components/primer--pagination.md",
         "components/tdesign.tencent.com--pagination.md",
-        "layouts/layout--dashboard-data-dense-dashboard.md"
+        "layouts/product--cockpit-dashboard.md"
       ],
       "checks": [
         {

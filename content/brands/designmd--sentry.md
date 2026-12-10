@@ -290,3 +290,13 @@ The site doesn't use traditional photography — it uses **illustrated stickers 
 5. Default to `{typography.body-md}` for product UI body and `{typography.body-lg}` for marketing prose — the leading difference is intentional and load-bearing.
 6. Keep `{colors.accent-lime}` scarce — one lime element per viewport. The signature only works because it's rare.
 7. When polarizing a new surface, choose one canvas (`{colors.surface-canvas-dark}` or `{colors.surface-canvas-light}`) and commit to it; don't blend the two on a single page band.
+
+---
+
+## 应用层控制台实测补充（2026-12-09 登录态，1117×856）
+
+> 实测来源：`https://yassine-zhang.sentry.io`（Issues Feed / Projects / Project Details / Dashboards / Org Settings / Audit Log）。
+
+- **双层左侧导航 + 顶栏**：固定一级 Rail `74px`（`65×61px` 图标+文字项）+ 可折叠二级侧边栏 `189px`（菜单项 `32px` 高，激活态淡紫底 + 细紫色圆角边框；折叠态 `translateX(-200px)` 移出）+ `49px` 顶部操作栏（`--top-bar-height: 49px`）。
+- **密集数据视图与控件**：筛选分段选择器 `36px` 高、智能搜索栏 `34px`（内置 `22px` Token Pill）、数据表头 `40px`（浅灰底 + 列分隔线）、密集数据行 `57px`（Audit Log 双行 `72.19px`）、KPI 2×2 卡片（`492×96px`）、Switch `40×24px`。
+- **运行时变量**：`--background: #FFFFFF`、`--foreground: #2F2E33`、`--accent-background: #7553FF`（品牌电光紫）、`--border: 1px solid #DADADC`、`--button-border-radius: 8px`、`--success-color: #008900`、`--error-color: #D50000`。

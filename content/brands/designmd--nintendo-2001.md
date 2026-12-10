@@ -316,3 +316,12 @@ Hero photography fills beveled rectangles at roughly 4:1 (banner) and 16:9 propo
 - Don't widen body copy or whitespace into an airy modern layout; the packed, fixed-canvas density is the brand.
 - Don't flatten the dual-nav structure (gold primary words over the pale secondary strip) into one bar — the layered command hierarchy is signature.
 - Don't render hero or system wordmarks as flat text; without the outline + shadow they lose the box-art reference entirely.
+
+## Responsive Behavior
+
+| Name | Width | Key Changes |
+|---|---|---|
+| Desktop (only) | ~780–830px fixed | The native, sole target — a fixed-width application-style layout |
+| Narrow window | < 780px | Horizontal scroll (no reflow); the table layout does not collapse |
+
+This is a **pre-responsive, fixed-canvas** design. It was authored for a single desktop window size and does not reflow. A faithful *modern* re-implementation would preserve the fixed chrome metaphor on desktop and, below ~720px, stack the right action rail beneath the content column and collapse the dual nav bars into a single carbon bar with a disclosure toggle.

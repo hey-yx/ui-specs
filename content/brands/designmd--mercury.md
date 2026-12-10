@@ -260,3 +260,12 @@ Product screenshots and illustrations sit in `{rounded.md}` or `{rounded.lg}` fr
 - Don't put light-world ink (`{colors.ink}`) on night surfaces or `{colors.on-dark}` on the light canvas.
 - Don't add strong drop shadows. Elevation is tonal.
 - Don't introduce status greens or oranges into the chrome. They belong to product mockups, not the interface.
+
+## Responsive Behavior
+
+| Name | Width | Key Changes |
+|---|---|---|
+| Desktop | ≥ 1200px | Full nav with dropdown pills; 3-up grids; split sections side by side |
+| Laptop | 1024–1199px | Narrower container; headlines scale down fluidly |
+| Tablet | 768–1023px | Grids go 2-up; split sections stack |
+| Mobile | < 768px | Nav collapses to a menu; single-column cards; the pricing table becomes stacked tiers |

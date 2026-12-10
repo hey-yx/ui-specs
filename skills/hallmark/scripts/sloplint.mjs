@@ -2871,6 +2871,10 @@ function check67Html(ctx) {
       const inner = innerOf(doc, i);
       if (!inner || /<(p|div|ul|ol|h[1-6]|table|section|article|svg|img|abbr|code|kbd)\b/i.test(inner.inner)) continue;
       const text = plainText(inner.inner);
+      const cjkCount = (text.match(/[\u3400-\u9fff]/g) || []).length;
+      const nonSpace = text.replace(/\s/g, '').length;
+      if (nonSpace > 0 && cjkCount / nonSpace > 0.2) continue;
+      if (/^[A-Z][A-Z0-9]*[-0-9][A-Z0-9-]*$/.test(text.trim())) continue;
       const letters = text.replace(/[^A-Za-z]/g, '');
       if (letters.length < 5 || capsRatio(text) < 0.95 || /^[A-Z]{2,5}$/.test(text) || /^\(?\s*(CC0|CC BY(-SA|-NC|-ND)*( [0-9.]+)?|PD|GFDL)\b/.test(text)) continue;
       const decls = styleFor(ctx, cls, t.name);

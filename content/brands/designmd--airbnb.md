@@ -223,6 +223,19 @@ There are no progressive elevation tiers — the system either has the one shado
 - Property and city-link grids drop column counts cleanly at each breakpoint — never reflow rows; always reduce columns.
 - Reservation card on listing detail switches from sticky right-rail to a sticky bottom bar on mobile, carrying just the "Reserve" CTA + nightly price summary.
 
+## Do's and Don'ts
+
+### Do
+- Keep the page canvas crisp white (`#ffffff`) and reserve `{colors.primary}` (`#ff385c`) strictly for primary reservation/search CTAs and active brand accents.
+- Enforce the single-tier soft elevation (`0 2px 16px` / 1px hairline border) on floating search pills, reservation rails, and guest-favorite badges rather than stacking heavy multi-layer shadows.
+- Pair `tabular-nums` with nightly prices, fee breakdowns, and rating counters (`4.81`) so column totals and card alignments stay steady.
+- Use `2px solid {colors.ink}` focus borders on text inputs (`56px` height, `8px` radius) instead of blurred colored rings.
+
+### Don't
+- Do not introduce dark contrast footers; Airbnb's footer (`footer-light`) stays on the same white canvas separated by hairline borders.
+- Do not mix Luxe / Plus sub-brand overrides into standard Homes surfaces without explicit sub-brand context.
+- Do not shrink primary CTAs or search triggers below the `48×48px` touch-target floor on `< 744px` viewports.
+
 ## Known Gaps
 
 - **Hover state colors:** intentionally not documented per the global no-hover policy — Airbnb's actual `:hover` styling for property cards is a subtle elevation lift, but precise extraction is unreliable.

@@ -111,11 +111,15 @@ def main() -> int:
     # 5. checks 与 cite
     for p in points:
         pid = p.get("id", "<无 id>")
-        checks = p.get("checks") or []
+        raw_checks = p.get("checks")
+        if raw_checks is not None and not isinstance(raw_checks, list):
+            errors.append(f"{pid}：checks 必须是数组")
+            continue
+        checks = raw_checks or []
         if len(checks) > 2:
             errors.append(f"{pid}：checks 有 {len(checks)} 条，上限 2")
-        if p.get("domain") == "howto" and checks and len(checks) < 1:
-            errors.append(f"{pid}：checks 为空")
+        if raw_checks is not None and len(checks) == 0:
+            errors.append(f"{pid}：checks 为空数组（应删掉该字段或补齐 1-2 条）")
         for c in checks:
             cite = (c.get("cite") or "").strip()
             m = CITE_RE.match(cite)

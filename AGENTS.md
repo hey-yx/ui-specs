@@ -1,7 +1,8 @@
 # UISpecs · Agent 入口
 
-1. 单站生成先读 `briefs/<slug>.md`；项目级方向看 `design.md`，生成规则看 `skills/README.md` 与 `skills/hallmark/references/`。
-2. 生成或改版前读 `skills/README.md`，确定唯一选型行（7 套官方体系与 Umami 按产品同构分流，不固定单一皮肤）并检查 `.hallmark/log.json` 避重。
-3. 数值、原则、反例只从 `content/` 原文取；`skills/` 只给流程与门禁，选型行管全部数值与表面语言，Hallmark 管版式与外壳轮换。
-4. Hallmark 管新形状与防模板化，UI/UX Design 管状态、ARIA 与四态；两者都不替代品牌文章。评审层用 `interfaces`（七域评审、改动评审）与 `impeccable` 的 craft-floor 量规，评审默认只读；交付前过 `scripts/check-ledger.py` 与 `scripts/check-frame.py`。
-5. 公开提示词改动走 `site/src/data/guide.ts`，改前读 `ui-specs-maintenance` skill。
+1. **Product Layout × Brand 两步定型**：
+   - 先按产品核心动作从 `content/layouts/product--*.md`（9 套产品布局，开箱即用预设见 `/ai/layout-presets.json`）挑 **1 个产品布局（Layout）**定骨架拓扑、疏密节奏与 `< 768px` 移动端降级；
+   - 再从 `content/brands/` 全库品牌设计语言中挑 **1 个品牌体系（Brand）**锁死唯一官方 Token（不局限于特定几个首选；有官方组件库如 `Umami` / `Carbon` 直接选用，无官方组件库的 React + Tailwind 工程统一搭配 `shadcn/ui` 原语底座）→ 读 `content/brands/` 与 `content/tokens/` 原文，按需读 `patterns/`（含 `ui-specs--surface-and-control-craft.md`、`ui-specs--shadcn-tailwind-architecture.md`）、`components/`、`a11y/` 与 `motion/`。
+2. **去 AI 味与真实感工艺**：全部红线与验真法（反四格 KPI、反机械正弦波、动机测试、去色验证、隐形物理微反馈、脏数据压测）统一收口在 [skills/anti-ai-slop/SKILL.md](file:///Users/mac/workspace/active/UISpecs/skills/anti-ai-slop/SKILL.md)，按需协同 `hallmark`、`ui-ux-design`、`impeccable`。
+3. **真机看图验收**：用无头浏览器截取 `1280×800` 与 `375×812` 实景图看图确认质感饱满、无截断、无边框嵌套后再交付（不写 `CONCEPT/DECISIONS/VISUAL/FINDINGS` 考评文档，也不跑本地拦截脚本）。
+4. **官网与对外提示词**：真源在 `site/src/data/guide.ts`，改动后在 `site/` 用 `SITE_URL=https://hey-yx.com/ui-specs pnpm build` 构建验证。

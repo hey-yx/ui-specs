@@ -6,7 +6,7 @@ tag: "规范"
 fetched: 2026-11-09
 status: full
 id: components-tdesign-date-picker
-publisher: "腾讯"
+publisher: "TDesign"
 ---
 
 # TDesign · Date Picker 日期选择器

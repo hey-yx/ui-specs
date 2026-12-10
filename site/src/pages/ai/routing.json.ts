@@ -1,6 +1,3 @@
-import { existsSync, readFileSync } from 'node:fs'
-import { dirname, join, resolve } from 'node:path'
-import { fileURLToPath } from 'node:url'
 import {
   GAP_RULES,
   MAIN_SOURCES,
@@ -11,56 +8,45 @@ import {
   SHOW_PROJECT_SELECTION,
 } from '../../data/guide.ts'
 import starData from '../../data/star-points.json'
-import { promptOrigin } from '../../lib/prompt-origin.ts'
+import { promptOrigin } from '../../lib/url.ts'
 
 export const prerender = true
 
-function loadRecentMacrostructures(): string[] {
-  for (const start of [process.cwd(), dirname(fileURLToPath(import.meta.url))]) {
-    let cur = resolve(start)
-    for (let i = 0; i < 8; i++) {
-      const p = join(cur, '.hallmark', 'log.json')
-      if (existsSync(p)) {
-        const entries = JSON.parse(readFileSync(p, 'utf8')) as { macrostructure?: string }[]
-        return entries.slice(0, 3).map((e) => e.macrostructure).filter((x): x is string => Boolean(x))
-      }
-      const parent = dirname(cur)
-      if (parent === cur) break
-      cur = parent
-    }
-  }
-  return []
-}
-
 /**
  * 轻量总路由（约 10 KB）：替代一次性拉取完整 design-points.json。
- * 提供端点模板、项目选型摘要、最近避重记录、场景必读点与缺口回源规则；命中哪个点再按需拉 /ai/points/<id>.json 与 /md/<path>。
+ * 提供端点模板、项目选型摘要、场景必读点与缺口回源规则；命中哪个点再按需拉 /ai/points/<id>.json 与 /md/<path>。
  */
 export function GET({ site }: { site: URL | undefined }) {
   const origin = promptOrigin(site)
+  const activeSources = MAIN_SOURCES.filter((m) => !m.archived && m.files.length > 0)
+  const coreSources = activeSources.filter((m) => m.tier === 'core')
+  const coreNames = coreSources.map((m) => m.short ?? m.source).join('、')
   const payload = {
-    note: '轻量路由包。按产品语境从 main_sources 定唯一数值底座，参考 reference_screens 与 howto/layouts 自由组合骨架与外壳（顶栏/页脚/页底色避重），再按需拉 /ai/points/<id>.json 与原文 /md/<path>。',
+    note: '轻量路由包。先按产品核心动作从 /ai/layout-presets.json（9 套 Product Layout）定骨架与疏密，再从全库 brands/ 任选 1 套锁定单源 Token（优选参照见 main_sources），参考 reference_screens 与 howto/layouts 定首屏件位与密度，再按需拉 /ai/points/<id>.json 与原文 /md/<path>。',
     endpoints: {
       point_detail: `${origin}/ai/points/<id>.json`,
+      layout_presets: `${origin}/ai/layout-presets.json`,
+      brands_index: `${origin}/ai/brands.json`,
       article_markdown: `${origin}/md/<path>`,
       reference_screens: `${origin}/ai/reference-screens.json`,
       full_design_points: `${origin}/ai/design-points.json`,
       full_guide_markdown: `${origin}/ai/guide.md`,
     },
-    recent_macrostructures: loadRecentMacrostructures(),
     priority_rule:
-      '可访问性 > 选型行数值 > 组件库行为 > 风格气质。按产品同构从 7 套官方选型择其一作为唯一数值源；外壳（页底色、顶栏、页脚、分隔线）随选型与产品形态自由组合并批内避重，不固定单一灰底或默认外壳；brands/ 仅用于明确复刻某品牌，禁止拿英文品牌皮肤硬套普通中文产品。',
+      `可访问性 > 选型行数值 > 组件库行为 > 风格气质。先按产品动作从 /ai/layout-presets.json（9 套 Product Layout）定骨架，再从全库 brands/（80+ 品牌规范）任选 1 套锁定单源 Token（main_sources 列出的是带官方组件库或运行时令牌的优选参照；无官方库的 React+Tailwind 工程统一以 shadcn/ui 作底座，见 /md/patterns/ui-specs--shadcn-tailwind-architecture.md）。反 AI 模板与动机测试等细节统一遵循 skills/anti-ai-slop/SKILL.md。`,
     layers: {
-      main_sources: '全场数值底座（色板、字阶、行高、间距、圆角、暗/亮极性）：一个项目只选一行，7 套体系按产品同构分流，不默认强套单一皮肤',
-      reference_screens: '首屏件位与数据密度参考（不含配色与圆角），与 howto/layouts 一起定骨架',
-      howto_and_layouts: 'howto 管视觉层级与配色比例，layouts 管区块转化顺序；顶栏/页脚/页底色按产品形态与批内避重自由组合',
-      brands: '仅在明确复刻某品牌官网或借鉴局部视觉手法时读取，不当中文产品通用皮肤',
-      reference_tables: 'a11y / patterns / dataviz / components / standards 按功能命中从下方 required_scenarios 触发点查',
+      main_sources: `带官方组件库或运行时 Token 的优选 Brand 参照（共 ${coreSources.length} 套常用首选，实际选 Brand 面向全库 brands/ 开放，一个项目只锁一套）`,
+      layout_presets: '9 套 Product Layout 的开箱即用 HTML/CSS 最小骨架预设（含精简驾驶舱仪表盘），只含拓扑与响应式降级，可直接配合选中 Brand 的 tokens/ 与 brands/ 原文写入 :root 变量；React + Tailwind 工程无官方组件库时统一以 shadcn/ui 作底层原语底座，映射规则见 /md/patterns/ui-specs--shadcn-tailwind-architecture.md',
+      reference_screens: '首屏件位与数据密度参考（不含配色与圆角），与 howto/layouts 一起定内容契约下的件位与密度',
+      howto_and_layouts: '全选型通用：howto 管视觉层级与配色比例，layouts 管区块转化顺序；顶栏与页脚落在内容契约内，构图按视觉方向选，页底色按选中行取，批内避重',
+      brands: '全库 90+ 品牌设计语言：覆盖通用标杆站点（Claude / Vercel / Linear / Stripe / Notion / Supabase / Umami / 少数派 / Wise）与设计/工程标杆（Teenage Engineering / Nothing / Daylight / Cosmos / Chronicle / Family / Rauno / Lusion / Raycast 等），任选 1 套锁定单源 Token',
+      reference_tables: '全选型通用：a11y / patterns / dataviz / components / standards 按功能命中从下方 required_scenarios 触发点查',
     },
     ...(SHOW_PROJECT_SELECTION
       ? {
-          main_sources: MAIN_SOURCES.filter((m) => !m.archived).map((m) => ({
+          main_sources: MAIN_SOURCES.filter((m) => !m.archived && m.files.length > 0).map((m) => ({
             id: m.id,
+            tier: m.tier ?? 'reference',
             context: m.context,
             source: m.source,
             stacks: m.stacks ?? [],

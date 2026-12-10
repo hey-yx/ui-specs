@@ -270,3 +270,10 @@ Deal thumbnails sit in `{rounded.md}` frames on the card's media column; author 
 - Don't use a third or fourth type weight — the system is 500 and 700 only.
 - Don't let `{colors.warm}` orange or `{colors.premium}` violet drift into decorative use; they are functional status colors.
 - Don't square off the pills — the fully-round `{rounded.full}` button is the brand's shape signature.
+
+## Responsive Behavior
+
+| Name | Width | Key Changes |
+|---|---|---|
+| Mobile | < 768px | Single-column feed; sidebar drops; nav collapses to the "Menü" pill; temperature control and CTA stack under the card body |
+| Desktop | ≥ 768px | Feed + right sidebar two-column shell; full nav row with search pill and category strip |

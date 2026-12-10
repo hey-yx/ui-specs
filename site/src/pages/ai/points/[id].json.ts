@@ -2,7 +2,7 @@ import { getCollection } from 'astro:content'
 import { buildDesignPoints } from '../../../lib/artifacts.mjs'
 import starData from '../../../data/star-points.json'
 import { buildProjectPoints } from '../../../data/project-points.ts'
-import { promptOrigin } from '../../../lib/prompt-origin.ts'
+import { promptOrigin } from '../../../lib/url.ts'
 
 export const prerender = true
 

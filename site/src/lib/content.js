@@ -40,8 +40,8 @@ export function parseFrontmatter(raw) {
  * 所以只处理 header 部分（保留可选的前导空行）。
  */
 export function stripSourceHeader(body) {
-  // 来源块引用可能是多行（来源 + 摘要），逐行吃；单行与多行两种写法都要能剥
-  return body.replace(/^\n?#[^\n]*\n\n(?:>[^\n]*\n)+\n?---\n\n/, '')
+  // 剥掉采集时写入的原文 header（# 标题 + > 来源块引用 + 可选分隔线），避免与顶部 .doc-meta 重复或部分文章缺失。
+  return body.replace(/^\n?#[^\n]*\n\n(?:>[^\n]*\n)+\n*(?:---\n+)?\n*/, '')
 }
 
 /**
@@ -56,8 +56,11 @@ export function cleanBody(body, file) {
   } else {
     out = out.replace(/^---\n[\s\S]*?\n---\n/, '')
   }
-  out = out.replace(/^import .*$/gm, '')
+  out = out.replace(/^import\s+.*$/gm, '')
+  out = out.replace(/^export\s+(?:const|default|function)\s+.*$/gm, '')
+  out = out.replace(/\{\/\*[\s\S]*?\*\/\}/g, '')
   out = out.replace(/^# \{[^}]*\}\s*$/gm, '')
+  out = out.replace(/^\s*<\/?(?:div|span|section|aside|figure|figcaption)\b[^>]*>\s*$/gm, '')
   out = out.replace(/<[A-Za-z]*Video\b[^>]*\/?>/g, '>（视频示例见原文）')
   out = out.replace(/<ResourceCard\b([^>]*)\/?>/g, (_all, attrs) => {
     const get = (k) => {
@@ -76,7 +79,7 @@ export function cleanBody(body, file) {
 }
 
 /** 本站自己的路由前缀：正文里指向这些路径的链接不改写 */
-const SITE_ROUTE_RE = /^\/(?:a|s|md|ai|api|examples|briefs|starmap)\/|^\/(?:catalog\.json|index\.html)$/
+const SITE_ROUTE_RE = /^\/(?:a|s|md|ai|api|starmap)\/|^\/(?:catalog\.json|index\.html)$/
 // 本站静态资源：入库图本地化后存 site/public/img/，正文用 /img/... 引用
 const LOCAL_ASSET_RE = /^\/img\//
 
@@ -292,18 +295,18 @@ export async function listContentFiles(root) {
 }
 
 /** 读一篇正文并完成解析、清洗、统计 */
-export async function loadDoc(root, absPath) {
+export async function loadDoc(root, absPath, { allowIncomplete = false } = {}) {
   const raw = await readFile(absPath, 'utf8')
   const file = relative(root, absPath).split(sep).join('/')
   const { data, body } = parseFrontmatter(raw)
-  if (!data.id || !data.title) return null
+  if (!allowIncomplete && (!data.id || !data.title)) return null
   // 统计走原始正文（与历史 catalog 同口径），渲染走清洗后正文
   const { chars, imgs } = countStats(body)
   return {
-    id: data.id,
+    id: data.id ?? '',
     file,
     path: absPath,
-    title: data.title,
+    title: data.title ?? '',
     source: data.source ?? '',
     section: data.section ?? '',
     tag: data.tag ?? '',

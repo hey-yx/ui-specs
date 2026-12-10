@@ -255,3 +255,11 @@ The brand uses illustrative SVGs of zaps / workflows + product screenshots insid
 - Don't render CTAs as pills. The brand's button is 12 px rounded rectangle.
 - Don't introduce a second chromatic accent. Orange + cream + coffee is the entire palette.
 - Don't substitute Degular Display with a cool geometric sans (e.g., generic Helvetica) — the brand's display face has warm proportions that the substitute doesn't capture.
+
+## Responsive Behavior
+
+| Name | Width | Key Changes |
+|---|---|---|
+| Mobile | < 768px | Hero stacks; grids 1-up; hamburger nav. |
+| Tablet | 768–1023px | 2-up grids. |
+| Desktop | ≥ 1024px | Full grids; hero split. |

@@ -1,7 +1,4 @@
 import { defineConfig } from 'astro/config'
-import { readdirSync } from 'node:fs'
-import { fileURLToPath } from 'node:url'
-import { join } from 'node:path'
 import sitemap from '@astrojs/sitemap'
 import { satteri } from '@astrojs/markdown-satteri'
 
@@ -24,19 +21,6 @@ const base =
 const basePrefix = base === '/' ? '' : base
 const site = siteUrl.origin
 
-// 建站需求已从 /examples/ 挪到独立的 /briefs/，旧地址留重定向，外链与旧书签不断。
-// 站名清单直接扫 briefs/ 目录，加站不用改这里，也没有别的配置文件。
-const SITE_ROOT = fileURLToPath(new URL('.', import.meta.url))
-const BRIEFS_DIR = join(SITE_ROOT, '..', 'briefs')
-const BRIEF_MANUALS = new Set(['README.md'])
-const briefSlugs = readdirSync(BRIEFS_DIR)
-  .filter((name) => name.endsWith('.md') && !BRIEF_MANUALS.has(name))
-  .map((name) => name.slice(0, -3))
-const briefRedirects = Object.fromEntries([
-  ['/examples/briefs', `${basePrefix}/briefs/`],
-  ...briefSlugs.map((slug) => [`/examples/${slug}/brief`, `${basePrefix}/briefs/${slug}/`]),
-])
-
 export default defineConfig({
   site,
   base,
@@ -46,7 +30,6 @@ export default defineConfig({
     '/roadmapx': `${basePrefix}/starmap/`,
     '/flow': `${basePrefix}/`,
     '/guide': `${basePrefix}/`,
-    ...briefRedirects,
   },
   build: {
     format: 'directory',

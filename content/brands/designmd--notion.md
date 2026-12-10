@@ -389,3 +389,13 @@ Notion's geometry is sober-editorial — `{rounded.md}` (8px) buttons distinguis
 - Animation/transition timings not extracted; recommend 150–200ms ease
 - Form validation success state not explicitly captured
 - Pastel-tint mapping (which feature uses which tint) is observation-based — the actual brand library may have more entries
+
+---
+
+## 应用层工作区实测补充（2026-12-09 登录态）
+
+> 实测来源：`https://app.notion.com`（Personal Home / 文档页 / Serif 文档 / Settings Modal，Light & Dark Token）。
+
+- **骨架与居中轨道**：`270px` 可折叠左侧边栏（暖纸灰 `--c-bacSec: #f9f8f7`，内阴影 `inset -1px 0 0 0 #f0efed` 分界）+ `44px` 极简顶栏 + `.layout` CSS Grid 居中轨道（标准文档 `--content-width: minmax(auto, 720px)`、两侧 `--margin-width: minmax(96px, 1fr)`，减去块内 `6px` 边距后实际排版行宽 `708px`；宽幅模式 `1fr` 左右留白 `96px`）。设置弹窗 `90vw`（`max-width: 1512px`）、圆角 `12px`，内含 `240px` 左侧导航（单行 `28px`）。
+- **侧栏与块间距**：树形菜单行高 `30px`（步进 `31px`），圆角 `6px`，每层缩进增量 `8px`，选中态 `--ca-bacIntTra: #211b170d`。正文区 H1 `40px / 1.2 (700)`、H2 `24px / 1.3 (600)`、文本块上下 `6px`、编号列表折叠相邻边距（`6px / 1px`）、代码块圆角 `10px`（`#f7f6f3`）。
+- **应用层字体与色板**：UI 默认 `ui-sans-serif / PingFang SC`（`16px / 1.5`）；Serif 模式 `Lyon-Text / Songti SC`（`17px / 1.6`）。Light：`--c-bacPri: #fff`、`--c-bacSec: #f9f8f7`、`--c-texPri: #2c2c2b`、`--c-texSec: #7d7a75`、`--c-palUiBlu600: #2383e2`；Dark：`--c-bacPri: #191919`、`--c-bacSec: #202020`、`--c-texPri: #f0efed`、`--c-borPri: #383836`。

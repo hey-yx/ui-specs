@@ -256,3 +256,11 @@ The brand uses no drop-shadows. Surface contrast and hairline borders carry all 
 - Don't drop a soft drop-shadow on cards. Surface contrast and hairlines carry elevation.
 - Don't substitute the proprietary serif faces with a generic sans for display. The serif voice is the brand.
 - Don't promote display weight beyond 400. The brand's elegance is in the typeface design, not bold weight.
+
+## Responsive Behavior
+
+| Name | Width | Key Changes |
+|---|---|---|
+| Mobile | < 768px | Cover hero 64→40 px; all grids 1-up; hamburger nav. |
+| Tablet | 768–1023px | 2-up secondary story grid. |
+| Desktop | ≥ 1024px | Full magazine grid. |

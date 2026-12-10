@@ -248,3 +248,12 @@ Game artwork is framed at `{rounded.card}` (16px) and runs full-bleed inside the
 - Don't use pure-regular weights — there is no Inter 400 here; body copy is semibold.
 - Don't pad game tiles — artwork is full-bleed inside `{rounded.card}` corners.
 - Don't rely on drop shadows for elevation; the surface brightness step is the elevation language.
+
+## Responsive Behavior
+
+| Name | Width | Key Changes |
+|---|---|---|
+| Mobile | < 768px | Left rail collapses to a bottom/hamburger nav; rails shorten; betslip becomes a bottom sheet |
+| Tablet | 768–1023px | Condensed rail; fewer tiles per rail; 2-up promo grid retained |
+| Laptop | 1024–1439px | Full rail + multi-tile rails |
+| Desktop | ≥ 1440px (up to 1920px) | Widest rails + persistent betslip panel |

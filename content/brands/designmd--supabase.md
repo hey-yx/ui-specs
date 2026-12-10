@@ -250,3 +250,14 @@ Product UI mockups use `srcset` with desktop / mobile crops; mobile crops focus 
 4. Default body to `{typography.body-md}`; use `{typography.code}` for any developer-facing snippet.
 5. Keep emerald scarce; one filled green button per viewport.
 6. The white-canvas commitment is non-negotiable — adding atmospheric backdrops breaks the brand.
+
+---
+
+## 应用层控制台实测补充（2026-12-09 登录态，1280×800）
+
+> 实测来源：`https://supabase.com/dashboard`（Organizations / Account Preferences / Access Tokens / Audit Logs，Light Mode）。
+
+- **骨架与宽度**：`48px` 全宽全局顶栏（`h-12 border-b`）+ 条件式 `256px` 左侧边栏（`md:w-64 bg-dash-sidebar border-r`，顶区 `48px` 返回栏；菜单项高 `24.57px`、`Source Code Pro` 全大写 `12px` 分组头）。主内容区：Organizations `max-w-[1200px]`、表单页 `max-w-[768px]`（实测 `688px`）、宽表 `944px`。
+- **控件密度**：主按钮高 `26px`（`h-[26px] text-xs font-medium rounded-md`，叠加微渐变与三层 `inset` 阴影）；输入框与下拉高 `34px`；表单卡片圆角 `0.666667rem`（`--radius-lg`）。
+- **应用层字体**：`Inter`（正文基准 `15px`）+ `Manrope`（标题）+ `Source Code Pro`（等宽/元标签）。
+- **OKLCH 参数化色彩引擎**：`--hue: 157.5`、Light `--surface: .995` / Dark `--surface: .19`、`--elevation-step: .024`、`--brand-default: 152.9deg 60% 52.9%`（`#3ecf8e`）、`--primary-solid: oklch(.525 .12 157.5)`。

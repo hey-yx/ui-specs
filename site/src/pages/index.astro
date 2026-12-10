@@ -2,248 +2,965 @@
 import { getCollection } from 'astro:content'
 import Base from '../layouts/Base.astro'
 import FootLine from '../components/FootLine.astro'
+import { MAIN_SOURCES, USAGE_STEPS } from '../data/guide'
+import { SELECT_SHOTS } from '../data/select-shots'
 import { buildModel } from '../lib/model'
-import { countSources } from '../lib/sources'
-import starData from '../data/star-points.json'
-import { loadCases } from '../data/examples'
-import { AI_PROMPT } from '../data/guide.ts'
-import { BASE_PREFIX, siteRoot, withBase } from '../lib/url'
-
-// 提示词按结构展示：总述段落 + 编号步骤，与复制内容完全一致
-const promptParagraphs = AI_PROMPT.split('\n\n')
-const promptIntro = promptParagraphs.filter((block) => !/^\d+\./.test(block))
-const promptSteps = promptParagraphs
-  .filter((block) => /^\d+\./.test(block))
-  .map((line) => {
-    const match = line.match(/^(\d+)\.\s*(.*)$/s)
-    return { n: match?.[1] ?? '', text: match?.[2] ?? line }
-  })
-const inlineParts = (text: string) =>
-  text.split('`').map((part, i) => ({ text: part, code: i % 2 === 1 }))
+import { canonicalUrl, siteRoot, withBase } from '../lib/url'
 
 const specs = await getCollection('specs')
 const model = buildModel(specs)
+const coreSources = MAIN_SOURCES.filter(
+  (s) => !s.archived && s.files.length > 0 && s.tier === 'core'
+)
+const layoutCount = model.bySection.get('layouts')?.items.length ?? 0
 
-const sources = countSources(model.all.map((s) => ({ publisher: s.data.publisher, source: s.data.source })))
-const pointCount = Object.keys(starData.points).length
-const taskCount = Object.keys(starData.tasks).length
-const caseCount = loadCases({ strict: false }).length
+const showcaseMeta: Record<string, { tab: string; pairing: string }> = {
+  'project-umami': { tab: '看板 × Umami', pairing: 'cockpit-dashboard × Umami' },
+  'project-carbon': { tab: '控台 × Carbon', pairing: 'three-column-triage × Carbon' },
+  'project-linear-dark': { tab: '分诊 × Linear', pairing: 'three-column-triage × Linear Dark' },
+  'project-vercel-mono': { tab: '官网 × Vercel', pairing: 'full-bleed-band-editorial × Vercel Mono' },
+}
+const showcaseIds = ['project-umami', 'project-carbon', 'project-linear-dark', 'project-vercel-mono']
+const showcases = showcaseIds
+  .map((id) => {
+    const src = MAIN_SOURCES.find((m) => m.id === id)
+    const shot = SELECT_SHOTS[id]
+    const meta = showcaseMeta[id]
+    if (!src || !shot || !meta) return null
+    const lib = src.stacks?.[0]?.pkg ?? src.libs?.[0]?.name ?? '纯规范 / 原生'
+    return {
+      id,
+      tabLabel: meta.tab,
+      pairing: meta.pairing,
+      label: src.source.replace(/（[^）]*）/g, '').trim(),
+      short: src.short ?? src.source,
+      context: src.context,
+      lib,
+      fileCount: src.files.length,
+      shotSrc: shot.src,
+      shotCaption: shot.caption,
+      shotSource: shot.source,
+    }
+  })
+  .filter((x): x is NonNullable<typeof x> => Boolean(x))
 
-const description = `以官方规范为主的 UI 设计规范库：${model.total} 篇，按 ${model.sections.length} 个分区组织，覆盖 Apple HIG、Fluent 2、Polaris、Primer、Carbon、TDesign 等官方规范，兼收方法文章与取值快照。`
+const initialShow = showcases[0]
+
+const brandCount = model.bySection.get('brands')?.items.length ?? 0
+
+const description = `UISpecs 前端界面生成规范库：${layoutCount} 套布局原型、${brandCount} 套全库 Brand 规范、${specs.length} 篇官方原文。先选 Product Layout 定骨架，再任选 1 套 Brand 锁 Token。`
 
 const jsonLd = {
   '@context': 'https://schema.org',
   '@type': 'WebSite',
   name: 'UISpecs',
+  url: canonicalUrl('/', Astro.site),
   description,
   inLanguage: 'zh-CN',
-  url: `${siteRoot(Astro.site)}/`,
+  publisher: {
+    '@type': 'Organization',
+    name: 'UISpecs',
+    url: `${siteRoot(Astro.site)}/`,
+  },
 }
+
+const aiPromptText = `先读取 https://hey-yx.com/ui-specs/ai/routing.json、/ai/guide.md 与 /ai/brands.json，严格走完完整 6 步（禁止跳步）：
+1. 定 Product Layout × Brand：按 /ai/layout-presets.json 选 1 套布局，再按 /ai/brands.json 选 1 套 Brand 锁单源 Token；
+2. 定方向与选点：拉取 /ai/points/<id>.json 与选中 Brand/Layout/动效原文；
+3. 定内容契约：严守 skills/anti-ai-slop/SKILL.md，禁通用顶栏壳、4 格 KPI 盒与框套框；
+4. 取值落稿：9 个 :root 变量、组件四态与微动效全部走 Token；
+5. 五档视口验收：实测 1440/1280/768/375/320 与禁用/空/错误态，看图防溢出；
+6. 键盘与减法评审：Tab/Enter 实操全控件并做第二轮去噪定稿。`
 ---
 
-<Base title="UI 设计规范全文库 · UISpecs" description={description} jsonLd={jsonLd}>
-  <div class="page">
-    <div id="main">
-      <section class="home-intro" aria-labelledby="home-title">
-        <div class="home-head">
-          <h1 class="home-title" id="home-title">UI 设计规范全文库</h1>
-          <div class="home-ai-pop" id="homePromptPop">
-            <button class="home-ai-copy" id="homePromptBtn" type="button" aria-expanded="false" aria-controls="homePromptPanel">
+<Base
+  title="UISpecs · 前端界面生成规范库"
+  description={description}
+  path="/"
+  jsonLd={jsonLd}
+  layout="landing"
+>
+  <main id="main" class="home">
+    {/* 1. Hero Band：非对称主叙事 + 官方设计体系实测舞台 */}
+    <section class="home-hero" aria-label="产品概览与设计体系实测舞台">
+      <div class="band-inner hero-grid">
+        <div class="hero-copy">
+          <h1 class="hero-h1">
+            从一句需求，走到可验收的界面。
+          </h1>
+          <p class="hero-lead">
+            先挑 1 个产品布局定骨架与疏密，再选 1 套设计体系锁定唯一官方 Token 与组件库，最后用真实设备视口截图验收。
+          </p>
+          <div class="hero-actions">
+            <a class="cta-primary" href={withBase('/starmap/')}>
+              进入设计地图
+            </a>
+            <a class="cta-secondary" href={withBase('/s/layouts/')}>
+              浏览产品布局与版型
+            </a>
+          </div>
+          <p class="hero-meta">
+            <span>{brandCount} 套 Brand 规范</span>
+            <span class="meta-sep" aria-hidden="true">/</span>
+            <span>{model.sections.length} 个分区 · {specs.length} 篇原文</span>
+            <span class="meta-sep" aria-hidden="true">/</span>
+            <span>{layoutCount} 套布局原型</span>
+          </p>
+        </div>
+
+        {
+          initialShow && (
+            <div class="hero-stage" aria-label="Layout × Brand 精选示例预览">
+              <div class="stage-bar">
+                <div class="stage-tabs" role="tablist" aria-label="切换精选示例（共 89 套 Brand）">
+                  {showcases.map((s, idx) => (
+                    <button
+                      type="button"
+                      role="tab"
+                      class="stage-tab"
+                      aria-selected={idx === 0 ? 'true' : 'false'}
+                      data-id={s.id}
+                      data-pairing={s.pairing}
+                      data-label={s.label}
+                      data-context={s.context}
+                      data-lib={s.lib}
+                      data-files={`${s.fileCount} 篇原文`}
+                      data-src={s.shotSrc}
+                      data-caption={s.shotCaption}
+                      data-source={s.shotSource}
+                    >
+                      {s.tabLabel}
+                    </button>
+                  ))}
+                </div>
+                <a class="stage-open" href={withBase('/s/brands/')}>
+                  全部 {brandCount} 套 →
+                </a>
+                <a
+                  id="stageOpen"
+                  class="stage-open"
+                  href={initialShow.shotSource}
+                  target="_blank"
+                  rel="noopener noreferrer"
+                >
+                  官方原文 ↗
+                </a>
+              </div>
+
+              <div class="stage-frame">
+                <img
+                  id="stageImg"
+                  src={initialShow.shotSrc}
+                  alt={initialShow.shotCaption}
+                  loading="eager"
+                />
+              </div>
+
+              <dl class="stage-ledger">
+                <div>
+                  <dt>布局 × Brand</dt>
+                  <dd id="ledgerId">{initialShow.pairing}</dd>
+                </div>
+                <div>
+                  <dt>适用语境</dt>
+                  <dd id="ledgerContext" title={initialShow.context}>{initialShow.context}</dd>
+                </div>
+                <div>
+                  <dt>官方组件库</dt>
+                  <dd id="ledgerLib">{initialShow.lib}</dd>
+                </div>
+                <div>
+                  <dt>库内收录</dt>
+                  <dd id="ledgerFiles">{initialShow.fileCount} 篇原文</dd>
+                </div>
+              </dl>
+            </div>
+          )
+        }
+      </div>
+    </section>
+
+    {/* 2. Dark Stage Band：通栏深墨极性翻转，展示生成链路与 AI 接入 */}
+    <section class="home-stage-dark" aria-label="生成链路与 AI 接入">
+      <div class="band-inner dark-grid">
+        <div class="dark-steps">
+          <p class="dark-label">WORKFLOW · {USAGE_STEPS.length} 步工作流</p>
+          <h2 class="dark-h2">不靠猜色值和堆卡片，每一步都有原文行号记账。</h2>
+          <ol class="step-ledger">
+            {
+              USAGE_STEPS.slice(0, 4).map((step, i) => (
+                <li>
+                  <span class="step-idx">{String(i + 1).padStart(2, '0')}</span>
+                  <div class="step-body">
+                    <strong>{step.title}</strong>
+                    <span>{step.summary}</span>
+                  </div>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+
+        <div class="dark-terminal">
+          <div class="term-head">
+            <span class="term-title">AI Agent 接入提示词</span>
+            <button type="button" class="term-copy" id="copyPromptBtn">
               复制提示词
             </button>
-            <div class="home-ai-panel" id="homePromptPanel" role="group" aria-label="提示词全文" tabindex="0" hidden>
-              <template id="homePromptSrc" data-base={BASE_PREFIX}>{AI_PROMPT}</template>
-              <div class="prompt-head">
-                <span class="prompt-head-title">提示词全文</span>
-                <span class="prompt-head-actions">
-                  <span class="prompt-head-meta">{promptSteps.length} 步 · 现行版 · 复制后直接发给 AI</span>
-                  <button class="prompt-close" type="button">关闭</button>
-                </span>
-              </div>
-              <div class="prompt-body">
-                {
-                  promptIntro.map((para) => (
-                    <p class="prompt-lede">
-                      {inlineParts(para).map((part) => (part.code ? <code>{part.text}</code> : part.text))}
-                    </p>
-                  ))
-                }
-                <ol class="prompt-steps">
-                  {
-                    promptSteps.map((step) => (
-                      <li class="prompt-step">
-                        <span class="prompt-step-no" aria-hidden="true">{step.n.padStart(2, '0')}</span>
-                        <div class="prompt-step-main">
-                          <p class="prompt-step-desc">
-                            {inlineParts(step.text).map((part) => (part.code ? <code>{part.text}</code> : part.text))}
-                          </p>
-                        </div>
-                      </li>
-                    ))
-                  }
-                </ol>
-              </div>
-            </div>
+          </div>
+          <pre class="term-code"><code>{aiPromptText}</code></pre>
+          <div class="term-links">
+            <a href={withBase('/ai/routing.json')} target="_blank" rel="noopener noreferrer">
+              /ai/routing.json
+            </a>
+            <a href={withBase('/ai/layout-presets.json')} target="_blank" rel="noopener noreferrer">
+              /ai/layout-presets.json
+            </a>
+            <a href={withBase('/ai/guide.md')} target="_blank" rel="noopener noreferrer">
+              /ai/guide.md
+            </a>
+            <a href={withBase('/starmap/')}>
+              设计地图
+            </a>
           </div>
         </div>
-        <p class="home-lede">
-          以官方规范为主，兼收方法文章与取值快照。规范原文里的数值都标文件和行号。
-        </p>
-        <button class="home-search" type="button" data-home-search aria-label="搜索全文">
-          <svg
-            viewBox="0 0 24 24"
-            fill="none"
-            stroke="currentColor"
-            stroke-width="2"
-            stroke-linecap="round"
-            aria-hidden="true"><circle cx="11" cy="11" r="7"></circle><path d="m20 20-3.8-3.8"></path></svg
-          >
-          <span class="home-search-text">搜索标题、来源、标签</span>
-          <kbd>⌘K</kbd>
-          <span class="home-search-go" aria-hidden="true">搜索</span>
-        </button>
-        <p class="home-stats">
-          <span class="stat"><b>{model.total}</b> 篇内容</span>
-          <span class="stat"><b>{model.sections.length}</b> 分区</span>
-          <span class="stat"><b>{pointCount}</b> 设计点</span>
-          <span class="stat"><b>{taskCount}</b> 设计场景</span>
-          <span class="stat"><b>{caseCount}</b> 案例站</span>
-        </p>
-        <p class="home-sample">
-          取值示例：Apple HIG · xSmall · Title 3 17pt / 行高 22pt ·
-          <a href={withBase('/a/type/developer.apple.com--typography/')}>typography.md:434-438</a>
-        </p>
-      </section>
+      </div>
+    </section>
 
-      <section class="home-index" aria-labelledby="index-title">
-        <h2 class="home-index-head" id="index-title">按分区读</h2>
-        <p class="home-index-note">{model.sections.length} 个分区，按标签顺序从入门到专题。</p>
-        <ul class="section-rows">
-          {
-            model.sections.map((section, i) => (
-              <li>
-                <a class="section-row" href={withBase(`/s/${section.key}/`)}>
-                  <span class="section-row-no">{String(i + 1).padStart(2, '0')}</span>
-                  <span class="section-row-name">{section.title}</span>
-                  <span class="section-row-note">{section.note}</span>
-                  <span class="section-row-count">{section.items.length} 篇</span>
-                </a>
-              </li>
-            ))
-          }
-        </ul>
-      </section>
+    {/* 3. Asymmetric Ledger Index：左栏主力 Brand 选型账本 / 右栏 18 个分区索引 */}
+    <section class="home-ledger" aria-label="品牌选型与规范目录">
+      <div class="band-inner ledger-grid">
+        <div class="ledger-col">
+          <div class="ledger-head">
+            <h2 class="ledger-h2">优选 Brand 参照</h2>
+            <a class="ledger-more" href={withBase('/s/brands/')}>全部 {brandCount} 套 →</a>
+          </div>
+          <ol class="ledger-list">
+            {
+              coreSources.map((s, idx) => (
+                <li>
+                  <a href={withBase('/starmap/')}>
+                    <span class="row-num">{String(idx + 1).padStart(2, '0')}</span>
+                    <span class="row-main">
+                      <strong>{s.short ?? s.source}</strong>
+                      <span>{s.context}</span>
+                    </span>
+                    <span class="row-count">{s.files.length} 篇</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+
+        <div class="ledger-col">
+          <div class="ledger-head">
+            <h2 class="ledger-h2">规范分区目录</h2>
+            <a class="ledger-more" href={withBase('/s/layouts/')}>进入产品布局 →</a>
+          </div>
+          <ol class="section-ledger">
+            {
+              model.sections.map((sec, idx) => (
+                <li>
+                  <a href={withBase(`/s/${sec.key}/`)}>
+                    <span class="row-num">{String(idx + 1).padStart(2, '0')}</span>
+                    <span class="sec-name">{sec.title}</span>
+                    <span class="sec-purpose">{sec.purpose}</span>
+                    <span class="row-count">{sec.items.length}</span>
+                  </a>
+                </li>
+              ))
+            }
+          </ol>
+        </div>
+      </div>
+    </section>
+
+    <div class="band-inner home-foot-wrap">
+      <FootLine>
+        <span>UISpecs · {specs.length} 篇设计规范原文</span>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href={withBase('/starmap/')}>设计地图</a>
+        <span class="sep" aria-hidden="true">·</span>
+        <a href={withBase('/ai/guide.md')} target="_blank" rel="noopener noreferrer">AI 指南</a>
+      </FootLine>
     </div>
 
-    <script>
-      // 提示词：悬停或聚焦展开全文，点击复制；站点地址运行时替换成当前域名
-      const pop = document.getElementById('homePromptPop')
-      const btn = document.getElementById('homePromptBtn') as HTMLButtonElement | null
-      const panel = document.getElementById('homePromptPanel')
-      const src = document.getElementById('homePromptSrc') as HTMLTemplateElement | null
-      if (pop && btn && panel && src) {
-        const siteBase = location.origin + (src.dataset.base ?? '')
-        const rawPrompt = () => (src.content.textContent ?? '').replaceAll('<站点地址>', siteBase)
-        // 面板里可见文案中的站点地址同样换成当前域名
-        const walker = document.createTreeWalker(panel, NodeFilter.SHOW_TEXT)
-        while (walker.nextNode()) {
-          const node = walker.currentNode
-          if (node.nodeValue?.includes('<站点地址>')) {
-            node.nodeValue = node.nodeValue.replaceAll('<站点地址>', siteBase)
-          }
-        }
-
-        // 面板朝下放不下时翻到按钮上方，并按可用高度收 max-height
-        const place = () => {
-          const r = btn.getBoundingClientRect()
-          const width = Math.min(880, window.innerWidth - 32)
-          panel.style.width = `${width}px`
-          const below = window.innerHeight - r.bottom - 24
-          const above = r.top - 24
-          // 上下都放不下 480 时改为视口居中的大面板，避免只剩一小条可读区
-          const centred = Math.max(below, above) < 480
-          const up = !centred && below < 480 && above > below
-          panel.classList.toggle('is-up', up)
-          panel.classList.toggle('is-centred', centred)
-          // 右边放不下就把面板往左挪，别让页面横向裁掉
-          const over = r.left + width + 16 - window.innerWidth
-          panel.style.left = centred ? '' : over > 0 ? `${-over}px` : '0px'
-          panel.style.maxHeight = centred
-            ? 'min(80vh, 720px)'
-            : `${Math.min(720, Math.max(240, up ? above : below))}px`
-        }
-        const setOpen = (open: boolean) => {
-          if (open && panel.hidden) place()
-          panel.hidden = !open
-          btn.setAttribute('aria-expanded', String(open))
-          if (!open) document.querySelector('.prompt-copy-fallback')?.remove()
-        }
-        const isOpen = () => !panel.hidden
-        const canHover = matchMedia('(hover: hover)').matches
-        panel.querySelector<HTMLButtonElement>('.prompt-close')?.addEventListener('click', () => {
-          setOpen(false)
-          btn.focus({ preventScroll: true })
-        })
-
-        if (canHover) {
-          pop.addEventListener('pointerenter', () => setOpen(true))
-          pop.addEventListener('pointerleave', () => {
-            if (!pop.contains(document.activeElement)) setOpen(false)
-          })
-        }
-        window.addEventListener('resize', () => {
-          if (isOpen()) place()
-        })
-        btn.addEventListener('click', async () => {
-          const done = (msg: string) => {
-            btn.textContent = msg
-            setTimeout(() => (btn.textContent = '复制提示词'), 2400)
-          }
-          setOpen(true)
-          try {
-            await Promise.race([
-              navigator.clipboard.writeText(rawPrompt()),
-              new Promise((_, reject) => setTimeout(() => reject(new Error('timeout')), 1200)),
-            ])
-            done('已复制')
-          } catch {
-            // 剪贴板被禁：放一个不可见输入框选中全文，⌘C 也能走
-            const ta = document.createElement('textarea')
-            ta.className = 'prompt-copy-fallback'
-            ta.value = rawPrompt()
-            ta.setAttribute('readonly', '')
-            ta.setAttribute('aria-hidden', 'true')
-            ta.tabIndex = -1
-            document.body.appendChild(ta)
-            ta.select()
-            ta.setSelectionRange(0, ta.value.length)
-            done('剪贴板受限，已选中')
-          }
-        })
-
-        document.addEventListener('keydown', (e) => {
-          if (e.key === 'Escape' && isOpen()) {
-            setOpen(false)
-            btn.focus({ preventScroll: true })
-          }
-        })
-        document.addEventListener('pointerdown', (e) => {
-          if (isOpen() && !pop.contains(e.target as Node)) setOpen(false)
-        })
-      }
-    </script>
-
-    <FootLine>
-      <span><b>{model.total}</b> 篇内容</span>
-      <span class="sep" aria-hidden="true">·</span>
-      <span>{sources.length} 个来源，原文链接逐篇可查</span>
-    </FootLine>
-  </div>
+    <div class="copy-toast" id="copyToast" role="status" aria-live="polite" hidden>
+      已复制 AI 接入提示词
+    </div>
+  </main>
 </Base>
 
-<script>
-  document.querySelector('[data-home-search]')?.addEventListener('click', (event) => {
-    const trigger = event.currentTarget as HTMLElement
-    window.dispatchEvent(new CustomEvent('ui-specs:open-search', { detail: { trigger } }))
-  })
+<style>
+  .home {
+    width: 100%;
+    max-width: 100%;
+    overflow-x: clip;
+  }
+
+  .band-inner {
+    width: 100%;
+    max-width: var(--page-max);
+    margin-inline: auto;
+    padding-inline: var(--gutter);
+  }
+
+  /* ---------- 1. Hero Band ---------- */
+  .home-hero {
+    position: relative;
+    padding-block: clamp(32px, 5vw, 64px) clamp(40px, 6vw, 72px);
+    background-color: var(--canvas);
+    background-image: radial-gradient(rgb(23 23 23 / 0.08) 1px, transparent 1px);
+    background-size: 24px 24px;
+    border-bottom: 1px solid var(--line);
+    overflow-x: clip;
+  }
+
+  .hero-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(28px, 4vw, 56px);
+    align-items: center;
+  }
+
+  .hero-grid > *,
+  .dark-grid > *,
+  .ledger-grid > * {
+    min-width: 0;
+  }
+
+  .hero-h1 {
+    margin: 0 0 var(--space-4);
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: clamp(32px, 4vw, 48px);
+    font-weight: 600;
+    line-height: 1.08;
+    letter-spacing: -0.035em;
+    overflow-wrap: break-word;
+  }
+
+  .hero-lead {
+    margin: 0 0 var(--space-6);
+    max-width: 40ch;
+    color: var(--ink-2);
+    font-size: var(--text-md);
+    line-height: 1.6;
+  }
+
+  .hero-actions {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-3);
+    margin-bottom: var(--space-5);
+  }
+
+  .cta-primary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding-inline: var(--space-5);
+    border-radius: var(--radius-pill);
+    background: var(--accent);
+    color: var(--on-accent);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-decoration: none;
+    box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22), 0 2px 6px rgb(0 0 0 / 0.14);
+    transition: transform 150ms var(--ease), background-color 150ms var(--ease);
+  }
+
+  .cta-primary:hover {
+    color: var(--on-accent);
+    background: #2b2b2b;
+  }
+
+  .cta-primary:active {
+    transform: translateY(1px);
+  }
+
+  .cta-secondary {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    height: 44px;
+    padding-inline: var(--space-5);
+    border-radius: var(--radius-pill);
+    background: var(--sheet);
+    color: var(--ink);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    text-decoration: none;
+    box-shadow: var(--shadow-1);
+    transition: transform 150ms var(--ease), background-color 150ms var(--ease);
+  }
+
+  .cta-secondary:hover {
+    color: var(--ink);
+    background: var(--sheet-2);
+  }
+
+  .cta-secondary:active {
+    transform: translateY(1px);
+  }
+
+  .hero-meta {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: var(--space-2);
+    margin: 0;
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .meta-sep {
+    color: var(--line-strong);
+  }
+
+  /* 右侧实测截图舞台 */
+  .hero-stage {
+    min-width: 0;
+    background: var(--sheet);
+    border-radius: var(--radius-lg);
+    box-shadow: var(--shadow-3);
+    overflow: hidden;
+  }
+
+  .stage-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding: var(--space-2) var(--space-3);
+    background: var(--sheet-2);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .stage-tabs {
+    display: flex;
+    align-items: center;
+    gap: var(--space-1);
+    flex: 1 1 0%;
+    width: 0;
+    min-width: 0;
+    overflow-x: auto;
+    scrollbar-width: none;
+  }
+
+  .stage-tabs::-webkit-scrollbar {
+    display: none;
+  }
+
+  .stage-tab {
+    flex-shrink: 0;
+    height: 30px;
+    padding: 0 var(--space-3);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: transparent;
+    color: var(--muted);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 150ms var(--ease), color 150ms var(--ease);
+  }
+
+  .stage-tab:hover {
+    color: var(--ink);
+    background: rgb(0 0 0 / 0.04);
+  }
+
+  .stage-tab[aria-selected='true'] {
+    background: var(--sheet);
+    color: var(--ink);
+    box-shadow: var(--shadow-1);
+  }
+
+  .stage-open {
+    flex-shrink: 0;
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    color: var(--accent-deep);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .stage-open:hover {
+    text-decoration: underline;
+  }
+
+  .stage-frame {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--sheet-2);
+  }
+
+  .stage-frame img {
+    display: block;
+    width: 100%;
+    height: 100%;
+    object-fit: cover;
+    object-position: top center;
+  }
+
+  .stage-ledger {
+    display: grid;
+    grid-template-columns: repeat(4, minmax(0, 1fr));
+    gap: 0;
+    margin: 0;
+    border-top: 1px solid var(--line);
+    background: var(--sheet);
+  }
+
+  .stage-ledger > div {
+    min-width: 0;
+    padding: var(--space-2) var(--space-3);
+    border-right: 1px solid var(--line-soft);
+  }
+
+  .stage-ledger > div:last-child {
+    border-right: 0;
+  }
+
+  .stage-ledger dt {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: 10px;
+    letter-spacing: 0.04em;
+  }
+
+  .stage-ledger dd {
+    display: block;
+    margin: 2px 0 0;
+    color: var(--ink);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    font-variant-numeric: tabular-nums;
+  }
+
+  /* ---------- 2. Dark Stage Band ---------- */
+  .home-stage-dark {
+    padding-block: clamp(48px, 6vw, 80px);
+    background: var(--stage);
+    color: var(--on-stage);
+    overflow-x: clip;
+  }
+
+  .dark-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+  }
+
+  .dark-label {
+    margin: 0 0 var(--space-3);
+    color: var(--stage-accent);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    letter-spacing: 0.08em;
+  }
+
+  .dark-h2 {
+    margin: 0 0 var(--space-6);
+    color: var(--on-stage);
+    font-family: var(--font-display);
+    font-size: clamp(24px, 3vw, 32px);
+    font-weight: 600;
+    line-height: 1.2;
+    letter-spacing: -0.025em;
+    overflow-wrap: break-word;
+  }
+
+  .step-ledger {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+    border-top: 1px dashed var(--stage-line);
+  }
+
+  .step-ledger li {
+    display: grid;
+    grid-template-columns: 32px minmax(0, 1fr);
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+    border-bottom: 1px dashed var(--stage-line);
+  }
+
+  .step-idx {
+    color: var(--on-stage-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+    padding-top: 2px;
+  }
+
+  .step-body {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .step-body strong {
+    color: var(--on-stage);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .step-body span {
+    color: var(--on-stage-muted);
+    font-size: var(--text-xs);
+    line-height: 1.5;
+  }
+
+  .dark-terminal {
+    min-width: 0;
+    max-width: 100%;
+    background: var(--stage-2);
+    border-radius: var(--radius-md);
+    box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1), 0 16px 32px -12px rgb(0 0 0 / 0.5);
+    overflow: hidden;
+  }
+
+  .term-head {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    gap: var(--space-2);
+    padding: var(--space-3) var(--space-4);
+    border-bottom: 1px solid var(--stage-line);
+  }
+
+  .term-title {
+    color: var(--on-stage-muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  .term-copy {
+    flex-shrink: 0;
+    height: 28px;
+    padding: 0 var(--space-3);
+    border: 0;
+    border-radius: var(--radius-sm);
+    background: rgb(255 255 255 / 0.1);
+    color: var(--on-stage);
+    font-size: var(--text-xs);
+    font-weight: 500;
+    cursor: pointer;
+    transition: background-color 150ms var(--ease);
+  }
+
+  .term-copy:hover {
+    background: rgb(255 255 255 / 0.18);
+  }
+
+  .term-code {
+    margin: 0;
+    padding: var(--space-4);
+    max-width: 100%;
+    overflow-x: auto;
+    color: var(--on-stage-2);
+    font-family: var(--font-mono);
+    font-size: var(--text-sm);
+    line-height: 1.7;
+    white-space: pre-wrap;
+    overflow-wrap: anywhere;
+  }
+
+  .term-links {
+    display: flex;
+    flex-wrap: wrap;
+    gap: var(--space-4);
+    padding: var(--space-3) var(--space-4);
+    border-top: 1px solid var(--stage-line);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+  }
+
+  .term-links a {
+    color: var(--stage-accent);
+    text-decoration: none;
+  }
+
+  .term-links a:hover {
+    text-decoration: underline;
+  }
+
+  /* ---------- 3. Asymmetric Ledger Index ---------- */
+  .home-ledger {
+    padding-block: clamp(48px, 6vw, 72px);
+    background: var(--canvas);
+    overflow-x: clip;
+  }
+
+  .ledger-grid {
+    display: grid;
+    grid-template-columns: minmax(0, 5fr) minmax(0, 7fr);
+    gap: clamp(32px, 5vw, 64px);
+    align-items: start;
+  }
+
+  .ledger-head {
+    display: flex;
+    align-items: baseline;
+    justify-content: space-between;
+    gap: var(--space-3);
+    padding-bottom: var(--space-3);
+    border-bottom: 1px solid var(--ink);
+  }
+
+  .ledger-h2 {
+    margin: 0;
+    color: var(--ink);
+    font-family: var(--font-display);
+    font-size: var(--text-lg);
+    font-weight: 600;
+    letter-spacing: -0.02em;
+  }
+
+  .ledger-more {
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    color: var(--accent-deep);
+    text-decoration: none;
+    white-space: nowrap;
+  }
+
+  .ledger-more:hover {
+    text-decoration: underline;
+  }
+
+  .ledger-list,
+  .section-ledger {
+    list-style: none;
+    margin: 0;
+    padding: 0;
+  }
+
+  .ledger-list a {
+    display: grid;
+    grid-template-columns: 28px minmax(0, 1fr) auto;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding-block: var(--space-3);
+    border-bottom: 1px dashed var(--line);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 140ms var(--ease);
+  }
+
+  .ledger-list a:hover {
+    background: var(--sheet-2);
+  }
+
+  .row-num {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-2xs);
+    font-variant-numeric: tabular-nums;
+  }
+
+  .row-main {
+    display: flex;
+    flex-direction: column;
+    gap: 2px;
+    min-width: 0;
+  }
+
+  .row-main strong {
+    color: var(--ink);
+    font-size: var(--text-sm);
+    font-weight: 500;
+  }
+
+  .row-main span {
+    color: var(--muted);
+    font-size: var(--text-xs);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .row-count {
+    color: var(--muted);
+    font-family: var(--font-mono);
+    font-size: var(--text-xs);
+    font-variant-numeric: tabular-nums;
+    white-space: nowrap;
+  }
+
+  .section-ledger a {
+    display: grid;
+    grid-template-columns: 28px 112px minmax(0, 1fr) 36px;
+    align-items: baseline;
+    gap: var(--space-3);
+    padding-block: 10px;
+    border-bottom: 1px dashed var(--line);
+    color: inherit;
+    text-decoration: none;
+    transition: background-color 140ms var(--ease);
+  }
+
+  .section-ledger a:hover {
+    background: var(--sheet-2);
+  }
+
+  .sec-name {
+    color: var(--ink);
+    font-size: var(--text-sm);
+    font-weight: 500;
+    white-space: nowrap;
+  }
+
+  .sec-purpose {
+    color: var(--muted);
+    font-size: var(--text-xs);
+    white-space: nowrap;
+    overflow: hidden;
+    text-overflow: ellipsis;
+  }
+
+  .section-ledger .row-count {
+    text-align: right;
+  }
+
+  .home-foot-wrap {
+    padding-bottom: var(--space-8);
+  }
+
+  .copy-toast {
+    position: fixed;
+    right: var(--space-5);
+    bottom: var(--space-5);
+    z-index: 300;
+    padding: var(--space-2) var(--space-4);
+    border-radius: var(--radius-sm);
+    background: var(--stage);
+    color: var(--on-stage);
+    font-size: var(--text-xs);
+    box-shadow: var(--shadow-2);
+  }
+
+  /* ---------- 移动端降级 (< 900px / < 600px) ---------- */
+  @media (max-width: 900px) {
+    .hero-grid,
+    .dark-grid,
+    .ledger-grid {
+      grid-template-columns: 1fr;
+    }
+
+    .stage-ledger {
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+    }
+
+    .stage-ledger > div:nth-child(2) {
+      border-right: 0;
+    }
+
+    .stage-ledger > div:nth-child(1),
+    .stage-ledger > div:nth-child(2) {
+      border-bottom: 1px solid var(--line-soft);
+    }
+  }
+
+  @media (max-width: 600px) {
+    .home-hero {
+      padding-block: var(--space-6) var(--space-7);
+    }
+
+    .cta-primary,
+    .cta-secondary {
+      width: 100%;
+    }
+
+    .stage-tab {
+      min-height: 36px;
+    }
+
+    .section-ledger a {
+      grid-template-columns: 24px minmax(0, 1fr) 36px;
+    }
+
+    .sec-purpose {
+      display: none;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .cta-primary,
+    .cta-secondary,
+    .stage-tab,
+    .term-copy,
+    .ledger-list a,
+    .section-ledger a {
+      transition: none;
+    }
+  }
+</style>
+
+<script define:vars={{ aiPromptText }}>
+  // 1. 切换代表设计体系实测图
+  const tabs = document.querySelectorAll('.stage-tab')
+  const stageImg = document.getElementById('stageImg')
+  const stageOpen = document.getElementById('stageOpen')
+  const ledgerId = document.getElementById('ledgerId')
+  const ledgerContext = document.getElementById('ledgerContext')
+  const ledgerLib = document.getElementById('ledgerLib')
+  const ledgerFiles = document.getElementById('ledgerFiles')
+
+  for (const tab of tabs) {
+    tab.addEventListener('click', () => {
+      for (const t of tabs) t.setAttribute('aria-selected', 'false')
+      tab.setAttribute('aria-selected', 'true')
+      const { id, pairing, context, lib, files, src, caption, source } = tab.dataset
+      if (stageImg && src) {
+        stageImg.src = src
+        stageImg.alt = caption ?? ''
+      }
+      if (stageOpen && source) stageOpen.href = source
+      if (ledgerId && (pairing || id)) ledgerId.textContent = pairing ?? id ?? ''
+      if (ledgerContext && context) {
+        ledgerContext.textContent = context
+        ledgerContext.title = context
+      }
+      if (ledgerLib && lib) ledgerLib.textContent = lib
+      if (ledgerFiles && files) ledgerFiles.textContent = files
+    })
+  }
+
+  // 2. 复制 AI 接入提示词
+  const copyBtn = document.getElementById('copyPromptBtn')
+  const toast = document.getElementById('copyToast')
+  let toastTimer
+  if (copyBtn) {
+    copyBtn.addEventListener('click', async () => {
+      try {
+        await navigator.clipboard.writeText(aiPromptText)
+        copyBtn.textContent = '已复制'
+        if (toast) {
+          toast.hidden = false
+          clearTimeout(toastTimer)
+          toastTimer = setTimeout(() => {
+            toast.hidden = true
+            copyBtn.textContent = '复制提示词'
+          }, 1800)
+        }
+      } catch {
+        copyBtn.textContent = '复制失败'
+      }
+    })
+  }
 </script>

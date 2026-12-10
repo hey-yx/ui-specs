@@ -294,3 +294,14 @@ Product and lifestyle imagery is generous and soft-cornered: product cards use `
 - Don't default backgrounds to white — it breaks the warm-paper identity.
 - Don't add heavy or hard-edged shadows; elevation here is soft, warm, and low-opacity.
 - Don't crowd sections — compressing the vertical rhythm collapses the calm, editorial pacing that defines the brand.
+
+## Responsive Behavior
+
+| Name | Width | Key Changes |
+|---|---|---|
+| Desktop | ≥ 1280px | Full multi-column grids, horizontal nav, large display type |
+| Laptop | 1024–1279px | Slightly tightened gutters, same structure |
+| Tablet | 768–1023px | 4-up grids → 2-up, nav begins to condense |
+| Mobile | ≤ 767px | Single-column stacks, hamburger nav, display type scales down (110px → ~48px), pill CTAs go full-width-ish |
+
+(Breakpoint ladder observed in the extracted media-query data spans 1280 → 1024 → 896 → 768 → 600 → 480 → 320px.)

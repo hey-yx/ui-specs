@@ -1,7 +1,7 @@
 # content/：采集与维护手册
 
 本目录每篇 `<分区>/<来源域名>--<slug>.md` 是一篇全文（分区目录名 = frontmatter `section` = catalog 分区 key，新文章落 `content/<frontmatter.section>/`；文件名前缀取来源站点名，同一上游共用一个前缀，新条目向该来源既有条目对齐；`designmd--`（品牌包）、`w3c--`、`dtcg--` 是约定俗成的伪域名前缀，采集来源仅这四个；`ui-specs--` 是本库原创文章前缀，不算采集来源，`source` 写仓库地址、`publisher` 写「UISpecs 本库原创」，正文来源行照常用 `> 来源：[本库原创](仓库地址)` 的格式）。本文件与 `PROJECT-SELECTION.md` 都是**手册不是文章**，不进内容集合（两者在 `listContentFiles` 的 SKIP 白名单里；在 content/ 新增手册要同步加白名单）。历史遗留 2 个无前缀文件：content/layouts/product-picker.md、content/patterns/ux-rules-checklist.md。
-本项目没有采集脚本，加文章全靠本手册 + 人工（或 AI）按清单执行；取值记录的核对脚本是 `scripts/check-ledger.py`。
+本项目没有采集脚本，加文章全靠本手册 + 人工（或 AI）按清单执行；基准规范覆盖与路径引用核对脚本是 `scripts/check-source-coverage.py`。
 
 ## 一、文件头格式（必须严格一致）
 
@@ -49,6 +49,7 @@ publisher: "发布方"
 | GoogleChrome/web.dev @main | `src/site/content/en/…` |
 | design-tokens/community-group @main | `technical-reports/format/<x>.md` |
 | VoltAgent/awesome-design-md @main | `design-md/<品牌>/DESIGN.md` |
+| umami-software/zen @ec284fbf（锁 commit） | `apps/docs/content/docs/design/….mdx`；数值快照取 `packages/react-zen/src/styles/theme.css` |
 | Jakubantalik/transitions-dev @main | `skills/transitions-dev/<NN>-<slug>.md`（组件动效，MIT License；收前 12 条） |
 | Jakubantalik/transitions.dev @main | `transitions/<slug>/index.html`（组件动效，Transitions.dev License；收免费页 33 条，Pro 11 条未收） |
 

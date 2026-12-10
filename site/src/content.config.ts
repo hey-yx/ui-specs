@@ -129,29 +129,4 @@ const specs = defineCollection({
   }),
 })
 
-/**
- * 案例取值记录集合（examples/<站>/DECISIONS.md、FINDINGS.md）：
- * 只为在 /examples/<站>/decisions|findings/ 渲染可读页面；成品本体在 public/examples/。
- */
-const examples = defineCollection({
-  loader: glob({ pattern: '*/*.md', base: fileURLToPath(new URL('../../examples', import.meta.url)) }),
-})
-
-/**
- * 建站需求集合：仓库根 briefs/ 的 Markdown 就是唯一真源，没有额外的配置文件。
- *
- * 新增一站＝丢一份 briefs/<slug>.md 进去：frontmatter 写 name / category / lang
- * （可选 framework），正文写产品是什么、给谁用。dev 下 content 层会监听该目录，
- * 文件增改即重载；不用跑生成脚本，也不用重启。
- */
-const briefs = defineCollection({
-  loader: glob({ pattern: '*.md', base: fileURLToPath(new URL('../../briefs', import.meta.url)) }),
-  schema: z.object({
-    name: z.string().optional(),
-    category: z.string().optional(),
-    lang: z.string().optional(),
-    framework: z.enum(['react', 'vue']).optional(),
-  }),
-})
-
-export const collections = { specs, examples, briefs }
+export const collections = { specs }

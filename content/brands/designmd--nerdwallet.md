@@ -365,3 +365,14 @@ Editorial photography sits inside `{media-frame-mint}` at `{rounded.xxxl}`, typi
 - Don't set body copy above weight 300 or headings below 700 — collapsing the gap flattens the hierarchy.
 - Don't place `{colors.lime-panel}` on white as a text colour; the lime tier only works as a fill on white or as type on green.
 - Don't give `{text-input}` a radius or a border of its own; the containing chrome supplies both.
+
+## Responsive Behavior
+
+| Name | Width | Key Changes |
+|---|---|---|
+| Small mobile | < 425px | Single column; comparison tables become stacked cards; nav reduces to logo plus menu |
+| Mobile | 425–599px | Single column; spec grids collapse to one-per-row |
+| Large mobile | 600–767px | Two-up category tiles; table columns begin to drop |
+| Tablet | 768–1023px | Category rail scrolls horizontally; product cards keep their action column |
+| Laptop | 1024–1279px | Full table layout with tightened gutters |
+| Desktop | ≥ 1280px | Full layout at container width |
