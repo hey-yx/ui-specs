@@ -433,4 +433,56 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
   .range-tabs button { min-height: 36px; }
 }`,
   },
+  {
+    id: 'product--centered-release-stage',
+    shortName: '居中发布台',
+    shortEn: 'Release Stage',
+    name: '单列居中发布台',
+    docPath: '/md/layouts/product--centered-release-stage.md',
+    fit: '桌面/移动客户端分发页、独立工具/CLI 下载页、极简单品发布首屏',
+    html: `<div class="release-shell">
+  <header class="release-top">
+    <nav class="release-nav" aria-label="主导航">
+      <a href="#" aria-current="page">Apps</a><a href="#">FAQ</a><a href="#">API</a>
+    </nav>
+    <div class="release-actions"><button type="button" class="icon-btn" aria-label="切换语言">EN</button><button type="button" class="icon-btn" aria-label="切换主题">◐</button></div>
+  </header>
+  <main class="release-stage">
+    <figure class="device-shot" aria-label="产品实机预览"><div class="shot-frame">App Preview</div></figure>
+    <h1 class="release-title">Product Desktop</h1>
+    <p class="release-lead">Fast and secure desktop app, synced seamlessly across your devices.</p>
+    <div class="cta-matrix">
+      <div class="cta-col"><a href="#" class="btn-pill">Get for macOS</a><a href="#" class="sub-link">Mac App Store</a></div>
+      <div class="cta-col"><a href="#" class="btn-pill">Get for Windows x64</a><a href="#" class="sub-link">Portable version</a></div>
+    </div>
+    <p class="release-more"><button type="button" class="sub-link">Show all platforms</button></p>
+    <footer class="release-foot"><a href="#">GPL v3</a> · <a href="#">GitHub</a> · <a href="#">Beta version</a></footer>
+  </main>
+</div>`,
+    css: `html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
+.release-shell { min-height: 100dvh; display: flex; flex-direction: column; }
+.release-top { display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(16px, 4vw, 32px); min-height: 52px; border-bottom: 1px solid var(--line); }
+.release-nav { display: flex; gap: 20px; font-size: 15px; font-weight: 500; }
+.release-nav a { color: var(--muted); text-decoration: none; padding-block: 14px; position: relative; }
+.release-nav a[aria-current="page"] { color: var(--accent); }
+.release-nav a[aria-current="page"]::after { content: ""; position: absolute; left: 0; right: 0; bottom: 0; height: 3px; border-radius: 2px 2px 0 0; background: var(--accent); }
+.release-actions { display: flex; gap: 8px; }
+.icon-btn { min-width: 36px; min-height: 36px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 13px; }
+.release-stage { width: min(420px, calc(100% - 40px)); margin: auto; padding-block: clamp(32px, 6vh, 56px); text-align: center; }
+.device-shot { margin: 0 0 28px; }
+.shot-frame { aspect-ratio: 16 / 10; display: grid; place-items: center; border-radius: var(--radius-md, 10px); background: var(--sheet); border: 1px solid var(--line); color: var(--muted); font-size: 14px; }
+.release-title { margin: 0 0 12px; font-size: clamp(22px, 3vw, 28px); font-weight: 400; letter-spacing: -0.03em; }
+.release-lead { margin: 0 0 24px; font-size: 16px; line-height: 1.5; color: var(--muted); font-weight: 300; }
+.cta-matrix { display: flex; justify-content: center; gap: 16px; margin-inline: -130px; flex-wrap: wrap; }
+.cta-col { display: grid; gap: 8px; justify-items: center; }
+.btn-pill { display: inline-flex; align-items: center; justify-content: center; min-width: 240px; min-height: 46px; padding: 10px 20px; border-radius: 999px; background: var(--accent); color: var(--on-accent); text-decoration: none; font-size: 15px; }
+.sub-link { font-size: 13px; color: var(--accent); background: transparent; border: 0; padding: 0; text-decoration: none; cursor: pointer; }
+.release-more { margin: 18px 0 0; }
+.release-foot { margin-top: 40px; font-size: 13px; color: var(--muted); }
+.release-foot a { color: var(--accent); text-decoration: none; }
+@media (max-width: 767px) {
+  .cta-matrix { margin-inline: 0; flex-direction: column; align-items: center; }
+  .btn-pill { width: min(320px, 100%); min-width: 0; }
+}`,
+  },
 ]

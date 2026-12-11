@@ -26,3 +26,4 @@ publisher: "UISpecs 产品布局库"
 | 白板 / 节点编排 / 拓扑图编辑器 | `无限画布` / `Infinite Canvas` | `product--spatial-infinite-canvas` | `Family` / `Linear` / `Miro` / `Figma` / `Vercel` | 90% 视口给可平移缩放画布，工具栏拆到四角轻量浮坞，`100dvh` 锁死页面滚动 |
 | 深度技术教程 / 硬件发布 / 品牌长文 | `通栏长文` / `Band Editorial` | `product--full-bleed-band-editorial` | `Claude` / `Typeless` / `Daylight` / `Stripe` / `Wise` / `Apple` | 全宽明暗色带交替，正文严格 `38em–44em`，禁用卡片墙与模糊彩虹光斑 |
 | 政务资格核验 / 公共服务 / 汇率与税费计算 | `回执表单` / `Form Receipt` | `product--single-task-form-receipt` | `cn-public` / `Wise` / `Stripe` / `Umami` | 左单任务表单 + 右物理回执单，移动端表单置顶，大数字强制 `tabular-nums` + `clamp()` |
+| 客户端分发 / 独立工具下载 / 极简发布首屏 | `居中发布台` / `Release Stage` | `product--centered-release-stage` | `Telegram` / `Raycast` / `Apple` / `Linear` | `420px` 窄列居中（主图 + 标题 + 胶囊下载矩阵 + 协议脚注），次要平台渐进折叠，禁特性九宫格 |

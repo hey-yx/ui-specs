@@ -247,6 +247,32 @@ const { id, class: className = '' } = Astro.props
       </svg>
     )
   }
+
+  {
+    id === 'product--centered-release-stage' && (
+      <svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg">
+        <rect width="320" height="200" rx="8" fill="#F7F7F5" />
+        {/* Minimal Top Bar */}
+        <rect x="0" y="0" width="320" height="26" fill="#FFFFFF" />
+        <line x1="0" y1="26" x2="320" y2="26" stroke="#E0E0D8" />
+        <rect x="20" y="10" width="24" height="5" rx="2.5" fill="#4A4A46" />
+        <rect x="52" y="10" width="20" height="5" rx="2.5" fill="#CCCCA4" />
+        <rect x="20" y="23" width="24" height="3" rx="1.5" fill="#3A3A37" />
+        <circle cx="292" cy="13" r="5" fill="#EAEAE4" stroke="#C4C4BC" />
+        {/* Centered Device Screenshot */}
+        <rect x="96" y="40" width="128" height="68" rx="6" fill="#FFFFFF" stroke="#DCDCD5" />
+        <rect x="108" y="50" width="34" height="48" rx="3" fill="#EAEAE4" />
+        <rect x="148" y="50" width="64" height="48" rx="3" fill="#F2F2ED" />
+        {/* Centered Title & Subtitle */}
+        <rect x="112" y="118" width="96" height="9" rx="4.5" fill="#3A3A37" />
+        <rect x="90" y="133" width="140" height="5" rx="2.5" fill="#B6B6AE" />
+        {/* Pill Download Matrix */}
+        <rect x="74" y="148" width="80" height="20" rx="10" fill="#3A3A37" />
+        <rect x="166" y="148" width="80" height="20" rx="10" fill="#3A3A37" />
+        <rect x="130" y="178" width="60" height="4" rx="2" fill="#CCCCA4" />
+      </svg>
+    )
+  }
 </div>
 
 <style>

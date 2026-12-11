@@ -12,9 +12,14 @@ export const LAYOUT_LABELS: Record<string, string> = {
   'product--spatial-infinite-canvas': '无限画布',
   'product--full-bleed-band-editorial': '通栏叙事',
   'product--single-task-form-receipt': '单任务回执',
+  'product--centered-release-stage': '居中发布台',
 }
 
 const AFFINITY_RULES: Array<{ test: RegExp; layouts: string[] }> = [
+  {
+    test: /telegram/i,
+    layouts: ['product--centered-release-stage', 'product--three-column-triage'],
+  },
   {
     test: /umami|clickhouse|sentry|grafana|datadog|binance|coinbase|kraken|stripe|revolut|wise/i,
     layouts: ['product--cockpit-dashboard', 'product--single-task-form-receipt'],

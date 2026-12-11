@@ -1306,7 +1306,8 @@
         "layouts/product--spatial-infinite-canvas.md",
         "layouts/product--full-bleed-band-editorial.md",
         "layouts/product--single-task-form-receipt.md",
-        "layouts/product--cockpit-dashboard.md"
+        "layouts/product--cockpit-dashboard.md",
+        "layouts/product--centered-release-stage.md"
       ]
     },
     {
@@ -1338,7 +1339,8 @@
         "tokens/primer.style--color-themes.md",
         "color/fluent-2--dark.md",
         "tokens/fluent-2--dark-tokens.md",
-        "tokens/spectrum.adobe.com--color-sets.md"
+        "tokens/spectrum.adobe.com--color-sets.md",
+        "brands/designmd--telegram.md"
       ]
     },
     {
