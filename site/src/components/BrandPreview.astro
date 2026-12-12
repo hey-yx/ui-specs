@@ -1,0 +1,517 @@
+---
+import { LAYOUT_PRESETS } from '../data/layout-presets'
+import { withBase } from '../lib/url'
+
+export interface BrandToken {
+  theme: 'light' | 'dark'
+  canvas: string
+  sheet: string
+  ink: string
+  muted: string
+  accent: string
+  onAccent: string
+  line: string
+  radius: string
+  fontBody: string
+  palette: string[]
+}
+
+interface Props {
+  stem: string
+  title: string
+  tokens: BrandToken
+  layoutAffinity: string[]
+}
+
+const { stem, title, tokens, layoutAffinity } = Astro.props
+const defaultLayoutId = layoutAffinity[0] || LAYOUT_PRESETS[0].id
+const defaultPreset = LAYOUT_PRESETS.find((p) => p.id === defaultLayoutId) || LAYOUT_PRESETS[0]
+
+function buildVarsCss(t: BrandToken): string {
+  const stage = t.theme === 'dark' ? t.sheet : t.ink
+  const onStage = t.theme === 'dark' ? t.ink : t.canvas
+  return `:root {
+  --canvas: ${t.canvas};
+  --sheet: ${t.sheet};
+  --sheet-2: color-mix(in srgb, ${t.sheet} 82%, ${t.canvas});
+  --ink: ${t.ink};
+  --ink-2: color-mix(in srgb, ${t.ink} 82%, ${t.canvas});
+  --muted: ${t.muted};
+  --line: ${t.line};
+  --accent: ${t.accent};
+  --on-accent: ${t.onAccent};
+  --stage: ${stage};
+  --on-stage: ${onStage};
+  --stage-2: color-mix(in srgb, ${onStage} 10%, ${stage});
+  --radius-sm: ${t.radius};
+  --radius-md: ${t.radius};
+  --radius-lg: calc(${t.radius} * 1.5);
+  --font-body: ${t.fontBody};
+  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;
+}`
+}
+
+function buildSrcdoc(presetHtml: string, presetCss: string, vars: string): string {
+  return `<!doctype html><html><head><meta charset="utf-8"><style>${vars}\n${presetCss}</style></head><body>${presetHtml}</body></html>`
+}
+
+const brandVarsCss = buildVarsCss(tokens)
+const initialSrcdoc = buildSrcdoc(defaultPreset.html, defaultPreset.css, brandVarsCss)
+---
+
+<section class="brand-preview" aria-label="品牌视觉配置与实时预览" data-brand-stem={stem}>
+  <div class="bp-head">
+    <div class="bp-meta">
+      <span class="bp-tag">{tokens.theme === 'dark' ? 'Dark' : 'Light'}</span>
+      <span class="bp-tag">圆角 {tokens.radius}</span>
+      <span class="bp-tag bp-font" title={tokens.fontBody}>{tokens.fontBody.split(',')[0].replace(/['"]/g, '')}</span>
+    </div>
+    <div class="bp-swatches" aria-label="品牌色板（点击复制 Hex）">
+      {
+        tokens.palette.map((hex) => (
+          <button type="button" class="bp-swatch" data-hex={hex} title={`复制 ${hex}`}>
+            <span class="bp-dot" style={`background:${hex};`} />
+            <code>{hex}</code>
+          </button>
+        ))
+      }
+    </div>
+  </div>
+
+  <!-- 实时控件与字阶标本（留白呼吸感） -->
+  <div
+    class="bp-specimen"
+    style={`--bp-canvas:${tokens.canvas};--bp-sheet:${tokens.sheet};--bp-ink:${tokens.ink};--bp-muted:${tokens.muted};--bp-accent:${tokens.accent};--bp-on-accent:${tokens.onAccent};--bp-line:${tokens.line};--bp-radius:${tokens.radius};--bp-font:${tokens.fontBody};`}
+  >
+    <div class="bp-type-col">
+      <div class="bp-aa">Aa {title.split('·')[0].trim()}</div>
+      <p class="bp-copy">{tokens.canvas} → {tokens.sheet} · {tokens.accent}</p>
+    </div>
+    <div class="bp-ctrl-col">
+      <button type="button" class="bp-btn-primary">Primary</button>
+      <button type="button" class="bp-btn-outline">Outline</button>
+      <input type="text" class="bp-input" value="Input…" readonly aria-label="输入框样本" />
+    </div>
+  </div>
+
+  <!-- Brand × Layout 桌面等比微缩舞台 -->
+  <div class="bp-stage-bar">
+    <div class="bp-stage-title">
+      <select id="bpLayoutSelect" aria-label="选择要预览的产品布局">
+        {
+          LAYOUT_PRESETS.map((p) => (
+            <option value={p.id} selected={p.id === defaultPreset.id}>
+              {p.shortName}（{p.shortEn}）{layoutAffinity.includes(p.id) ? ' · 推荐' : ''}
+            </option>
+          ))
+        }
+      </select>
+      <a id="bpLayoutDocLink" href={withBase(`/a/layouts/${defaultPreset.id}/`)} class="bp-doc-link">
+        查看布局规范 →
+      </a>
+    </div>
+    <button type="button" id="bpExpandBtn" class="bp-expand-btn">放大全屏预览 ⤢</button>
+  </div>
+
+  <div class="bp-frame-wrap" id="bpFrameWrap">
+    <iframe
+      id="bpPreviewFrame"
+      title={`${title} × ${defaultPreset.shortName} 实时预览`}
+      srcdoc={initialSrcdoc}
+      sandbox=""
+      scrolling="no"
+      loading="lazy"
+    ></iframe>
+  </div>
+
+  <!-- 宽屏弹窗舞台 -->
+  <dialog id="bpModal" class="bp-modal" aria-label="全屏布局预览">
+    <div class="bp-modal-bar">
+      <span id="bpModalTitle">{title} × {defaultPreset.shortName}</span>
+      <button type="button" id="bpCloseModal" class="bp-close-btn">关闭 ✕</button>
+    </div>
+    <iframe id="bpModalFrame" title="放大预览" srcdoc={initialSrcdoc} sandbox=""></iframe>
+  </dialog>
+</section>
+
+<script define:vars={{ brandVarsCss, presetsEndpoint: withBase('/ai/layout-presets.json'), baseUrl: withBase('/a/layouts/'), brandTitle: title }}>
+  let cachedPresets = null
+  let pendingPresets = null
+
+  async function loadPresets() {
+    if (cachedPresets) return cachedPresets
+    if (!pendingPresets) {
+      pendingPresets = fetch(presetsEndpoint)
+        .then((res) => {
+          if (!res.ok) throw new Error(`HTTP ${res.status}`)
+          return res.json()
+        })
+        .then((data) => {
+          cachedPresets = Array.isArray(data?.presets) ? data.presets : []
+          return cachedPresets
+        })
+        .catch((err) => {
+          pendingPresets = null
+          throw err
+        })
+    }
+    return pendingPresets
+  }
+
+  const select = document.getElementById('bpLayoutSelect')
+  const frame = document.getElementById('bpPreviewFrame')
+  const frameWrap = document.getElementById('bpFrameWrap')
+  const docLink = document.getElementById('bpLayoutDocLink')
+  const expandBtn = document.getElementById('bpExpandBtn')
+  const modal = document.getElementById('bpModal')
+  const modalFrame = document.getElementById('bpModalFrame')
+  const modalTitle = document.getElementById('bpModalTitle')
+  const closeModal = document.getElementById('bpCloseModal')
+
+  const DESKTOP_W = 1160
+  const DESKTOP_H = 725
+
+  function syncScale() {
+    if (!frameWrap || !frame) return
+    const w = frameWrap.clientWidth
+    if (!w) return
+    const scale = w / DESKTOP_W
+    frame.style.width = `${DESKTOP_W}px`
+    frame.style.height = `${DESKTOP_H}px`
+    frame.style.transform = `scale(${scale})`
+    frameWrap.style.height = `${Math.round(DESKTOP_H * scale)}px`
+  }
+
+  if (frameWrap && typeof ResizeObserver !== 'undefined') {
+    new ResizeObserver(syncScale).observe(frameWrap)
+    syncScale()
+  }
+
+  if (select && frame) {
+    select.addEventListener('change', async () => {
+      try {
+        const presets = await loadPresets()
+        const preset = presets.find((p) => p.id === select.value)
+        if (!preset) return
+        const html = `<!doctype html><html><head><meta charset="utf-8"><style>${brandVarsCss}\n${preset.css}</style></head><body>${preset.html}</body></html>`
+        frame.setAttribute('srcdoc', html)
+        frame.setAttribute('title', `${brandTitle} × ${preset.shortName} 实时预览`)
+        if (modalFrame) modalFrame.setAttribute('srcdoc', html)
+        if (modalTitle) modalTitle.textContent = `${brandTitle} × ${preset.shortName}`
+        if (docLink) docLink.setAttribute('href', `${baseUrl}${preset.id}/`)
+      } catch {
+        // 加载失败时保留当前预览
+      }
+    })
+  }
+
+  if (expandBtn && modal && typeof modal.showModal === 'function') {
+    expandBtn.addEventListener('click', () => modal.showModal())
+  }
+  if (closeModal && modal) {
+    closeModal.addEventListener('click', () => modal.close())
+  }
+  if (modal) {
+    modal.addEventListener('click', (e) => {
+      if (e.target === modal) modal.close()
+    })
+  }
+
+  document.querySelectorAll('.bp-swatch').forEach((btn) => {
+    btn.addEventListener('click', async () => {
+      const hex = btn.getAttribute('data-hex')
+      if (!hex || !navigator.clipboard) return
+      try {
+        await navigator.clipboard.writeText(hex)
+        const code = btn.querySelector('code')
+        if (code) {
+          const prev = code.textContent
+          code.textContent = 'Copied'
+          setTimeout(() => { code.textContent = prev }, 900)
+        }
+      } catch {}
+    })
+  })
+</script>
+
+<style>
+  .brand-preview {
+    margin: 24px 0 36px;
+    border: 0;
+    border-radius: var(--radius-md, 8px);
+    background: var(--sheet);
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06);
+    overflow: hidden;
+  }
+
+  .bp-head {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 12px 18px;
+    border-bottom: 1px solid var(--line);
+    background: var(--canvas);
+  }
+
+  .bp-meta {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 6px;
+  }
+
+  .bp-tag {
+    font-size: 11px;
+    padding: 2px 8px;
+    border-radius: 4px;
+    background: var(--sheet);
+    border: 1px solid var(--line);
+    color: var(--ink-2);
+  }
+
+  .bp-font {
+    max-width: 150px;
+    overflow: hidden;
+    text-overflow: ellipsis;
+    white-space: nowrap;
+  }
+
+  .bp-swatches {
+    display: flex;
+    flex-wrap: wrap;
+    gap: 5px;
+  }
+
+  .bp-swatch {
+    display: inline-flex;
+    align-items: center;
+    gap: 4px;
+    padding: 2px 7px;
+    border-radius: 4px;
+    border: 1px solid var(--line);
+    background: var(--sheet);
+    cursor: pointer;
+    font-size: 11px;
+    color: var(--ink);
+  }
+
+  .bp-swatch:hover {
+    border-color: var(--line-strong);
+  }
+
+  .bp-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 2px;
+    border: 1px solid rgb(0 0 0 / 0.14);
+    flex-shrink: 0;
+  }
+
+  .bp-specimen {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 20px;
+    padding: 24px 22px;
+    background: var(--bp-canvas);
+    color: var(--bp-ink);
+    font-family: var(--bp-font);
+    border-bottom: 1px solid var(--line);
+  }
+
+  .bp-aa {
+    font-size: 22px;
+    font-weight: 600;
+    line-height: 1.2;
+    margin-bottom: 4px;
+  }
+
+  .bp-copy {
+    margin: 0;
+    font-size: 12px;
+    color: var(--bp-muted);
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+  }
+
+  .bp-ctrl-col {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 8px;
+    padding: 10px 12px;
+    background: var(--bp-sheet);
+    border: 1px solid var(--bp-line);
+    border-radius: var(--bp-radius);
+  }
+
+  .bp-btn-primary {
+    padding: 6px 12px;
+    border: 0;
+    border-radius: var(--bp-radius);
+    background: var(--bp-accent);
+    color: var(--bp-on-accent);
+    font-size: 12px;
+    font-weight: 500;
+    font-family: inherit;
+  }
+
+  .bp-btn-outline {
+    padding: 5px 10px;
+    border: 1px solid var(--bp-line);
+    border-radius: var(--bp-radius);
+    background: transparent;
+    color: var(--bp-ink);
+    font-size: 12px;
+    font-family: inherit;
+  }
+
+  .bp-input {
+    width: 110px;
+    padding: 5px 8px;
+    border: 1px solid var(--bp-line);
+    border-radius: var(--bp-radius);
+    background: var(--bp-canvas);
+    color: var(--bp-muted);
+    font-size: 11px;
+    font-family: inherit;
+  }
+
+  .bp-stage-bar {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    justify-content: space-between;
+    gap: 10px;
+    padding: 10px 18px;
+    background: var(--canvas);
+    border-bottom: 1px solid var(--line);
+    font-size: 12px;
+  }
+
+  .bp-stage-title {
+    display: flex;
+    flex-wrap: wrap;
+    align-items: center;
+    gap: 10px;
+  }
+
+  .bp-stage-title select {
+    appearance: none;
+    height: 30px;
+    padding: 0 28px 0 10px;
+    border-radius: 6px;
+    border: 0;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
+    background: var(--sheet) url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='12' height='12' viewBox='0 0 24 24' fill='none' stroke='%23666666' stroke-width='2' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpath d='m6 9 6 6 6-6'/%3E%3C/svg%3E") no-repeat right 9px center;
+    color: var(--ink);
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  .bp-stage-title select:hover {
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.28);
+  }
+
+  .bp-stage-title select:focus-visible,
+  .bp-expand-btn:focus-visible,
+  .bp-swatch:focus-visible {
+    outline: 2px solid var(--accent-deep);
+    outline-offset: 2px;
+  }
+
+  .bp-doc-link {
+    font-size: 12px;
+    color: var(--accent-deep);
+    text-decoration: none;
+  }
+
+  .bp-doc-link:hover {
+    text-decoration: underline;
+  }
+
+  .bp-expand-btn {
+    height: 30px;
+    padding: 0 10px;
+    border-radius: 6px;
+    border: 0;
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.12);
+    background: var(--sheet);
+    color: var(--ink);
+    font-size: 12px;
+    font-family: inherit;
+    cursor: pointer;
+    transition: box-shadow 150ms ease, background-color 150ms ease;
+  }
+
+  .bp-expand-btn:hover {
+    box-shadow: 0 0 0 1px rgb(0 0 0 / 0.28);
+    background: var(--sheet-2);
+  }
+
+  .bp-frame-wrap {
+    position: relative;
+    width: 100%;
+    aspect-ratio: 16 / 10;
+    overflow: hidden;
+    background: var(--canvas);
+  }
+
+  .bp-frame-wrap iframe {
+    position: absolute;
+    top: 0;
+    left: 0;
+    width: 1160px;
+    height: 725px;
+    border: 0;
+    transform-origin: top left;
+    transform: scale(0.5);
+    pointer-events: none;
+  }
+
+  .bp-modal {
+    width: min(1240px, 94vw);
+    height: min(820px, 86vh);
+    padding: 0;
+    border: 1px solid var(--line-strong);
+    border-radius: 10px;
+    background: var(--sheet);
+    overflow: hidden;
+    box-shadow: 0 24px 60px rgb(0 0 0 / 0.28);
+  }
+
+  .bp-modal::backdrop {
+    background: rgb(0 0 0 / 0.52);
+  }
+
+  .bp-modal-bar {
+    display: flex;
+    align-items: center;
+    justify-content: space-between;
+    padding: 10px 16px;
+    border-bottom: 1px solid var(--line);
+    background: var(--canvas);
+    font-size: 13px;
+    font-weight: 500;
+  }
+
+  .bp-close-btn {
+    padding: 4px 10px;
+    border-radius: 6px;
+    border: 1px solid var(--line-strong);
+    background: var(--sheet);
+    color: var(--ink);
+    font-size: 12px;
+    cursor: pointer;
+  }
+
+  .bp-modal iframe {
+    display: block;
+    width: 100%;
+    height: calc(100% - 43px);
+    border: 0;
+  }
+</style>

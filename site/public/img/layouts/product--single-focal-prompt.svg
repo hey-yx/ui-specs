@@ -1,0 +1,22 @@
+<svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="单主角居中工作台">
+  <rect width="320" height="200" fill="#FAFAFA"/>
+  
+  <!-- 极简单行顶栏（仅底边 1px 发丝线，无多余外壳） -->
+  <rect width="320" height="24" fill="#FFFFFF"/>
+  <line x1="0" y1="24" x2="320" y2="24" stroke="#E5E5E5"/>
+  <rect x="16" y="9" width="28" height="6" rx="2" fill="#171717"/>
+  <rect x="276" y="7" width="28" height="10" rx="5" fill="#171717"/>
+  <!-- 居中标题与大留白 -->
+  <rect x="108" y="54" width="104" height="9" rx="2" fill="#171717"/>
+  <rect x="86" y="69" width="148" height="4" rx="2" fill="#A3A3A3" opacity="0.6"/>
+  <!-- 唯一主角输入框 -->
+  <rect x="52" y="84" width="216" height="42" rx="8" fill="#FFFFFF" stroke="#D4D4D4"/>
+  <rect x="64" y="95" width="96" height="5" rx="2" fill="#A3A3A3" opacity="0.5"/>
+  <rect x="64" y="109" width="20" height="8" rx="3" fill="#F5F5F5"/>
+  <rect x="234" y="105" width="24" height="14" rx="7" fill="#0070F3"/>
+  <!-- 3 枚轻量描边快捷预设 -->
+  <rect x="76" y="136" width="50" height="13" rx="6.5" fill="#FFFFFF" stroke="#E5E5E5"/>
+  <rect x="132" y="136" width="56" height="13" rx="6.5" fill="#FFFFFF" stroke="#E5E5E5"/>
+  <rect x="194" y="136" width="50" height="13" rx="6.5" fill="#FFFFFF" stroke="#E5E5E5"/>
+
+</svg>

@@ -87,4 +87,4 @@ Typeless（typeless.com）是 AI 语音输入与生产力工具网站的典型�
 ## 适用边界
 
 - **最适合网站**：AI 语音/文本生产力工具、桌面端效率软件官网、极简 SaaS 叙事页、前后对比演示页（搭配 `product--full-bleed-band-editorial` 或 `product--dual-pane-split-stage`）。
-- **不适合网站**：高密度多维监控台或工业设备控制台（换 `Carbon` / `Umami`）、暗色键盘流开发者 IDE（换 `Linear` / `Vercel`）。
+- **不适合网站**：高密度多维监控台或工业设备控制台（换 `Carbon` / `Umami`）、暗色键盘流开发者 IDE（换 `Linear`）。

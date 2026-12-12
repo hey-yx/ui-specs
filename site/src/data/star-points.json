@@ -322,14 +322,13 @@
       "id": "brands-design-language",
       "name": "品牌设计语言",
       "domain": "brands",
-      "select": "每篇是完整品牌 DESIGN.md，配色字体全带具体值。Claude 奶油底配珊瑚主色加衬线大标题，Linear 近黑底配薰衣草蓝做唯一强调色，Vercel 黑白双色加多彩渐变。做 AI 工具类产品先读这三篇之一定基调。",
+      "select": "每篇是完整品牌 DESIGN.md，配色字体全带具体值。Claude 奶油底配珊瑚主色加衬线大标题，Linear 近黑底配薰衣草蓝做唯一强调色，x.ai 极暗纯黑配高对比白字。做 AI 工具类产品先读这三篇之一定基调。",
       "tasks": [
         "s13"
       ],
       "articles": [
         "brands/designmd--claude.md",
         "brands/designmd--linear.app.md",
-        "brands/designmd--vercel.md",
         "brands/designmd--x.ai.md"
       ],
       "checks": [
@@ -337,11 +336,6 @@
           "q": "品牌 DESIGN.md 里要记录哪些交互状态，悬停态要不要写？",
           "a": "Never document hover. Default and Active/Pressed states only.",
           "cite": "content/brands/designmd--claude.md:292"
-        },
-        {
-          "q": "Vercel 的卡片阴影怎么叠，为什么不用单层大模糊投影？",
-          "a": "The brand uses STACKED shadows — multiple small offsets layered to fake natural light — never a single 8-px-blur generic drop.",
-          "cite": "content/brands/designmd--vercel.md:172"
         }
       ]
     },
@@ -1307,7 +1301,13 @@
         "layouts/product--full-bleed-band-editorial.md",
         "layouts/product--single-task-form-receipt.md",
         "layouts/product--cockpit-dashboard.md",
-        "layouts/product--centered-release-stage.md"
+        "layouts/product--centered-release-stage.md",
+        "layouts/product--marketplace-feed-grid.md",
+        "layouts/product--commerce-detail-stage.md",
+        "layouts/product--faceted-search-grid.md",
+        "layouts/product--profile-showcase-hub.md",
+        "layouts/product--pricing-matrix.md",
+        "layouts/product--docs-portal.md"
       ]
     },
     {
@@ -1340,7 +1340,8 @@
         "color/fluent-2--dark.md",
         "tokens/fluent-2--dark-tokens.md",
         "tokens/spectrum.adobe.com--color-sets.md",
-        "brands/designmd--telegram.md"
+        "brands/designmd--telegram.md",
+        "brands/designmd--goofish.md"
       ]
     },
     {
@@ -3933,7 +3934,6 @@
       "articles": [
         "brands/designmd--claude.md",
         "brands/designmd--linear.app.md",
-        "brands/designmd--vercel.md",
         "brands/designmd--x.ai.md",
         "brands/designmd--mastercard.md",
         "brands/designmd--mercury.md",

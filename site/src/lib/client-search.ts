@@ -16,6 +16,16 @@ export { tokenizeText as tokenize }
 
 let index: SearchIndex | null = null
 let pending: Promise<SearchIndex> | null = null
+const hayCache = new WeakMap<SearchIndex, string[]>()
+
+function getHaystacks(idx: SearchIndex): string[] {
+  let cached = hayCache.get(idx)
+  if (!cached) {
+    cached = idx.rows.map((row) => `${row.title} ${row.publisher} ${row.tag} ${row.sectionTitle}`.toLowerCase())
+    hayCache.set(idx, cached)
+  }
+  return cached
+}
 
 export function loadIndex(): Promise<SearchIndex> {
   if (index) return Promise.resolve(index)
@@ -42,23 +52,28 @@ export function loadIndex(): Promise<SearchIndex> {
  * 元数据（标题 / 来源 / 标签 / 分区）与正文倒排索引一起命中。
  */
 export function query(idx: SearchIndex, rawQuery: string, limit = 30): SearchDoc[] {
+  const hays = getHaystacks(idx)
   const terms = tokenizeText(rawQuery)
   if (!terms.size) {
     const q = rawQuery.trim().toLowerCase()
     if (!q) return []
-    return idx.rows
-      .filter((row) => `${row.title} ${row.publisher} ${row.tag} ${row.sectionTitle}`.toLowerCase().includes(q))
-      .slice(0, limit)
+    const matched: SearchDoc[] = []
+    for (let i = 0; i < hays.length; i++) {
+      if (hays[i].includes(q)) {
+        matched.push(idx.rows[i])
+        if (matched.length >= limit) break
+      }
+    }
+    return matched
   }
 
   const score = new Map<number, number>()
   for (const term of terms) {
     const hits = new Set<number>()
 
-    idx.rows.forEach((row, i) => {
-      const hay = `${row.title} ${row.publisher} ${row.tag} ${row.sectionTitle}`.toLowerCase()
-      if (hay.includes(term)) hits.add(i)
-    })
+    for (let i = 0; i < hays.length; i++) {
+      if (hays[i].includes(term)) hits.add(i)
+    }
     const post = idx.inv[term]
     if (post) {
       for (const i of post.split(',')) hits.add(Number(i))

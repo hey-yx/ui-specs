@@ -1,0 +1,1783 @@
+{
+  "designmd--1win": {
+    "theme": "dark",
+    "canvas": "#141415",
+    "sheet": "#2E3035",
+    "ink": "#F0F2F5",
+    "muted": "#9CA3AF",
+    "accent": "#00B24B",
+    "onAccent": "#FFFFFF",
+    "line": "#2D2F33",
+    "radius": "16px",
+    "fontBody": "Inter, sans-serif",
+    "palette": [
+      "#141415",
+      "#2E3035",
+      "#00B24B",
+      "#F0F2F5",
+      "#9CA3AF",
+      "#0075FF"
+    ]
+  },
+  "designmd--airbnb": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F7F7F7",
+    "ink": "#222222",
+    "muted": "#3F3F3F",
+    "accent": "#FF385C",
+    "onAccent": "#FFFFFF",
+    "line": "#DDDDDD",
+    "radius": "28px",
+    "fontBody": "Circular, -apple-system, system-ui, Roboto, \"Helvetica Neue\", sans-serif",
+    "palette": [
+      "#FFFFFF",
+      "#F7F7F7",
+      "#FF385C",
+      "#222222",
+      "#3F3F3F",
+      "#E00B41"
+    ]
+  },
+  "designmd--airtable": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#181D26",
+    "muted": "#6B7280",
+    "accent": "#181D26",
+    "onAccent": "#FFFFFF",
+    "line": "#DDDDDD",
+    "radius": "14px",
+    "fontBody": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, Oxygen, Ubuntu, Cantarell, \"Fira Sans\", \"Droid Sans\", \"Helvetica Neue\", sans-serif",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#181D26",
+      "#6B7280",
+      "#0D1218",
+      "#F8FAFC"
+    ]
+  },
+  "designmd--aljazeera": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F0F0F0",
+    "ink": "#171717",
+    "muted": "#595959",
+    "accent": "#FA9000",
+    "onAccent": "#FFFFFF",
+    "line": "#DBA200",
+    "radius": "24px",
+    "fontBody": "{typography.body}",
+    "palette": [
+      "#FFFFFF",
+      "#F0F0F0",
+      "#FA9000",
+      "#171717",
+      "#595959",
+      "#C31833"
+    ]
+  },
+  "designmd--apple": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#1D1D1F",
+    "muted": "#6B7280",
+    "accent": "#0066CC",
+    "onAccent": "#FFFFFF",
+    "line": "#F0F0F0",
+    "radius": "18px",
+    "fontBody": "SF Pro Display, system-ui, -apple-system, sans-serif",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#0066CC",
+      "#1D1D1F",
+      "#6B7280",
+      "#0071E3"
+    ]
+  },
+  "designmd--binance": {
+    "theme": "dark",
+    "canvas": "#0B0E11",
+    "sheet": "#1E2329",
+    "ink": "#F5F5F7",
+    "muted": "#9CA3AF",
+    "accent": "#FCD535",
+    "onAccent": "#171717",
+    "line": "#2E2E34",
+    "radius": "6px",
+    "fontBody": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+    "palette": [
+      "#0B0E11",
+      "#1E2329",
+      "#FCD535",
+      "#F5F5F7",
+      "#9CA3AF",
+      "#F0B90B"
+    ]
+  },
+  "designmd--bmw-m": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#262626",
+    "muted": "#1A1A1A",
+    "accent": "#0066B1",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "4px",
+    "fontBody": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#0066B1",
+      "#262626",
+      "#1A1A1A",
+      "#1C69D4"
+    ]
+  },
+  "designmd--bmw": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#262626",
+    "muted": "#6B7280",
+    "accent": "#1C69D4",
+    "onAccent": "#FFFFFF",
+    "line": "#EBEBEB",
+    "radius": "20px",
+    "fontBody": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#1C69D4",
+      "#262626",
+      "#6B7280",
+      "#0653B6"
+    ]
+  },
+  "designmd--bugatti": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#171717",
+    "muted": "#999999",
+    "accent": "#D4A017",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "2px",
+    "fontBody": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#D4A017",
+      "#171717",
+      "#999999",
+      "#C3D9F3"
+    ]
+  },
+  "designmd--cal": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F8F9FA",
+    "ink": "#111111",
+    "muted": "#6B7280",
+    "accent": "#111111",
+    "onAccent": "#FFFFFF",
+    "line": "#F8F9FA",
+    "radius": "8px",
+    "fontBody": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+    "palette": [
+      "#FFFFFF",
+      "#F8F9FA",
+      "#111111",
+      "#6B7280",
+      "#242424",
+      "#3B82F6"
+    ]
+  },
+  "designmd--chinatax.gov.cn": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#333333",
+    "muted": "#6B7280",
+    "accent": "#2C4A7A",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "5px",
+    "fontBody": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", sans-serif",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#2C4A7A",
+      "#333333",
+      "#6B7280",
+      "#E6F2FF"
+    ]
+  },
+  "designmd--claude": {
+    "theme": "light",
+    "canvas": "#FAF9F5",
+    "sheet": "#F5F4ED",
+    "ink": "#141413",
+    "muted": "#5E5D59",
+    "accent": "#D97757",
+    "onAccent": "#FFFFFF",
+    "line": "#E8E6DC",
+    "radius": "8px",
+    "palette": [
+      "#FAF9F5",
+      "#F5F4ED",
+      "#D97757",
+      "#141413",
+      "#6A9BCC",
+      "#BCD1CA"
+    ],
+    "fontBody": "Tiempos Headline, Garamond, \"Times New Roman\", serif"
+  },
+  "designmd--clay": {
+    "theme": "light",
+    "canvas": "#FFFAF0",
+    "sheet": "#FAF5E8",
+    "ink": "#0A0A0A",
+    "muted": "#6A6A6A",
+    "accent": "#0A0A0A",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E5E5",
+    "radius": "12px",
+    "fontBody": "Inter, -apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+    "palette": [
+      "#FFFAF0",
+      "#FAF5E8",
+      "#0A0A0A",
+      "#6A6A6A",
+      "#FF4D8B",
+      "#1A3A3A"
+    ]
+  },
+  "designmd--clickhouse": {
+    "theme": "dark",
+    "canvas": "#0A0A0A",
+    "sheet": "#121212",
+    "ink": "#FFFFFF",
+    "muted": "#888888",
+    "accent": "#FAFF69",
+    "onAccent": "#171717",
+    "line": "#121212",
+    "radius": "2px",
+    "fontBody": "-apple-system, BlinkMacSystemFont, \"Segoe UI\", Roboto, sans-serif",
+    "palette": [
+      "#0A0A0A",
+      "#121212",
+      "#FAFF69",
+      "#FFFFFF",
+      "#888888",
+      "#E6EB52"
+    ]
+  },
+  "designmd--cohere": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#212121",
+    "muted": "#93939F",
+    "accent": "#000000",
+    "onAccent": "#FFFFFF",
+    "line": "#FFAD9B",
+    "radius": "8px",
+    "fontBody": "CohereText",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#000000",
+      "#212121",
+      "#93939F",
+      "#17171C"
+    ]
+  },
+  "designmd--coinbase": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F7F7F7",
+    "ink": "#0A0B0D",
+    "muted": "#6B7280",
+    "accent": "#0052FF",
+    "onAccent": "#FFFFFF",
+    "line": "#DEE1E6",
+    "radius": "32px",
+    "fontBody": "-apple-system, system-ui, \"Segoe UI\", Roboto, Helvetica, Arial, sans-serif",
+    "palette": [
+      "#FFFFFF",
+      "#F7F7F7",
+      "#0052FF",
+      "#0A0B0D",
+      "#6B7280",
+      "#003ECC"
+    ]
+  },
+  "designmd--composio": {
+    "theme": "dark",
+    "canvas": "#0F0F0F",
+    "sheet": "#181818",
+    "ink": "#FFFFFF",
+    "muted": "#9CA3AF",
+    "accent": "#0007CD",
+    "onAccent": "#FFFFFF",
+    "line": "#222222",
+    "radius": "24px",
+    "fontBody": "ui-sans-serif, system-ui, sans-serif",
+    "palette": [
+      "#0F0F0F",
+      "#181818",
+      "#0007CD",
+      "#FFFFFF",
+      "#9CA3AF",
+      "#0005A3"
+    ]
+  },
+  "designmd--cursor": {
+    "theme": "light",
+    "canvas": "#F7F7F4",
+    "sheet": "#FFFFFF",
+    "ink": "#26251E",
+    "muted": "#807D72",
+    "accent": "#F54E00",
+    "onAccent": "#FFFFFF",
+    "line": "#E6E5E0",
+    "radius": "8px",
+    "fontBody": "system-ui, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "palette": [
+      "#F7F7F4",
+      "#FFFFFF",
+      "#F54E00",
+      "#26251E",
+      "#807D72",
+      "#D04200"
+    ]
+  },
+  "designmd--dell-1996": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#000000",
+    "muted": "#6B7280",
+    "accent": "#E91D2A",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "14px",
+    "fontBody": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", sans-serif",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#E91D2A",
+      "#000000",
+      "#6B7280",
+      "#FCC20F"
+    ]
+  },
+  "designmd--dji": {
+    "theme": "light",
+    "canvas": "#F7F9FA",
+    "sheet": "#F5F5F5",
+    "ink": "#171717",
+    "muted": "#595959",
+    "accent": "#0070D5",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "8px",
+    "fontBody": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", sans-serif",
+    "palette": [
+      "#F7F9FA",
+      "#F5F5F5",
+      "#0070D5",
+      "#171717",
+      "#595959",
+      "#0060EF"
+    ]
+  },
+  "designmd--dzyz.gat.shandong.gov.cn": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#333333",
+    "muted": "#6B7280",
+    "accent": "#0D1E41",
+    "onAccent": "#FFFFFF",
+    "line": "#E6E6E6",
+    "radius": "14px",
+    "fontBody": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", sans-serif",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#0D1E41",
+      "#333333",
+      "#6B7280",
+      "#1378F2"
+    ]
+  },
+  "designmd--elevenlabs": {
+    "theme": "light",
+    "canvas": "#F5F5F5",
+    "sheet": "#FFFFFF",
+    "ink": "#292524",
+    "muted": "#6B7280",
+    "accent": "#292524",
+    "onAccent": "#FFFFFF",
+    "line": "#E7E5E4",
+    "radius": "24px",
+    "fontBody": "'Times New Roman', serif",
+    "palette": [
+      "#F5F5F5",
+      "#FFFFFF",
+      "#292524",
+      "#6B7280",
+      "#0C0A09",
+      "#FAFAFA"
+    ]
+  },
+  "designmd--estudy.enaea.edu.cn": {
+    "theme": "light",
+    "canvas": "#F0F8FE",
+    "sheet": "#FFFFFF",
+    "ink": "#171717",
+    "muted": "#999999",
+    "accent": "#C64235",
+    "onAccent": "#FFFFFF",
+    "line": "#D9D9D9",
+    "radius": "14px",
+    "fontBody": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", sans-serif",
+    "palette": [
+      "#F0F8FE",
+      "#FFFFFF",
+      "#C64235",
+      "#171717",
+      "#999999",
+      "#D9D9D9"
+    ]
+  },
+  "designmd--expo": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#171717",
+    "muted": "#6B7280",
+    "accent": "#000000",
+    "onAccent": "#FFFFFF",
+    "line": "#F0F0F3",
+    "radius": "22px",
+    "fontBody": "-apple-system, system-ui, sans-serif",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#000000",
+      "#171717",
+      "#6B7280",
+      "#1A1A1A"
+    ]
+  },
+  "designmd--family.co": {
+    "theme": "dark",
+    "canvas": "#282624",
+    "sheet": "#1A1A1E",
+    "ink": "#F5F5F7",
+    "muted": "#F6F4EF",
+    "accent": "#5F5DE7",
+    "onAccent": "#FFFFFF",
+    "line": "#2E2E34",
+    "radius": "6px",
+    "fontBody": "@font-face",
+    "palette": [
+      "#282624",
+      "#1A1A1E",
+      "#5F5DE7",
+      "#F5F5F7",
+      "#F6F4EF",
+      "#343433"
+    ]
+  },
+  "designmd--ferrari": {
+    "theme": "dark",
+    "canvas": "#181818",
+    "sheet": "#303030",
+    "ink": "#FFFFFF",
+    "muted": "#666666",
+    "accent": "#DA291C",
+    "onAccent": "#FFFFFF",
+    "line": "#2E2E34",
+    "radius": "14px",
+    "fontBody": "-apple-system, system-ui, sans-serif",
+    "palette": [
+      "#181818",
+      "#303030",
+      "#DA291C",
+      "#FFFFFF",
+      "#666666",
+      "#B01E0A"
+    ]
+  },
+  "designmd--figma": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#171717",
+    "muted": "#6B7280",
+    "accent": "#171717",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "24px",
+    "fontBody": "figmaSans Fallback, SF Pro Display, system-ui, helvetica",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#171717",
+      "#6B7280"
+    ]
+  },
+  "designmd--framer": {
+    "theme": "light",
+    "canvas": "#999999",
+    "sheet": "#FFFFFF",
+    "ink": "#171717",
+    "muted": "#6B7280",
+    "accent": "#171717",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "4px",
+    "fontBody": "cv01",
+    "palette": [
+      "#999999",
+      "#FFFFFF",
+      "#171717",
+      "#6B7280"
+    ]
+  },
+  "designmd--goofish": {
+    "theme": "light",
+    "canvas": "#F5F7F9",
+    "sheet": "#FFFFFF",
+    "ink": "#1F1F1F",
+    "muted": "#666666",
+    "accent": "#FFE60F",
+    "onAccent": "#1F1F1F",
+    "line": "#E8E8E8",
+    "radius": "16px",
+    "palette": [
+      "#FFE60F",
+      "#F5F7F9",
+      "#FFFFFF",
+      "#1F1F1F",
+      "#FF4F24",
+      "#FF7900"
+    ],
+    "fontBody": "system-ui, -apple-system, PingFang SC, sans-serif"
+  },
+  "designmd--hashicorp": {
+    "theme": "light",
+    "canvas": "#B2B6BD",
+    "sheet": "#FFFFFF",
+    "ink": "#171717",
+    "muted": "#6B7280",
+    "accent": "#171717",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "22px",
+    "fontBody": "__hashicorpSans_Fallback_96f0ca",
+    "palette": [
+      "#B2B6BD",
+      "#FFFFFF",
+      "#171717",
+      "#6B7280",
+      "#656A76"
+    ]
+  },
+  "designmd--hp": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#1A1A1A",
+    "muted": "#292929",
+    "accent": "#024AD8",
+    "onAccent": "#FFFFFF",
+    "line": "#FFFFFF",
+    "radius": "16px",
+    "fontBody": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", sans-serif",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#024AD8",
+      "#1A1A1A",
+      "#292929",
+      "#296EF9"
+    ]
+  },
+  "designmd--ibm": {
+    "theme": "dark",
+    "canvas": "#161616",
+    "sheet": "#1A1A1E",
+    "ink": "#F5F5F7",
+    "muted": "#F4F4F4",
+    "accent": "#FFFFFF",
+    "onAccent": "#171717",
+    "line": "#2E2E34",
+    "radius": "32px",
+    "fontBody": "Helvetica Neue, Arial, sans-serif",
+    "palette": [
+      "#161616",
+      "#1A1A1E",
+      "#FFFFFF",
+      "#F5F5F7",
+      "#F4F4F4",
+      "#E0E0E0"
+    ]
+  },
+  "designmd--intercom": {
+    "theme": "light",
+    "canvas": "#F5F1EC",
+    "sheet": "#D3CEC6",
+    "ink": "#111111",
+    "muted": "#626260",
+    "accent": "#0007CB",
+    "onAccent": "#FFFFFF",
+    "line": "#D3CEC6",
+    "radius": "16px",
+    "fontBody": "Saans Fallback, ui-sans-serif, system-ui",
+    "palette": [
+      "#F5F1EC",
+      "#D3CEC6",
+      "#0007CB",
+      "#111111",
+      "#626260",
+      "#7B7B78"
+    ]
+  },
+  "designmd--jobright": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#000000",
+    "muted": "#6B7280",
+    "accent": "#00F0A0",
+    "onAccent": "#171717",
+    "line": "#E5E7EB",
+    "radius": "28px",
+    "fontBody": "{typography.body-lg}",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#00F0A0",
+      "#000000",
+      "#6B7280",
+      "#ECFFE0"
+    ]
+  },
+  "designmd--kraken": {
+    "theme": "dark",
+    "canvas": "#101114",
+    "sheet": "#1A1A1E",
+    "ink": "#F5F5F7",
+    "muted": "#9497A9",
+    "accent": "#7132F5",
+    "onAccent": "#FFFFFF",
+    "line": "#5741D8",
+    "radius": "12px",
+    "fontBody": "Kraken-Brand",
+    "palette": [
+      "#101114",
+      "#1A1A1E",
+      "#7132F5",
+      "#F5F5F7",
+      "#9497A9",
+      "#5741D8"
+    ]
+  },
+  "designmd--lamborghini": {
+    "theme": "dark",
+    "canvas": "#000000",
+    "sheet": "#1A1A1E",
+    "ink": "#FFFFFF",
+    "muted": "#9CA3AF",
+    "accent": "#FFC000",
+    "onAccent": "#171717",
+    "line": "#2E2E34",
+    "radius": "24px",
+    "fontBody": "LamboType",
+    "palette": [
+      "#000000",
+      "#1A1A1E",
+      "#FFC000",
+      "#FFFFFF",
+      "#9CA3AF",
+      "#917300"
+    ]
+  },
+  "designmd--linear.app": {
+    "theme": "dark",
+    "canvas": "#08090A",
+    "sheet": "#141516",
+    "ink": "#F7F8F8",
+    "muted": "#8A8F98",
+    "accent": "#5E6AD2",
+    "onAccent": "#FFFFFF",
+    "line": "#23252A",
+    "radius": "8px",
+    "palette": [
+      "#08090A",
+      "#141516",
+      "#5E6AD2",
+      "#F7F8F8",
+      "#8A8F98",
+      "#23252A"
+    ],
+    "fontBody": "SF Pro Display, -apple-system, system-ui, Segoe UI, Roboto"
+  },
+  "designmd--lovable": {
+    "theme": "light",
+    "canvas": "#F7F4ED",
+    "sheet": "#FFFFFF",
+    "ink": "#1C1C1C",
+    "muted": "#6B7280",
+    "accent": "#1C1C1C",
+    "onAccent": "#FFFFFF",
+    "line": "#ECEAE4",
+    "radius": "20px",
+    "fontBody": "Camera Plain Variable",
+    "palette": [
+      "#F7F4ED",
+      "#FFFFFF",
+      "#1C1C1C",
+      "#6B7280",
+      "#FCFBF8",
+      "#5F5F5D"
+    ]
+  },
+  "designmd--mastercard": {
+    "theme": "dark",
+    "canvas": "#141413",
+    "sheet": "#1A1A1E",
+    "ink": "#F5F5F7",
+    "muted": "#FFFFFF",
+    "accent": "#EB001B",
+    "onAccent": "#FFFFFF",
+    "line": "#2E2E34",
+    "radius": "40px",
+    "fontBody": "MarkForMC",
+    "palette": [
+      "#141413",
+      "#1A1A1E",
+      "#EB001B",
+      "#F5F5F7",
+      "#FFFFFF",
+      "#F79E1B"
+    ]
+  },
+  "designmd--mercury": {
+    "theme": "light",
+    "canvas": "#FBFCFD",
+    "sheet": "#FFFFFF",
+    "ink": "#171717",
+    "muted": "#6B7280",
+    "accent": "#5266EB",
+    "onAccent": "#FFFFFF",
+    "line": "#70707D",
+    "radius": "40px",
+    "fontBody": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", sans-serif",
+    "palette": [
+      "#FBFCFD",
+      "#FFFFFF",
+      "#5266EB",
+      "#171717",
+      "#6B7280",
+      "#9CB4E8"
+    ]
+  },
+  "designmd--meta": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#171717",
+    "muted": "#6B7280",
+    "accent": "#171717",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "24px",
+    "fontBody": "ss01",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#171717",
+      "#6B7280"
+    ]
+  },
+  "designmd--minimax": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#171717",
+    "muted": "#6B7280",
+    "accent": "#D45656",
+    "onAccent": "#FFFFFF",
+    "line": "#D45656",
+    "radius": "24px",
+    "fontBody": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", sans-serif",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#D45656",
+      "#171717",
+      "#6B7280"
+    ]
+  },
+  "designmd--mintlify": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#171717",
+    "muted": "#6B7280",
+    "accent": "#171717",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "12px",
+    "fontBody": "string",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#171717",
+      "#6B7280"
+    ]
+  },
+  "designmd--miro": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#171717",
+    "muted": "#6B7280",
+    "accent": "#171717",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "28px",
+    "fontBody": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", sans-serif",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#171717",
+      "#6B7280"
+    ]
+  },
+  "designmd--mistral.ai": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#171717",
+    "muted": "#6B7280",
+    "accent": "#171717",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "12px",
+    "fontBody": "{typography.heading-2}",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#171717",
+      "#6B7280"
+    ]
+  },
+  "designmd--mongodb": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#171717",
+    "muted": "#6B7280",
+    "accent": "#171717",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "12px",
+    "fontBody": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", sans-serif",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#171717",
+      "#6B7280"
+    ]
+  },
+  "designmd--mydealz": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#171717",
+    "muted": "#6B7280",
+    "accent": "#30A83C",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "20px",
+    "fontBody": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", sans-serif",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#30A83C",
+      "#171717",
+      "#6B7280"
+    ]
+  },
+  "designmd--nerdwallet": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#000000",
+    "muted": "#6B7280",
+    "accent": "#008254",
+    "onAccent": "#FFFFFF",
+    "line": "#EBEBEC",
+    "radius": "20px",
+    "fontBody": "{typography.ui-sm}",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#008254",
+      "#000000",
+      "#6B7280",
+      "#006642"
+    ]
+  },
+  "designmd--nike": {
+    "theme": "dark",
+    "canvas": "#111111",
+    "sheet": "#1A1A1E",
+    "ink": "#F5F5F7",
+    "muted": "#F5F5F5",
+    "accent": "#D30005",
+    "onAccent": "#FFFFFF",
+    "line": "#2E2E34",
+    "radius": "8px",
+    "fontBody": "{typography.utility-xs}",
+    "palette": [
+      "#111111",
+      "#1A1A1E",
+      "#D30005",
+      "#F5F5F7",
+      "#F5F5F5",
+      "#FFFFFF"
+    ]
+  },
+  "designmd--nintendo-2001": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#DEDEDE",
+    "ink": "#21242E",
+    "muted": "#6B7280",
+    "accent": "#E60012",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "11px",
+    "fontBody": "{colors.ink-soft}",
+    "palette": [
+      "#FFFFFF",
+      "#DEDEDE",
+      "#E60012",
+      "#21242E",
+      "#6B7280",
+      "#F68D1F"
+    ]
+  },
+  "designmd--notion": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#171717",
+    "muted": "#6B7280",
+    "accent": "#171717",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "8px",
+    "fontBody": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", sans-serif",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#171717",
+      "#6B7280"
+    ]
+  },
+  "designmd--nvidia": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#171717",
+    "muted": "#6B7280",
+    "accent": "#76B900",
+    "onAccent": "#FFFFFF",
+    "line": "#FFFFFF",
+    "radius": "2px",
+    "fontBody": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", sans-serif",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#76B900",
+      "#171717",
+      "#6B7280",
+      "#5A8D00"
+    ]
+  },
+  "designmd--ollama": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#000000",
+    "muted": "#6B7280",
+    "accent": "#000000",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E5E5",
+    "radius": "20px",
+    "fontBody": "{typography.display-xl}",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#000000",
+      "#6B7280",
+      "#090909",
+      "#FAFAFA"
+    ]
+  },
+  "designmd--opencode.ai": {
+    "theme": "dark",
+    "canvas": "#201D1D",
+    "sheet": "#1A1A1E",
+    "ink": "#F5F5F7",
+    "muted": "#646262",
+    "accent": "#007AFF",
+    "onAccent": "#FFFFFF",
+    "line": "#646262",
+    "radius": "4px",
+    "fontBody": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", sans-serif",
+    "palette": [
+      "#201D1D",
+      "#1A1A1E",
+      "#007AFF",
+      "#F5F5F7",
+      "#646262",
+      "#0F0000"
+    ]
+  },
+  "designmd--oracle": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#312D2A",
+    "muted": "#6B7280",
+    "accent": "#C74634",
+    "onAccent": "#FFFFFF",
+    "line": "#C74634",
+    "radius": "4px",
+    "fontBody": "{typography.display-sans-lg}",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#C74634",
+      "#312D2A",
+      "#6B7280",
+      "#47423E"
+    ]
+  },
+  "designmd--oura": {
+    "theme": "light",
+    "canvas": "#F7F1E8",
+    "sheet": "#FFFFFF",
+    "ink": "#4A4741",
+    "muted": "#6B7280",
+    "accent": "#2A72DE",
+    "onAccent": "#FFFFFF",
+    "line": "#CCCAC7",
+    "radius": "32px",
+    "fontBody": "{typography.heading-3}",
+    "palette": [
+      "#F7F1E8",
+      "#FFFFFF",
+      "#2A72DE",
+      "#4A4741",
+      "#6B7280",
+      "#6B443D"
+    ]
+  },
+  "designmd--pinterest": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#000000",
+    "muted": "#6B7280",
+    "accent": "#E60023",
+    "onAccent": "#FFFFFF",
+    "line": "#DADAD3",
+    "radius": "16px",
+    "fontBody": "-apple-system",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#E60023",
+      "#000000",
+      "#6B7280",
+      "#CC001F"
+    ]
+  },
+  "designmd--playstation": {
+    "theme": "dark",
+    "canvas": "#000000",
+    "sheet": "#1A1A1E",
+    "ink": "#F5F5F7",
+    "muted": "#CCCCCC",
+    "accent": "#0070D1",
+    "onAccent": "#FFFFFF",
+    "line": "#2E2E34",
+    "radius": "8px",
+    "fontBody": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", sans-serif",
+    "palette": [
+      "#000000",
+      "#1A1A1E",
+      "#0070D1",
+      "#F5F5F7",
+      "#CCCCCC",
+      "#0064B7"
+    ]
+  },
+  "designmd--raycast": {
+    "theme": "dark",
+    "canvas": "#07080A",
+    "sheet": "#1A1A1E",
+    "ink": "#F4F4F6",
+    "muted": "#9C9C9D",
+    "accent": "#FFFFFF",
+    "onAccent": "#171717",
+    "line": "#242728",
+    "radius": "6px",
+    "fontBody": "Inter Fallback",
+    "palette": [
+      "#07080A",
+      "#1A1A1E",
+      "#FFFFFF",
+      "#F4F4F6",
+      "#9C9C9D",
+      "#E8E8E8"
+    ]
+  },
+  "designmd--renault": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#000000",
+    "muted": "#6B7280",
+    "accent": "#FFED00",
+    "onAccent": "#171717",
+    "line": "#F2F2F2",
+    "radius": "2px",
+    "fontBody": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", sans-serif",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#FFED00",
+      "#000000",
+      "#6B7280",
+      "#E6D200"
+    ]
+  },
+  "designmd--replicate": {
+    "theme": "light",
+    "canvas": "#F9F7F3",
+    "sheet": "#FFFFFF",
+    "ink": "#202020",
+    "muted": "#575757",
+    "accent": "#EA2804",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "30px",
+    "fontBody": "lineHeight: 1.0",
+    "palette": [
+      "#F9F7F3",
+      "#FFFFFF",
+      "#EA2804",
+      "#202020",
+      "#575757",
+      "#C01F00"
+    ]
+  },
+  "designmd--resend": {
+    "theme": "light",
+    "canvas": "#FCFDFF",
+    "sheet": "#FFFFFF",
+    "ink": "#171717",
+    "muted": "#6B7280",
+    "accent": "#FF801F",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "12px",
+    "fontBody": "ss01 / ss03 / ss04",
+    "palette": [
+      "#FCFDFF",
+      "#FFFFFF",
+      "#FF801F",
+      "#171717",
+      "#6B7280",
+      "#000000"
+    ]
+  },
+  "designmd--revolut": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#191C1F",
+    "muted": "#6B7280",
+    "accent": "#494FDF",
+    "onAccent": "#FFFFFF",
+    "line": "#E2E2E7",
+    "radius": "20px",
+    "fontBody": "0.16–0.24px",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#494FDF",
+      "#191C1F",
+      "#6B7280",
+      "#4F55F1"
+    ]
+  },
+  "designmd--runwayml": {
+    "theme": "dark",
+    "canvas": "#000000",
+    "sheet": "#030303",
+    "ink": "#FFFFFF",
+    "muted": "#9CA3AF",
+    "accent": "#FFFFFF",
+    "onAccent": "#171717",
+    "line": "#27272A",
+    "radius": "24px",
+    "fontBody": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", sans-serif",
+    "palette": [
+      "#000000",
+      "#030303",
+      "#FFFFFF",
+      "#9CA3AF",
+      "#1A1A1A",
+      "#FEFEFE"
+    ]
+  },
+  "designmd--sanity": {
+    "theme": "dark",
+    "canvas": "#0B0B0B",
+    "sheet": "#1A1A1E",
+    "ink": "#FFFFFF",
+    "muted": "#9CA3AF",
+    "accent": "#F36458",
+    "onAccent": "#FFFFFF",
+    "line": "#000000",
+    "radius": "32px",
+    "fontBody": "waldenburgNormal",
+    "palette": [
+      "#0B0B0B",
+      "#1A1A1E",
+      "#F36458",
+      "#FFFFFF",
+      "#9CA3AF",
+      "#000000"
+    ]
+  },
+  "designmd--sap": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#000000",
+    "muted": "#6B7280",
+    "accent": "#0057D2",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "16px",
+    "fontBody": "{typography.hero-title}",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#0057D2",
+      "#000000",
+      "#6B7280",
+      "#0040B0"
+    ]
+  },
+  "designmd--sentry": {
+    "theme": "dark",
+    "canvas": "#150F23",
+    "sheet": "#1A1A1E",
+    "ink": "#F5F5F7",
+    "muted": "#9CA3AF",
+    "accent": "#C2EF4E",
+    "onAccent": "#171717",
+    "line": "#2E2E34",
+    "radius": "12px",
+    "fontBody": "-apple-system, system-ui, Segoe UI, Helvetica, Arial",
+    "palette": [
+      "#150F23",
+      "#1A1A1E",
+      "#C2EF4E",
+      "#F5F5F7",
+      "#9CA3AF",
+      "#1F1633"
+    ]
+  },
+  "designmd--shopify": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F7F7F7",
+    "ink": "#111111",
+    "muted": "#666666",
+    "accent": "#008060",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E5E5",
+    "radius": "12px",
+    "palette": [
+      "#FFFFFF",
+      "#000000",
+      "#008060",
+      "#D0F2E1",
+      "#666666",
+      "#E5E5E5"
+    ],
+    "fontBody": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", sans-serif"
+  },
+  "designmd--slack": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#1D1D1D",
+    "muted": "#6B7280",
+    "accent": "#4A154B",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "32px",
+    "fontBody": "system-ui, -apple-system, BlinkMacSystemFont",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#4A154B",
+      "#1D1D1D",
+      "#6B7280",
+      "#481A54"
+    ]
+  },
+  "designmd--spacex": {
+    "theme": "dark",
+    "canvas": "#000000",
+    "sheet": "#1A1A1E",
+    "ink": "#F5F5F7",
+    "muted": "#9CA3AF",
+    "accent": "#FFFFFF",
+    "onAccent": "#171717",
+    "line": "#3A3A3F",
+    "radius": "32px",
+    "fontBody": "letter-spacing: 1.6px",
+    "palette": [
+      "#000000",
+      "#1A1A1E",
+      "#FFFFFF",
+      "#F5F5F7",
+      "#9CA3AF",
+      "#0A0A0A"
+    ]
+  },
+  "designmd--spotify": {
+    "theme": "dark",
+    "canvas": "#121212",
+    "sheet": "#1A1A1E",
+    "ink": "#FFFFFF",
+    "muted": "#B3B3B3",
+    "accent": "#1ED760",
+    "onAccent": "#171717",
+    "line": "#4D4D4D",
+    "radius": "14px",
+    "fontBody": "SpotifyMixUITitle",
+    "palette": [
+      "#121212",
+      "#1A1A1E",
+      "#1ED760",
+      "#FFFFFF",
+      "#B3B3B3",
+      "#181818"
+    ]
+  },
+  "designmd--starbucks": {
+    "theme": "light",
+    "canvas": "#F2F0EB",
+    "sheet": "#D4E9E2",
+    "ink": "#000000",
+    "muted": "#6B7280",
+    "accent": "#006241",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "12px",
+    "fontBody": "SoDoSans, \"Helvetica Neue\", Helvetica, Arial, sans-serif",
+    "palette": [
+      "#F2F0EB",
+      "#D4E9E2",
+      "#006241",
+      "#000000",
+      "#6B7280",
+      "#00754A"
+    ]
+  },
+  "designmd--stripe": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#E3E8EE",
+    "ink": "#171717",
+    "muted": "#6B7280",
+    "accent": "#533AFD",
+    "onAccent": "#FFFFFF",
+    "line": "#E3E8EE",
+    "radius": "32px",
+    "fontBody": "sohne-var",
+    "palette": [
+      "#FFFFFF",
+      "#E3E8EE",
+      "#533AFD",
+      "#171717",
+      "#6B7280",
+      "#4434D4"
+    ]
+  },
+  "designmd--supabase": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#DFDFDF",
+    "ink": "#171717",
+    "muted": "#212121",
+    "accent": "#3ECF8E",
+    "onAccent": "#171717",
+    "line": "#DFDFDF",
+    "radius": "6px",
+    "fontBody": "'Helvetica Neue', Helvetica, Arial",
+    "palette": [
+      "#FFFFFF",
+      "#DFDFDF",
+      "#3ECF8E",
+      "#171717",
+      "#212121",
+      "#24B47E"
+    ]
+  },
+  "designmd--superhuman": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#292827",
+    "muted": "#73706D",
+    "accent": "#1B1938",
+    "onAccent": "#FFFFFF",
+    "line": "#E8E4DD",
+    "radius": "22px",
+    "fontBody": "font-variation-settings: \"wght\" 540",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#1B1938",
+      "#292827",
+      "#73706D",
+      "#0E0C1F"
+    ]
+  },
+  "designmd--teenage.engineering": {
+    "theme": "dark",
+    "canvas": "#000000",
+    "sheet": "#1A1A1E",
+    "ink": "#F5F5F7",
+    "muted": "#9CA3AF",
+    "accent": "#FFFFFF",
+    "onAccent": "#171717",
+    "line": "#2E2E34",
+    "radius": "8px",
+    "fontBody": "@font-face",
+    "palette": [
+      "#000000",
+      "#1A1A1E",
+      "#FFFFFF",
+      "#F5F5F7",
+      "#9CA3AF",
+      "#F5F5F5"
+    ]
+  },
+  "designmd--telegram": {
+    "theme": "dark",
+    "canvas": "#17212B",
+    "sheet": "#232E3C",
+    "ink": "#E9EDF1",
+    "muted": "#828D99",
+    "accent": "#3390EC",
+    "onAccent": "#FFFFFF",
+    "line": "#2F3B4A",
+    "radius": "20px",
+    "palette": [
+      "#0088CC",
+      "#3390EC",
+      "#17212B",
+      "#232E3C",
+      "#E9EDF1",
+      "#FFFFFF"
+    ],
+    "fontBody": "--native-font"
+  },
+  "designmd--tesla": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#5C5E62",
+    "muted": "#6B7280",
+    "accent": "#3E6AE1",
+    "onAccent": "#FFFFFF",
+    "line": "#EEEEEE",
+    "radius": "17px",
+    "fontBody": "Universal Sans Display",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#3E6AE1",
+      "#5C5E62",
+      "#6B7280",
+      "#F4F4F4"
+    ]
+  },
+  "designmd--theverge": {
+    "theme": "dark",
+    "canvas": "#131313",
+    "sheet": "#1A1A1E",
+    "ink": "#FFFFFF",
+    "muted": "#9CA3AF",
+    "accent": "#3CFFD0",
+    "onAccent": "#171717",
+    "line": "#2E2E34",
+    "radius": "40px",
+    "fontBody": "-apple-system",
+    "palette": [
+      "#131313",
+      "#1A1A1E",
+      "#3CFFD0",
+      "#FFFFFF",
+      "#9CA3AF",
+      "#5200FF"
+    ]
+  },
+  "designmd--together.ai": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#EBEBEB",
+    "ink": "#000000",
+    "muted": "#999999",
+    "accent": "#000000",
+    "onAccent": "#FFFFFF",
+    "line": "#EBEBEB",
+    "radius": "4px",
+    "fontBody": "The Future",
+    "palette": [
+      "#FFFFFF",
+      "#EBEBEB",
+      "#000000",
+      "#999999",
+      "#FC4C02",
+      "#EF2CC1"
+    ]
+  },
+  "designmd--typeless": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#E8F5F1",
+    "ink": "#111111",
+    "muted": "#6B7280",
+    "accent": "#F5F5F5",
+    "onAccent": "#171717",
+    "line": "#E5E7EB",
+    "radius": "30px",
+    "fontBody": "'Prompt', 'Inter', sans-serif",
+    "palette": [
+      "#FFFFFF",
+      "#E8F5F1",
+      "#F5F5F5",
+      "#111111",
+      "#6B7280",
+      "#1D1A1A"
+    ]
+  },
+  "designmd--uber": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#E2E2E2",
+    "ink": "#000000",
+    "muted": "#6B7280",
+    "accent": "#000000",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "18px",
+    "fontBody": "UberMove",
+    "palette": [
+      "#FFFFFF",
+      "#E2E2E2",
+      "#000000",
+      "#6B7280",
+      "#282828",
+      "#EFEFEF"
+    ]
+  },
+  "designmd--umami": {
+    "theme": "light",
+    "canvas": "#FCFCFC",
+    "sheet": "#FFFFFF",
+    "ink": "#171717",
+    "muted": "#737373",
+    "accent": "#3080FF",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E5E5",
+    "radius": "8px",
+    "palette": [
+      "#FCFCFC",
+      "#FFFFFF",
+      "#3080FF",
+      "#171717",
+      "#737373",
+      "#E5E5E5"
+    ],
+    "fontBody": "--zen-font-family"
+  },
+  "designmd--vodafone": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#25282B",
+    "muted": "#7E7E7E",
+    "accent": "#E60000",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "32px",
+    "fontBody": "letter-spacing: -1px",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#E60000",
+      "#25282B",
+      "#7E7E7E",
+      "#F2F2F2"
+    ]
+  },
+  "designmd--warp": {
+    "theme": "light",
+    "canvas": "#F7F5F0",
+    "sheet": "#FFFFFF",
+    "ink": "#171717",
+    "muted": "#6B7280",
+    "accent": "#C9C0AD",
+    "onAccent": "#171717",
+    "line": "#E5E7EB",
+    "radius": "4px",
+    "fontBody": "system-ui, -apple-system, BlinkMacSystemFont, \"Segoe UI\", \"PingFang SC\", sans-serif",
+    "palette": [
+      "#F7F5F0",
+      "#FFFFFF",
+      "#C9C0AD",
+      "#171717",
+      "#6B7280",
+      "#2B2622"
+    ]
+  },
+  "designmd--webflow": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#D8D8D8",
+    "ink": "#080808",
+    "muted": "#5A5A5A",
+    "accent": "#080808",
+    "onAccent": "#FFFFFF",
+    "line": "#D8D8D8",
+    "radius": "4px",
+    "fontBody": "Arial",
+    "palette": [
+      "#FFFFFF",
+      "#D8D8D8",
+      "#080808",
+      "#5A5A5A",
+      "#7A3DFF",
+      "#ED52CB"
+    ]
+  },
+  "designmd--wired": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#000000",
+    "muted": "#757575",
+    "accent": "#000000",
+    "onAccent": "#FFFFFF",
+    "line": "#E0E0E0",
+    "radius": "32px",
+    "fontBody": "{typography.display-xs}",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#000000",
+      "#757575",
+      "#F5F5F5",
+      "#E0E0E0"
+    ]
+  },
+  "designmd--wise": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F5F5F7",
+    "ink": "#0E0F0C",
+    "muted": "#454745",
+    "accent": "#9FE870",
+    "onAccent": "#171717",
+    "line": "#E5E7EB",
+    "radius": "24px",
+    "fontBody": "font-feature-settings: \"calt\"",
+    "palette": [
+      "#FFFFFF",
+      "#F5F5F7",
+      "#9FE870",
+      "#0E0F0C",
+      "#454745",
+      "#CDFFAD"
+    ]
+  },
+  "designmd--x.ai": {
+    "theme": "dark",
+    "canvas": "#0A0A0A",
+    "sheet": "#1A1A1E",
+    "ink": "#FFFFFF",
+    "muted": "#DADBDF",
+    "accent": "#FFFFFF",
+    "onAccent": "#171717",
+    "line": "#212327",
+    "radius": "8px",
+    "fontBody": "{typography.caption-mono}",
+    "palette": [
+      "#0A0A0A",
+      "#1A1A1E",
+      "#FFFFFF",
+      "#DADBDF",
+      "#FF7A17",
+      "#FFC285"
+    ]
+  },
+  "designmd--zapier": {
+    "theme": "light",
+    "canvas": "#FFFEFB",
+    "sheet": "#F8F4F0",
+    "ink": "#201515",
+    "muted": "#939084",
+    "accent": "#FF4F00",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E7EB",
+    "radius": "12px",
+    "fontBody": "{typography.display-sub-lg}",
+    "palette": [
+      "#FFFEFB",
+      "#F8F4F0",
+      "#FF4F00",
+      "#201515",
+      "#939084",
+      "#2F2A26"
+    ]
+  }
+}

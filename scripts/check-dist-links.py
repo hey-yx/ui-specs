@@ -25,6 +25,9 @@ def main() -> int:
         print("usage: check-dist-links.py <dist> [--by-area] [--base /subpath]")
         return 2
     root = os.path.abspath(sys.argv[1])
+    if not os.path.isdir(root):
+        print(f"dist 目录不存在：{root}", file=sys.stderr)
+        return 2
     by_area = '--by-area' in sys.argv
     base = ''
     if '--base' in sys.argv:

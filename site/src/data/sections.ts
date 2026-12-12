@@ -61,7 +61,7 @@ export const SECTIONS: SectionDef[] = [
     key: 'brands',
     title: '品牌设计语言',
     note: '复刻某品牌观感前，先读对应 DESIGN.md。',
-    purpose: '各品牌官网的 DESIGN.md 全文（Linear/Claude/Vercel/Notion/Figma/Stripe/Apple/Airbnb 等）',
+    purpose: '各品牌官网的 DESIGN.md 全文（Linear/Claude/Notion/Figma/Stripe/Apple/Airbnb 等）',
     use_when: '复刻某品牌的观感与语气；做品牌营销页时找对应品牌读',
   },
   {
@@ -130,9 +130,9 @@ export const SECTIONS: SectionDef[] = [
   {
     key: 'layouts',
     title: '产品布局',
-    note: '动手前先定骨架：9 套产品布局的拓扑比例、疏密节奏与移动端降级。',
+    note: '动手前先定骨架：16 套产品布局的拓扑比例、疏密节奏与移动端降级。',
     purpose:
-      '产品布局：按核心交互动作划分的 9 套页面骨架（单主角居中、底部控制坞、左右双窗、三栏分诊、驾驶舱、非对称账本、无限画布、通栏色带、单任务回执）',
+      '产品布局：按核心交互动作划分的 16 套页面骨架（工作台、驾驶舱、市集卡片流、商品详情、分面检索、创作者主页、定价矩阵、技术文档门户等）',
     use_when: '动手搭任何界面前先选 1 套产品布局定骨架、疏密与响应式降级',
   },
   {

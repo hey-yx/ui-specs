@@ -25,9 +25,9 @@ description: 在任意项目里为「还没有 UI」的产品生成网页、应�
   - 政务查询/汇率计算 → `product--single-task-form-receipt`（单任务表单 + 物理回执）
   - 数据看板/监控驾驶舱 → `product--cockpit-dashboard`（内联指标带 + 主趋势舞台 + Top-5 实况流）
 - **第二步：从 `content/brands/` 全库任选 1 个 Brand（单源锁定，不跨源混用）**：
-  - 全库 `content/brands/designmd--*.md`（如 `Vercel`、`Linear`、`Claude`、`Stripe`、`Notion`、`Raycast`、`Supabase`、`Airbnb`、`Umami`、`Carbon`、`Wise`、`Family`、`Teenage Engineering`、`Daylight` 等）均可按产品气质直接选用，不再限制在少数几个固定选型；
+  - 全库 `content/brands/designmd--*.md`（如 `Linear`、`Claude`、`Stripe`、`Notion`、`Raycast`、`Supabase`、`Airbnb`、`Umami`、`Carbon`、`Wise`、`Family`、`Teenage Engineering`、`Daylight` 等）均可按产品气质直接选用，不再限制在少数几个固定选型；
   - 若选中带官方 React/Vue 组件库的体系（`Umami` 用 `@umami/react-zen`，`Carbon` 用 `@carbon/react`），直接引官方库；若无官方组件库且使用 React + Tailwind，统一搭配 `shadcn/ui` 原语底座 + 该 Brand 的 Token（见 `content/patterns/ui-specs--shadcn-tailwind-architecture.md`）。
-  - 常见首选速查：中文中后台 → `Umami` / 工程控台 → `Carbon` / 暗色研发流 → `Linear` / 阅读知识库 → `Claude` / 黑白技术官网 → `Vercel` / 政务查询 → `cn-public`（三子档不混用）。
+  - 常见首选速查：中文中后台 → `Umami` / 工程控台 → `Carbon` / 暗色研发流 → `Linear` / 阅读知识库 → `Claude` / 政务查询 → `cn-public`（三子档不混用）。
 
 - **有本地 `$U`（`~/workspace/active/UISpecs`）时**：直接读 `content/brands/designmd--*.md`、`content/tokens/` 与 `content/PROJECT-SELECTION.md` 中选定行的数值，并**真正去读**命中场景对应的 `content/patterns/`、`content/layouts/`、`content/components/` 与 `content/motion/`（`ui-specs--motion-implementation.md`、`transitions.dev--*`）。**动笔写代码前必须完成 3 项提取打卡**：① 锁定 Brand 原文主色与表面色阶（允许蓝/非蓝，按选中 Brand 原文执行）；② 明确至少 2 个定制表单/交互组件做法（见下节）；③ 点名至少 3 个将落地的具名动效配方（如 `icon-swap`、`success-check`、`error-state-shake`、`page-side-by-side`）。
 - **无本地仓库时**：可联网则拉 `https://hey-yx.com/ui-specs/ai/routing.json` 与 `/md/brands/designmd--*.md`、`/md/<path>` 原文阅读；离线直接按选中体系的色彩、字阶与表面语法执行。
@@ -38,7 +38,7 @@ description: 在任意项目里为「还没有 UI」的产品生成网页、应�
   - **严禁通用 SaaS 粘性顶栏壳（Header Trap）**：后台/工作台禁止套用「`48–56px` 顶栏（Logo + 3–5 个平铺功能 Tab 如概览/接口/测试/密钥 + 状态/主题切换）+ 下方单列拼盘」，必须按选中 `Product Layout` 落外壳（如左侧常驻队列/导航 + 右侧主工作区），视图按**用户动作/对象流**命名。
   - **禁止 2×2 四象限硬塞与拟物贴纸**：看板首屏只立 1 个舒展主趋势舞台，次要拆解放首屏下方自然延伸或进抽屉；现代金融/工具禁止硬画假印章、假条形码、锯齿纸边；密集列表禁用汉字单字头像或一排像素机器人头像（直接用纯文本姓名 + 状态圆点 + 角色文字）。
   - **表面与边框纪律**：禁用顶部 3–4 格独立 KPI 卡、禁用满屏浅底彩色胶囊（≤ 6 个）、**严禁边框线嵌套**、**禁止圆角警示竖线**、**禁止 AI 模糊彩虹光斑**；靠**三阶表面景深**、**半透明描边环 + 多层柔影**、按钮微高光与大标题负字距拉开真实质感。
-- **Brand 按场景适配，且全链路同源**：Brand 规范多提取自官网落地页，只取其**色板、表面温度与字体气质**；控件尺度、圆角密度与信息节奏必须服从当前产品的实际动作与使用频率（高频工具紧致高效，展示页面舒展留白），不生搬硬套营销页尺寸；且页面、弹层与衍生输出（导出图、海报、回执）必须使用同一套表面材质与层级语法，避免前后割裂。
+- **Brand 按场景适配，且全链路同源**：Brand 规范多提取自官网落地页，只取其**色板、表面温度与字体气质**；控件尺度、圆角密度与信息节奏必须服从当前产品的实际动作与使用频率（高频工具紧致高效，展示页面舒展留白），不生搬硬套营销页尺寸；且页面、弹层与衍生输出（导出图、海报、回执）必须使用同一套表面材质与层级语法，避免前后割裂（导出图/收款码禁止灰底套投影白卡、顶部装饰彩条及二维码外再套框，直接纯白满版突出主体）。
 - **构图、交互与微动效**：参照 `hallmark` 定主视觉节奏；参照 `ui-ux-design` 补齐默认/悬停/聚焦/选中/禁用/空/加载/错误态、键盘导航与 ARIA；**原生表单控件禁止裸奔浏览器默认样式**（`<select>` 自定义 SVG 箭头与 `appearance: none`、`<input type="checkbox">` 自定义 `16×16px` `4px` 圆角勾选框、`<input type="file">` 改为可点击虚线上传区、只读复制框内嵌图标按钮）。动效必须按 `content/motion/ui-specs--motion-implementation.md` 落地具体配方，禁止只加一个全局 `fade-in` 敷衍：
   - 浮层（Modal / Popover / Toast）必须具备**对称入场与退场**（进 `200–250ms`、出 `150ms`，禁止直接 `display: none` 硬切）；
   - 复制动作使用 `icon-swap`（`200ms` 图标切为打勾）、成功提交/授权完成使用 `success-check`（`550ms` SVG 勾线动画）、报错使用 `error-state-shake`（`6px` 短脉冲水平抖动）、视图切换使用 `page-side-by-side`（`200ms` `8px` 微位移）。

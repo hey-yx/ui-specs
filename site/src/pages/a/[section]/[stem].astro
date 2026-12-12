@@ -3,26 +3,28 @@ import { getCollection, render } from 'astro:content'
 import Base from '../../../layouts/Base.astro'
 import FootLine from '../../../components/FootLine.astro'
 import LayoutDiagram from '../../../components/LayoutDiagram.astro'
+import BrandPreview, { type BrandToken } from '../../../components/BrandPreview.astro'
+import brandTokensRaw from '../../../data/brand-tokens.json'
 import { LAYOUT_PRESETS } from '../../../data/layout-presets'
 import { SELECT_SHOTS } from '../../../data/select-shots'
+import { inferLayouts } from '../../../lib/brands-index'
 import { buildModel, specPath } from '../../../lib/model'
 import { canonicalUrl, siteRoot, withBase } from '../../../lib/url'
 
 export async function getStaticPaths() {
   const specs = await getCollection('specs')
+  const model = buildModel(specs)
   return specs.map((spec) => ({
     params: {
       section: spec.data.section,
       stem: spec.data.file.replace(/^[^/]+\//, '').replace(/\.md$/, ''),
     },
-    props: { spec },
+    props: { spec, section: model.bySection.get(spec.data.section)!, total: model.total },
   }))
 }
 
-const { spec } = Astro.props
+const { spec, section, total } = Astro.props
 const { Content } = await render(spec)
-const model = buildModel(await getCollection('specs'))
-const section = model.bySection.get(spec.data.section)!
 
 const statusLabel = spec.data.status === 'partial' ? '取值快照' : '全文'
 const description = `${spec.data.title}（${spec.data.publisher}）· ${section.title} · ${statusLabel}`
@@ -59,10 +61,11 @@ const layoutPreset = spec.data.section === 'layouts' ? LAYOUT_PRESETS.find((p) =
 const brandShotMap: Record<string, string> = {
   'designmd--umami': 'project-umami',
   'designmd--linear.app': 'project-linear-dark',
-  'designmd--vercel': 'project-vercel-mono',
   'designmd--ibm': 'project-carbon',
 }
 const brandShot = spec.data.section === 'brands' && brandShotMap[stem] ? SELECT_SHOTS[brandShotMap[stem]] : undefined
+const brandTokens = (brandTokensRaw as Record<string, BrandToken>)[stem]
+const brandAffinity = spec.data.section === 'brands' ? inferLayouts(spec.data.file, spec.data.title) : []
 ---
 
 <Base title={`${spec.data.title} · UISpecs`} description={description} path={path} jsonLd={jsonLd}>
@@ -82,6 +85,17 @@ const brandShot = spec.data.section === 'brands' && brandShotMap[stem] ? SELECT_
               )}
             </div>
           </header>
+
+          {
+            brandTokens && (
+              <BrandPreview
+                stem={stem}
+                title={spec.data.title}
+                tokens={brandTokens}
+                layoutAffinity={brandAffinity}
+              />
+            )
+          }
 
           {
             brandShot && (
@@ -125,7 +139,7 @@ const brandShot = spec.data.section === 'brands' && brandShotMap[stem] ? SELECT_
         <FootLine>
           <span>UI 设计规范指南</span>
           <span class="sep" aria-hidden="true">·</span>
-          <span><b>{model.total}</b> 篇内容</span>
+          <span><b>{total}</b> 篇内容</span>
         </FootLine>
       </div>
 

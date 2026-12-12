@@ -1,36 +1,40 @@
 import type { CollectionEntry } from 'astro:content'
+import { LAYOUT_PRESETS } from '../data/layout-presets.ts'
 
 export type Spec = CollectionEntry<'specs'>
 
-export const LAYOUT_LABELS: Record<string, string> = {
-  'product--single-focal-prompt': '单主角居中',
-  'product--bottom-dock-workbench': '底部控制坞',
-  'product--dual-pane-split-stage': '左右双窗',
-  'product--three-column-triage': '三栏分诊',
-  'product--cockpit-dashboard': '驾驶舱看板',
-  'product--asymmetric-ledger-index': '非对称账本',
-  'product--spatial-infinite-canvas': '无限画布',
-  'product--full-bleed-band-editorial': '通栏叙事',
-  'product--single-task-form-receipt': '单任务回执',
-  'product--centered-release-stage': '居中发布台',
-}
+export const LAYOUT_LABELS: Record<string, string> = Object.fromEntries(
+  LAYOUT_PRESETS.map((p) => [p.id, p.shortName]),
+)
 
 const AFFINITY_RULES: Array<{ test: RegExp; layouts: string[] }> = [
+  {
+    test: /goofish/i,
+    layouts: ['product--marketplace-feed-grid', 'product--commerce-detail-stage', 'product--faceted-search-grid', 'product--profile-showcase-hub'],
+  },
+  {
+    test: /pinterest|mydealz/i,
+    layouts: ['product--marketplace-feed-grid', 'product--faceted-search-grid'],
+  },
+  {
+    test: /shopify/i,
+    layouts: ['product--marketplace-feed-grid', 'product--commerce-detail-stage', 'product--pricing-matrix'],
+  },
   {
     test: /telegram/i,
     layouts: ['product--centered-release-stage', 'product--three-column-triage'],
   },
   {
     test: /umami|clickhouse|sentry|grafana|datadog|binance|coinbase|kraken|stripe|revolut|wise/i,
-    layouts: ['product--cockpit-dashboard', 'product--single-task-form-receipt'],
+    layouts: ['product--cockpit-dashboard', 'product--single-task-form-receipt', 'product--pricing-matrix'],
   },
   {
     test: /linear|notion|superhuman|raycast|cursor|opencode|warp|slack|intercom|airtable/i,
-    layouts: ['product--three-column-triage', 'product--dual-pane-split-stage', 'product--bottom-dock-workbench'],
+    layouts: ['product--three-column-triage', 'product--dual-pane-split-stage', 'product--pricing-matrix'],
   },
   {
     test: /claude|ollama|cohere|mistral|together|replicate|minimax|x\.ai|runwayml|lovable|typeless/i,
-    layouts: ['product--single-focal-prompt', 'product--full-bleed-band-editorial'],
+    layouts: ['product--single-focal-prompt', 'product--full-bleed-band-editorial', 'product--docs-portal', 'product--pricing-matrix'],
   },
   {
     test: /figma|miro|framer|webflow|family/i,
@@ -41,8 +45,8 @@ const AFFINITY_RULES: Array<{ test: RegExp; layouts: string[] }> = [
     layouts: ['product--single-task-form-receipt'],
   },
   {
-    test: /ibm|sap|oracle|hashicorp|mongodb|supabase|expo|vercel|resend|mintlify|sanity/i,
-    layouts: ['product--three-column-triage', 'product--cockpit-dashboard', 'product--asymmetric-ledger-index'],
+    test: /ibm|sap|oracle|hashicorp|mongodb|supabase|expo|resend|mintlify|sanity/i,
+    layouts: ['product--docs-portal', 'product--three-column-triage', 'product--cockpit-dashboard', 'product--pricing-matrix'],
   },
 ]
 

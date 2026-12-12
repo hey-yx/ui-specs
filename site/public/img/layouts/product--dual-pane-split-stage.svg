@@ -1,0 +1,29 @@
+<svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="左右双窗舞台">
+  <rect width="320" height="200" fill="#FAFAFA"/>
+  
+  <!-- 顶栏 -->
+  <rect width="320" height="24" fill="#FFFFFF"/>
+  <line x1="0" y1="24" x2="320" y2="24" stroke="#E5E5E5"/>
+  <rect x="14" y="9" width="40" height="6" rx="2" fill="#171717"/>
+  <rect x="266" y="7" width="40" height="10" rx="4" fill="#0070F3"/>
+  <!-- 左栏：独立滚动输入/代码区 -->
+  <rect x="0" y="24" width="159" height="176" fill="#F5F5F5"/>
+  <rect x="16" y="38" width="46" height="5" rx="2" fill="#0070F3"/>
+  <rect x="16" y="52" width="112" height="4" rx="2" fill="#171717"/>
+  <rect x="16" y="62" width="94" height="4" rx="2" fill="#A3A3A3"/>
+  <rect x="16" y="72" width="104" height="4" rx="2" fill="#A3A3A3"/>
+  <rect x="16" y="88" width="76" height="4" rx="2" fill="#171717"/>
+  <rect x="16" y="98" width="118" height="4" rx="2" fill="#A3A3A3"/>
+  <rect x="16" y="108" width="88" height="4" rx="2" fill="#A3A3A3"/>
+  <!-- 中缝 1px 发丝线 + 微小拖拽柄 -->
+  <line x1="160" y1="24" x2="160" y2="200" stroke="#D4D4D4"/>
+  <rect x="158" y="96" width="4" height="20" rx="2" fill="#171717"/>
+  <!-- 右栏：实时渲染/对照舞台 -->
+  <rect x="161" y="24" width="159" height="176" fill="#FFFFFF"/>
+  <rect x="176" y="38" width="128" height="54" rx="6" fill="#FAFAFA" stroke="#E5E5E5"/>
+  <path d="M188 78 L210 62 L232 70 L264 50 L290 58" stroke="#0070F3" stroke-width="2" stroke-linecap="round"/>
+  <rect x="176" y="104" width="86" height="6" rx="2" fill="#171717"/>
+  <rect x="176" y="116" width="124" height="4" rx="2" fill="#A3A3A3" opacity="0.6"/>
+  <rect x="176" y="126" width="108" height="4" rx="2" fill="#A3A3A3" opacity="0.6"/>
+
+</svg>

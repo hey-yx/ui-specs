@@ -1,0 +1,22 @@
+<svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="无限画布">
+  <rect width="320" height="200" fill="#FAFAFA"/>
+  
+  <!-- 无限点阵画布背景 -->
+  <circle cx="40" cy="40" r="1" fill="#D4D4D4"/><circle cx="80" cy="40" r="1" fill="#D4D4D4"/><circle cx="120" cy="40" r="1" fill="#D4D4D4"/><circle cx="160" cy="40" r="1" fill="#D4D4D4"/><circle cx="200" cy="40" r="1" fill="#D4D4D4"/><circle cx="240" cy="40" r="1" fill="#D4D4D4"/><circle cx="280" cy="40" r="1" fill="#D4D4D4"/>
+  <circle cx="40" cy="80" r="1" fill="#D4D4D4"/><circle cx="80" cy="80" r="1" fill="#D4D4D4"/><circle cx="120" cy="80" r="1" fill="#D4D4D4"/><circle cx="160" cy="80" r="1" fill="#D4D4D4"/><circle cx="200" cy="80" r="1" fill="#D4D4D4"/><circle cx="240" cy="80" r="1" fill="#D4D4D4"/><circle cx="280" cy="80" r="1" fill="#D4D4D4"/>
+  <circle cx="40" cy="120" r="1" fill="#D4D4D4"/><circle cx="80" cy="120" r="1" fill="#D4D4D4"/><circle cx="120" cy="120" r="1" fill="#D4D4D4"/><circle cx="160" cy="120" r="1" fill="#D4D4D4"/><circle cx="200" cy="120" r="1" fill="#D4D4D4"/><circle cx="240" cy="120" r="1" fill="#D4D4D4"/><circle cx="280" cy="120" r="1" fill="#D4D4D4"/>
+  <circle cx="40" cy="160" r="1" fill="#D4D4D4"/><circle cx="80" cy="160" r="1" fill="#D4D4D4"/><circle cx="120" cy="160" r="1" fill="#D4D4D4"/><circle cx="160" cy="160" r="1" fill="#D4D4D4"/><circle cx="200" cy="160" r="1" fill="#D4D4D4"/><circle cx="240" cy="160" r="1" fill="#D4D4D4"/><circle cx="280" cy="160" r="1" fill="#D4D4D4"/>
+  <!-- 画布节点与贝塞尔连线 -->
+  <path d="M114 84 C142 84, 142 116, 170 116" stroke="#0070F3" stroke-width="1.5"/>
+  <rect x="46" y="64" width="68" height="40" rx="6" fill="#FFFFFF" stroke="#0070F3"/>
+  <rect x="56" y="75" width="38" height="5" rx="2" fill="#171717"/>
+  <rect x="56" y="85" width="48" height="4" rx="2" fill="#A3A3A3"/>
+  <rect x="170" y="96" width="84" height="42" rx="6" fill="#FFFFFF" stroke="#D4D4D4"/>
+  <rect x="180" y="108" width="44" height="5" rx="2" fill="#171717"/>
+  <rect x="180" y="118" width="56" height="4" rx="2" fill="#A3A3A3"/>
+  <!-- 四角轻量悬浮坞 -->
+  <rect x="12" y="12" width="64" height="18" rx="6" fill="#FFFFFF" stroke="#E5E5E5"/>
+  <rect x="248" y="12" width="60" height="34" rx="6" fill="#FFFFFF" stroke="#E5E5E5"/>
+  <rect x="104" y="168" width="112" height="20" rx="10" fill="#FFFFFF" stroke="#D4D4D4"/>
+
+</svg>

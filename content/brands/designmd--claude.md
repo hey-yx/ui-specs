@@ -235,6 +235,12 @@ When photography is used (rare — mostly testimonials), avatars crop to perfect
 
 **`footer`** — Dark navy footer that closes every page. Background `{colors.surface-dark}` (#181715), text `{colors.on-dark-soft}`. 4-column link list at desktop covering Product / Company / Resources / Legal. Vertical padding 64px. The Anthropic spike-mark + "Anthropic" wordmark sits at the top in `{colors.on-dark}`. The footer never inverts.
 
+### Pricing & Platform Docs (`claude.com/pricing`, `platform.claude.com/docs`)
+
+- **Warm Paper & Dark Charcoal Tokens**: Live CSS variables span light warm paper (`#faf9f5` / `#f5f4ed` / `#f0eee6` / `#e8e6dc`) to dark charcoal (`#141413` / `#1a1918` / `#1f1e1d`), paired with clay accents (`--color-clay: #d97757`, `--color-clay-hover: #c6613f`) and pastel editorial blocks (`--color-cactus: #bcd1ca`, `--color-sky: #6a9bcc`, `--color-peach: #ebc9b7`).
+- **Pricing Controls & Matrix**: Centered 3-segment capsule switcher (`Individual` / `Team & Enterprise` / `API`, `276×40px`), 4-column plan cards with highlight border on featured tier, `40px`-high `8px`-radius buttons (`outline: 2px solid #c46849; outline-offset: 4px` on `:focus-visible`), and sticky-header collapsible feature comparison tables + FAQ accordions.
+- **Platform Docs Portal**: `56px` top bar with `Color theme` toggle, `264px` sticky left nav + `⌘K` modal search dialog (`672×497px`), `761px` main reading column with `Copy page` menu and multi-language `pre.shiki` code tabs, and `224px` sticky `Table of contents`.
+
 ## Do's and Don'ts
 
 ### Do

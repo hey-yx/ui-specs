@@ -17,7 +17,9 @@ publisher: "Umami 应用层实测"
 
 Umami v3.5.0（基于 Zen UI + Tailwind v4）是一套**极简高对比、1px 细边框（Hairline）驱动的现代数据看板与工具型表面语言**：中性灰阶画布托举纯白（暗色模式下为炭黑）卡片，以克制的电光蓝 `#3080ff` 作为唯一主交互与数据主色，搭配等宽对齐的粗体数字与轻量状态反馈。
 
-> **搭配边界**：本卡只锁定**表面语言、色板、字阶、圆角、组件质感与动效数值**；**页面版式与外壳结构不锁定 Umami 原站的左侧悬浮栏**，生成具体页面时由 Product Layout 与 `hallmark` 根据产品动作灵活调配（可用于顶部导航、分栏工作台、单栏仪表盘或紧凑工具页）。
+> **搭配边界**：本卡锁定**三阶表面景深（`#fafafa` 画布托举 `#ffffff` 悬浮工作面，暗色为 `#262626` 托举 `#171717`）、色板、字阶、圆角、1px 细边框、36px 控件质感与动效数值**。**版式按场景分流**：
+> - **后台 / 控制台 / 工作台场景**：默认采用 Umami 标志性的**左侧悬浮圆角侧栏**（`244px` 宽、`12px` 外边距、`8px` 圆角、`1px` 细边框、`#ffffff` 表面，底部配置状态块 + 亮/暗主题切换）+ 右侧悬浮卡片工作面，**严禁退化成全白贴边底 + 硬分割线，也严禁套用 52px 顶部粘性 Tab 壳**；
+> - **单任务工具 / 表单回执 / 文档页场景**：保留 `#fafafa` 画布托举 `#ffffff` 悬浮卡片工作面的三阶层次，按对应 `Product Layout` 组织主栏位，不强塞多余侧栏。
 
 **数值口径**：本卡是 `umami.hey-yx.com` 实例实测，与组件库默认值不完全相同。上游 `@umami/react-zen@0.255.0`（commit ec284fb）的默认值见 `content/tokens/zen.umami.is--tokens.md`；生成页面时选一层取值，不混用。已知差异：主色 `#3080ff` 对上游 `#2b7fff`；按钮与输入框圆角 `6px` 对上游 `.rounded` 的 `4px`；卡片 `12px` 对上游浮层的 `8px`；Info / Success / Warning 三个状态色的取色与上游不同，按本卡值为准。`36px` 控件、`14px` 正文、灰阶与 `150/200/300ms` 动效与上游一致。
 
@@ -109,6 +111,11 @@ Umami v3.5.0（基于 Zen UI + Tailwind v4）是一套**极简高对比、1px �
 - **Modal 遮罩与弹窗**：无背景模糊（无 `backdrop-blur`）；遮罩 `.zen-modal-overlay` 使用 `opacity 0 ↔ 1`（`200ms ease-out`，关闭 `ease-in`）；居中弹窗 `.zen-modal-center` 使用轻微过冲弹簧缩放 `scale(0.8) → scale(1)`（`300ms cubic-bezier(0.175, 0.885, 0.32, 1.275)`）。
 - **Popover / Tooltip**：`opacity-0 scale-95`（Popover 另带 `translateY(±8px)`）→ `opacity-100 scale-100`，`200ms ease-out`（关闭 `ease-in`），且显式声明 `motion-reduce:transition-none`。
 
+### 灵动微交互落地（防静态死板）
+- **分段切换滑块（`tabs-sliding`）**：Segmented / 步骤条使用绝对定位滑块（`250ms cubic-bezier(0.22, 1, 0.36, 1)`）跟随激活项平移动画，不生硬切底色。
+- **列表/表格轻量揭示**：数据行刷新时仅对首屏前 10 行做 `24ms` 交错微位移揭示（`translateY(5px) → 0` + `opacity`），保留 `prefers-reduced-motion: reduce` 瞬时到位。
+- **反馈与主题切换**：复制动作使用 `icon-swap`（`200ms` 切打勾）、主题切换图标带 `220ms` 旋转缩放切入、Toast 具备对称入场与滑出退场。
+
 ### 加载与数据动效
 - **`zen-dots-blink`**：`1.2s infinite both`，三点脉冲透明度 `0.2 → 1 → 0.2`，用于异步卡片占位加载。
 - **`zen-skeleton-shimmer`**：`translateX(-100% → 100%)` 骨架屏扫光。
@@ -133,6 +140,9 @@ Umami v3.5.0（基于 Zen UI + Tailwind v4）是一套**极简高对比、1px �
 - **空状态（Empty States）**：标准空态在 `1px --zen-border` 卡片内居中展示 `14px --zen-fg-muted` 纯文案（「暂无数据。」），主操作按钮留在页头；密钥/安全类空态可配圆形弱对比图标 + 居中说明（`gap-5`）。
 - **弹窗、浮层与提示**：Modal 遮罩为 `bg-black/80`（`rgba(0,0,0,0.8)`，无 `backdrop-blur`），弹窗主体使用 `shadow-xl` + `1px --zen-border` + `24px–32px` 内边距，宽度按表单复杂度分 `400px` / `600px` / `866px`，无右上角 `×` 按钮（靠底部「取消」或 `Escape`/遮罩关闭）；Popover 宽 `288px`（`w-72 rounded-lg shadow-lg p-4`）；Tooltip 采用反色胶囊 `bg-surface-inverted text-surface text-sm px-2 py-1 rounded`（Dark 模式下为 `#f5f5f5` 浅底 + `#171717` 深字）。
 - **数据卡片**：`1px` `--zen-border-muted` 细边框，`8px–12px` 圆角，右上角可放轻量来源胶囊（如 `> OhMyStamp`），内部支持柱状图、带步骤编号连线的转化漏斗、以及 `16×16px` 圆点热力矩阵。
+- **文档站与定价页实测补充（`docs.umami.is` / `umami.is/pricing`）**：
+  - 文档三栏（Shiso 框架）：`48px` 顶栏 + `240px` 左导航树 + `649px` 正文区 + `240px` 右侧 `On this page`；左右导航均以左侧 `#3080ff` 细竖线标记激活项；代码块 `pre.code-block` 采用 `14px / 1.6` 等宽字体与 `py-3` 内边距支持横向滚动。
+  - 官网定价页（`umami.is/pricing`）：`70px` 顶栏 + 4 列 `rounded-2xl`（`16px`）白色套餐卡片（`Pro` 档以 `border-2 border-[#3080ff]` 突出）+ 全宽 `w-full h-10 rounded-xl font-semibold`（`40px` 高 / `12px` 圆角）主/次按钮 + 5 列分组功能对比表（`< 768px` 自动折叠为键值列表）。
 
 ## 可访问性（Accessibility）
 
@@ -148,13 +158,13 @@ Umami v3.5.0（基于 Zen UI + Tailwind v4）是一套**极简高对比、1px �
   3. **Feature Flag / 规则开关与夜间值班面板**：原生 `html[data-theme="dark"]`（`#262626` 画布托举 `#171717` 炭黑卡片，`16.5:1` 对比度低眩光），搭配 `32×18.4px` Switch 开关、分段切换组与 Line Tabs，适合长时间盯屏操作。
   4. **React + Tailwind v4 开源或独立工具后台**：可直接选用 MIT 协议的 `@umami/react-zen` 组件库落地，兼具 Base UI 无障碍键盘焦点与轻量体积。
 - **不适合用于**：强品牌叙事或视觉冲击力优先的营销着陆页、富插画/重渐变展示站、需要极高信息密度的金融交易终端（此类场景应换 IBM Carbon）。
-- **版式提醒**：本卡不绑定 Umami 的左侧悬浮导航布局，实际页面结构按 Hallmark 与 `layouts` 设计点自由选配。
+- **版式与防退化提醒**：后台类项目选用本卡时，必须落实「`#fafafa` 浅灰画布 + 左侧悬浮圆角侧栏 + `#ffffff` 圆角卡片工作面」的三阶层次，避免把整页做成纯白平铺线框。
 
 ## 信息架构与留白克制（Information Architecture）
 
 > 以下原则抽取自 `https://umami.hey-yx.com` 生产站点实勘（2026-11-23）：Umami 之所以「该干净的地方干净、该有配置的地方都有」，核心在于**只把高频概览留在主画布，把复杂配置与明细下钻全部做渐进式收口**，避免首屏数据堆砌。
 
-- **连体 KPI 指标条（Unified KPI Strip）**：不把 4–5 个指标拆成各自独立的圆角小卡片，而是收进**同一个 `1px` 边框圆角容器**内，用 `1px` 竖线分隔；每格只放「指标名 + 大号数字 + 涨跌胶囊」三样，不堆角标与说明副标题。
+- **页头内联指标带（禁用 4 格 KPI 盒）**：严禁把 4–5 个指标拆成独立圆角小卡片，**也严禁合并成带内竖线分隔的 4 格大粗数字盒**；高频关键数直接放进页头单行摘要带（指标名 + `tabular-nums` 数值，≤ 4 项，无角标与解释副标题）。
 - **主图独占宽幅呼吸感**：KPI 条下方直接给主趋势柱状图整行宽幅（稀疏水平网格线 + 双层实心/半透明堆叠柱 + 底部居中图例 + 右下角轻量 `备注` 按钮），不与次级热力图或表格强行并排挤压。
 - **全局筛选单行对齐**：页头只保留单行筛选栏（左侧 `筛选器` 按钮，右侧 `< >` 步进箭头 + 预设时间窗下拉），不把多维条件输入框直接摊在首屏。
 - **渐进式披露（Progressive Disclosure）**：

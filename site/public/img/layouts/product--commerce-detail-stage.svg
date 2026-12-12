@@ -1,0 +1,31 @@
+<svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="商品详情舞台">
+  <rect width="320" height="200" fill="#FAFAFA"/>
+  
+  <!-- 紧凑顶栏 + 卖家条 -->
+  <rect width="320" height="20" fill="#171717"/>
+  <rect x="16" y="26" width="288" height="22" rx="6" fill="#FFFFFF" stroke="#E5E5E5"/>
+  <circle cx="29" cy="37" r="6" fill="#F5F5F5" stroke="#D4D4D4"/>
+  <rect x="40" y="34" width="52" height="5" rx="2" fill="#171717"/>
+  <rect x="260" y="31" width="36" height="12" rx="6" fill="#F5F5F5"/>
+  <!-- 双栏核心舞台 -->
+  <rect x="16" y="54" width="288" height="114" rx="6" fill="#FFFFFF" stroke="#E5E5E5"/>
+  <!-- 左 sticky 缩略图 + 主图画廊 -->
+  <rect x="24" y="62" width="20" height="20" rx="4" fill="#F5F5F5" stroke="#171717"/>
+  <rect x="24" y="86" width="20" height="20" rx="4" fill="#F5F5F5"/>
+  <rect x="24" y="110" width="20" height="20" rx="4" fill="#F5F5F5"/>
+  <rect x="50" y="62" width="96" height="98" rx="6" fill="#F5F5F5"/>
+  <!-- 右 价格 + 保障 + 正文 + 双拼主钮 -->
+  <rect x="158" y="64" width="54" height="10" rx="2" fill="#0070F3"/>
+  <rect x="158" y="80" width="136" height="14" rx="4" fill="#FAFAFA" stroke="#E5E5E5"/>
+  <rect x="158" y="102" width="136" height="5" rx="2" fill="#171717"/>
+  <rect x="158" y="112" width="108" height="4" rx="2" fill="#A3A3A3"/>
+  <path d="M158 138C158 132.477 162.477 128 168 128H212V148H168C162.477 148 158 143.523 158 138Z" fill="#0070F3"/>
+  <path d="M212 128H256C261.523 128 266 132.477 266 138C266 143.523 261.523 148 256 148H212V128Z" fill="#171717"/>
+  <rect x="272" y="128" width="22" height="20" rx="10" fill="#F5F5F5"/>
+  <!-- 底部关联推荐条 -->
+  <rect x="16" y="174" width="66" height="18" rx="4" fill="#FFFFFF" stroke="#E5E5E5"/>
+  <rect x="90" y="174" width="66" height="18" rx="4" fill="#FFFFFF" stroke="#E5E5E5"/>
+  <rect x="164" y="174" width="66" height="18" rx="4" fill="#FFFFFF" stroke="#E5E5E5"/>
+  <rect x="238" y="174" width="66" height="18" rx="4" fill="#FFFFFF" stroke="#E5E5E5"/>
+
+</svg>

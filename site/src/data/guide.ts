@@ -86,7 +86,7 @@ export const MAIN_SOURCES: MainSource[] = [
     tier: "core",
     scenario: {
       use: "工程控制室、设备/硬件调试台、监控与运维台、实时执行流水线、多维复杂数据表（不限企业规模；无 React 时直接用原生 HTML/CSS 落 Carbon 48px 顶栏、分层与 0px 语法）。",
-      switchTo: "中文通用多表单业务后台、轻量看板或亮暗双主题开关/密钥台换 Umami；暗色键盘任务流工作台换 Linear；开发者基础设施与文档门户换 Vercel。",
+      switchTo: "中文通用多表单业务后台、轻量看板或亮暗双主题开关/密钥台换 Umami；暗色键盘任务流工作台换 Linear。",
     },
     surfaceGrammar: {
       canvas: "通铺白底（#ffffff）或深色层（#161616/#262626）逐层递进（layer-01/02），0px 直角齐平分区",
@@ -165,28 +165,6 @@ export const MAIN_SOURCES: MainSource[] = [
       "content/tokens/claude.com--runtime.md",
     ],
     note: "由 claude.com 品牌规范卡与 1440×900 Chrome 实测补全组成；小字按钮用深压珊瑚 #a9583e（4.95:1），暖羊皮纸 #faf9f5 配衬线标题与 120-500ms 过渡",
-  },
-  {
-    context: "开发者基础设施 / 技术门户 / 极简几何工具站（黑白几何极简 · 网站参考）",
-    id: "project-vercel-mono",
-    tier: "core",
-    scenario: {
-      use: "云基础设施、AI/Deploy 开发者门户、API 计费与产品官网，强调极致黑白几何对比、代码与终端清晰度。",
-      switchTo: "需要暖色人情味与长文阅读换 Claude；需要中文通用后台多组件换 Umami；需要暗色键盘任务流换 Linear。",
-    },
-    surfaceGrammar: {
-      canvas: "#fafafa 柔白画布 + #ffffff 纯白卡片 + #eaeaea 1px 清晰网格线，局部用薄荷青 #50e3c2 / 紫 #7928ca / 粉 #ff0080 作图表与技术标签点缀",
-      header: "64px 通透轻底顶栏 + Geist 清晰字距 + #171717 纯黑主按钮",
-      container: "6px 规整控件圆角 + 8px 卡片圆角 + 1px 轻边线，依靠字号反差（64px vs 16px）立住层级",
-      avoid: "大面积饱和渐变背景墙、圆胖重阴影",
-    },
-    short: "黑白几何技术官网（Vercel · 网站参考）",
-    source: "Vercel（站点参考 · 黑白几何极简）",
-    files: [
-      "content/brands/designmd--vercel.md",
-      "content/tokens/vercel.com--runtime.md",
-    ],
-    note: "由 vercel.com 品牌规范卡与 1440×900 Chrome 实测补全组成；主按钮 #171717、同板辅色薄荷青/紫/品红仅作高亮与图表分层，过渡 150ms/300ms",
   },
   {
     context: "消费级效率 / 跨区工具 / 轻量金融与计算器页（鲜柠深森林绿 · 网站参考）",
@@ -280,7 +258,7 @@ export const MAIN_SOURCES: MainSource[] = [
     tier: "reference",
     scenario: {
       use: "AI 语音输入与写作工具官网、桌面端效率软件介绍页、前后对比演示页。",
-      switchTo: "高密度多维监控台或工业设备控制台换 Carbon / Umami；暗色键盘流开发者 IDE 换 Linear / Vercel。",
+      switchTo: "高密度多维监控台或工业设备控制台换 Carbon / Umami；暗色键盘流开发者 IDE 换 Linear。",
     },
     surfaceGrammar: {
       canvas: "#ffffff 纯白画布配 #f5f5f5 柔灰容器面，仅在功能卡片顶部点缀薄荷/浅紫/暖杏/浅蓝四组低噪柔彩",
@@ -507,8 +485,8 @@ export const USAGE_STEPS: UsageStep[] = [
   {
     n: 1,
     title: "定 Product Layout × Brand",
-    prompt: "若可联网，先拉 `https://hey-yx.com/ui-specs/ai/routing.json`、`https://hey-yx.com/ui-specs/ai/brands.json` 与 `https://hey-yx.com/ui-specs/ai/reference-screens.json`。**用户只需给大白话需求（哪怕只有一句话），以下设计规格全部由 AI 自动补全，不反问用户**：① 自动写清产品、用户、主任务（没给的硬事实标 `[待确认]`，同时自动编出 8–12 条能互相对账的真实业务样本数据，禁用「示例1/测试A」）；② **先按产品核心动作选 1 个 Product Layout**（只管骨架拓扑与疏密节奏，不写死色值，见 `/md/layouts/product--*.md`）：AI 入口/检索 → `product--single-focal-prompt`；实时参数/样张生成工具 → `product--bottom-dock-workbench`；代码/图表/AI 对比编辑 → `product--dual-pane-split-stage`；工单/缺陷/笔记/权限台 → `product--three-column-triage`；目录/更新日志/档案站 → `product--asymmetric-ledger-index`；白板/节点画布 → `product--spatial-infinite-canvas`；长文教程/硬件发布 → `product--full-bleed-band-editorial`；政务查询/汇率计算 → `product--single-task-form-receipt`；数据看板/监控驾驶舱 → `product--cockpit-dashboard`；客户端分发/独立工具下载 → `product--centered-release-stage`；③ **再结合 `/ai/brands.json` 的 `layout_affinity` 与 `/md/layouts/product-picker.md` 速查表，从全库 `content/brands/` 任选 1 套 Brand 锁定单源 Token**（不限制在少数几个首选，全库 80+ 品牌设计语言均可按产品气质直接选用；有官方组件库如 `Umami` / `Carbon` 直接选用，无官方组件库的 React + Tailwind 工程统一搭配 `shadcn/ui` 原语底座 + 该 Brand Token；下方仅列常见场景首选参考）：\n中文业务中后台、多表单配置台、轻量看板、极简 SaaS → `project-umami`（React 工程直接选用 `@umami/react-zen`）\n政务门户、公共服务查询、事业单位登录 → `project-cn-public`（族内三子档按页型三选一：部委门户 `chinatax` / 公安查询 `dzyz` / 单位登录 `estudy`，不跨档混用）\n工程控台、监控运维、高密度数据与设备调试 → `project-carbon`\n暗色优先的键盘工作台、任务流工具 → `project-linear-dark`\nAI 写作、长文阅读、知识库、出版 → `project-claude-editorial`（页面尽量简洁克制，优先单栏与宽裕留白）\n开发者基础设施、黑白几何技术官网 → `project-vercel-mono`\n跨境汇款、消费级计算与亮绿金融页 → `project-wise-lime`\n消费级移动 App 官网、圆润果冻触感钱包与账单 → `project-family`\n硬件仪器、合成器、工业面板目录 → `project-teenage-engineering`\n④ **AI 自动拍板 1 个产品专属实体视觉锚**（如：分诊/运维配真实日志流与 SLA 进度带，账单/工具配实时计算/样张舞台，看板配真实折线/柱图，阅读配刊头与批注，政务查询配证书样张与回执单），绝不交出只有纯表格/纯表单的素页面。联网拉 `https://hey-yx.com/ui-specs/md/<path>` 读选中 Layout 与 Brand 核心 token 原文。",
-    desc: "拉包；自动补全规格；按 10 套 Product Layout 定骨架疏密 + 从全库 Brand 单源锁 Token；React 中文后台优先用 @umami/react-zen。",
+    prompt: "若可联网，先拉 `https://hey-yx.com/ui-specs/ai/routing.json`、`https://hey-yx.com/ui-specs/ai/brands.json` 与 `https://hey-yx.com/ui-specs/ai/reference-screens.json`。**用户只需给大白话需求（哪怕只有一句话），以下设计规格全部由 AI 自动补全，不反问用户**：① 自动写清产品、用户、主任务（没给的硬事实标 `[待确认]`，同时自动编出 8–12 条能互相对账的真实业务样本数据，禁用「示例1/测试A」）；② **先按产品核心动作选 1 个 Product Layout**（只管骨架拓扑与疏密节奏，不写死色值，见 `/md/layouts/product--*.md`）：AI 入口/检索 → `product--single-focal-prompt`；实时参数/样张生成工具 → `product--bottom-dock-workbench`；代码/图表/AI 对比编辑 → `product--dual-pane-split-stage`；工单/缺陷/笔记/权限台 → `product--three-column-triage`；目录/更新日志/档案站 → `product--asymmetric-ledger-index`；白板/节点画布 → `product--spatial-infinite-canvas`；长文教程/硬件发布 → `product--full-bleed-band-editorial`；政务查询/汇率计算 → `product--single-task-form-receipt`；数据看板/监控驾驶舱 → `product--cockpit-dashboard`；客户端分发/独立工具下载 → `product--centered-release-stage`；C2C 闲置市集/商品发现流 → `product--marketplace-feed-grid`；商品详情/资产购买页 → `product--commerce-detail-stage`；多条件分面检索列表 → `product--faceted-search-grid`；创作者/卖家个人主页 → `product--profile-showcase-hub`；SaaS 定价对比/套餐页 → `product--pricing-matrix`；开发者文档/API 手册/帮助中心 → `product--docs-portal`；③ **再结合 `/ai/brands.json` 的 `layout_affinity` 与 `/md/layouts/product-picker.md` 速查表，从全库 `content/brands/` 任选 1 套 Brand 锁定单源 Token**（不限制在少数几个首选，全库 80+ 品牌设计语言均可按产品气质直接选用；有官方组件库如 `Umami` / `Carbon` 直接选用，无官方组件库的 React + Tailwind 工程统一搭配 `shadcn/ui` 原语底座 + 该 Brand Token；下方仅列常见场景首选参考）：\n中文业务中后台、多表单配置台、轻量看板、极简 SaaS → `project-umami`（React 工程直接选用 `@umami/react-zen`）\n政务门户、公共服务查询、事业单位登录 → `project-cn-public`（族内三子档按页型三选一：部委门户 `chinatax` / 公安查询 `dzyz` / 单位登录 `estudy`，不跨档混用）\n工程控台、监控运维、高密度数据与设备调试 → `project-carbon`\n暗色优先的键盘工作台、任务流工具 → `project-linear-dark`\nAI 写作、长文阅读、知识库、出版 → `project-claude-editorial`（页面尽量简洁克制，优先单栏与宽裕留白）\n跨境汇款、消费级计算与亮绿金融页 → `project-wise-lime`\n消费级移动 App 官网、圆润果冻触感钱包与账单 → `project-family`\n硬件仪器、合成器、工业面板目录 → `project-teenage-engineering`\n④ **AI 自动拍板 1 个产品专属实体视觉锚**（如：分诊/运维配真实日志流与 SLA 进度带，账单/工具配实时计算/样张舞台，看板配真实折线/柱图，阅读配刊头与批注，政务查询配证书样张与回执单），绝不交出只有纯表格/纯表单的素页面。联网拉 `https://hey-yx.com/ui-specs/md/<path>` 读选中 Layout 与 Brand 核心 token 原文。",
+    desc: "拉包；自动补全规格；按 16 套 Product Layout 定骨架疏密 + 从全库 Brand 单源锁 Token；React 中文后台优先用 @umami/react-zen。",
     gate: "包拿到手；三句齐全；Product Layout 与 Brand 已定并已读核心原文；场景已点名。",
   },
   {
@@ -581,7 +559,7 @@ export const AI_PROMPT = [
   `【提示词版本 ${PROMPT_VERSION}】若可联网，执行前核对 https://hey-yx.com/ui-specs/ai/guide.json 的 prompt_version。`,
   '【零依赖说明】本提示词可直接在任意环境独立运行，不依赖本地 UISpecs 仓库或本地技能文件；若能联网，按第 1、2 步拉取 https://hey-yx.com/ui-specs/ai/... 与 /md/... 原文；若无法联网，直接严格按本提示词内置的 Product Layout × Brand 口径、反 AI 模板铁律与反线框质感要求执行。',
   '按下面 6 步走，流程不跳步：Product Layout 定骨架与疏密，Brand 定唯一官方 Token，数值走 `:root` token，验收看真机截图。优先适配当前项目技术栈（React 中文后台优先 `@umami/react-zen`），无工程时产出零外部请求单文件 HTML。',
-  '底线（五条）：1. Product Layout（9 类产品布局定骨架与疏密）× Brand（从全库 `content/brands/` 单源锁定 1 套品牌体系，含 9 套常用优选参照）两步定型，严禁只抄 Brand 颜色圆角却套用「52px 粘性顶栏 + 4 个平铺功能 Tab」通用 SaaS 壳；2. 公开用户端与内部管理台拆面独立落 CSS，不互串覆盖；3. 讲究设计师思维（单主角聚焦与 40%–60% 留白，禁止首屏 2×2 硬塞）与三阶表面景深，禁止多层边框嵌套、AI 模糊彩虹光斑、拟物贴纸道具（假印章/条形码）、圆角警示竖线、汉字单字头像及密集列表像素头像阵列；4. `< 768px` 按 `mobile_patterns` 降级，375 首屏露出 4–6 行主队列；5. 必须对着真实浏览器截图与 Tab/Enter 键盘实操做一轮减法评审，去掉 logo 与主色仍认得出产品。',
+  '底线（五条）：1. Product Layout（16 类产品布局定骨架与疏密）× Brand（从全库 `content/brands/` 单源锁定 1 套品牌体系，含 9 套常用优选参照）两步定型，严禁只抄 Brand 颜色圆角却套用「52px 粘性顶栏 + 4 个平铺功能 Tab」通用 SaaS 壳；2. 公开用户端与内部管理台拆面独立落 CSS，不互串覆盖；3. 讲究设计师思维（单主角聚焦与 40%–60% 留白，禁止首屏 2×2 硬塞）与三阶表面景深，禁止多层边框嵌套、AI 模糊彩虹光斑、拟物贴纸道具（假印章/条形码）、圆角警示竖线、汉字单字头像及密集列表像素头像阵列；4. `< 768px` 按 `mobile_patterns` 降级，375 首屏露出 4–6 行主队列；5. 必须对着真实浏览器截图与 Tab/Enter 键盘实操做一轮减法评审，去掉 logo 与主色仍认得出产品。',
   ...USAGE_STEPS.map((s) => `${s.n}. ${s.title}：${s.prompt}`),
 ].join('\n\n')
 
@@ -652,7 +630,7 @@ export function buildGuideMarkdown(
   lines.push('先按语境选一行项目选型，数值只从这一行的原文取，一个值不跨来源拼；可访问性底线高于任何风格。')
   lines.push('')
   lines.push('## 分工')
-  lines.push('Product Layout × 全库 Brand 正交定型、全库文章通用、Skill 按需协同：先按产品核心动作从 9 套 `Product Layout`（`/ai/layout-presets.json`）定骨架拓扑与疏密节奏，再从全库 `content/brands/` 任选 1 套 Brand 锁定唯一官方 Token（带官方组件库或运行时 Token 的优选参照见下方 `main_sources`；无官方组件库的 React + Tailwind 工程统一搭配 `shadcn/ui` 原语底座，见 `content/patterns/ui-specs--shadcn-tailwind-architecture.md`）。**全库文章通用**：模式、组件交互、图表解剖、无障碍、布局与动效编排等通用文章适用于全部选型，只将 hex/px/ms 数值锁定在选中 Brand；交互主色单源取，同时鼓励从同色板取非主色相做辅色分层（分区底带、信息图形、数据图谱、状态标签），不因怕错而保守退缩。**Skill 按需协同**：`uispecs` 自动补全规格并串起全流程，`anti-ai-slop` 守住反模板与双视口约束，`hallmark` / `ui-ux-design` / `interfaces` / `impeccable` 分别负责构图、四态与 ARIA、对齐减法与视觉底线。')
+  lines.push('Product Layout × 全库 Brand 正交定型、全库文章通用、Skill 按需协同：先按产品核心动作从 16 套 `Product Layout`（`/ai/layout-presets.json`）定骨架拓扑与疏密节奏，再从全库 `content/brands/` 任选 1 套 Brand 锁定唯一官方 Token（带官方组件库或运行时 Token 的优选参照见下方 `main_sources`；无官方组件库的 React + Tailwind 工程统一搭配 `shadcn/ui` 原语底座，见 `content/patterns/ui-specs--shadcn-tailwind-architecture.md`）。**全库文章通用**：模式、组件交互、图表解剖、无障碍、布局与动效编排等通用文章适用于全部选型，只将 hex/px/ms 数值锁定在选中 Brand；交互主色单源取，同时鼓励从同色板取非主色相做辅色分层（分区底带、信息图形、数据图谱、状态标签），不因怕错而保守退缩。**Skill 按需协同**：`uispecs` 自动补全规格并串起全流程，`anti-ai-slop` 守住反模板与双视口约束，`hallmark` / `ui-ux-design` / `interfaces` / `impeccable` 分别负责构图、四态与 ARIA、对齐减法与视觉底线。')
   lines.push('')
   lines.push('## 一次生成多个站怎么挑版式与配色')
   lines.push('一次生成多个站时，自动补全产品、用户、主任务与 8–12 条可互相对账的业务数据，在 `Product Layout × 全库 Brand` 下按产品动作错开布局与色相（暖纸陶土/紫橙/森林绿/鲜柠绿/猩红/奶油黄橙/黑白几何/深空暗色/石墨灰/蓝），禁止整批全落蓝系与同一骨架。强调色与辅色只在该站选中 Brand 的色彩原文里取；单站生成同样先定 Layout 再锁 Brand 落稿。')

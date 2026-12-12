@@ -1,0 +1,23 @@
+<svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="单任务回执">
+  <rect width="320" height="200" fill="#FAFAFA"/>
+  
+  <!-- 左栏：单任务表单 -->
+  <rect x="20" y="18" width="132" height="164" rx="6" fill="#FFFFFF" stroke="#E5E5E5"/>
+  <rect x="34" y="32" width="54" height="7" rx="2" fill="#171717"/>
+  <rect x="34" y="48" width="104" height="18" rx="4" fill="#FAFAFA" stroke="#E5E5E5"/>
+  <rect x="34" y="74" width="104" height="18" rx="4" fill="#FAFAFA" stroke="#E5E5E5"/>
+  <rect x="34" y="100" width="104" height="18" rx="4" fill="#FAFAFA" stroke="#E5E5E5"/>
+  <rect x="34" y="136" width="104" height="24" rx="6" fill="#171717"/>
+  <!-- 右栏：物理回执单 -->
+  <rect x="168" y="18" width="132" height="164" rx="6" fill="#FFFFFF" stroke="#D4D4D4"/>
+  <rect x="184" y="32" width="44" height="5" rx="2" fill="#A3A3A3"/>
+  <rect x="184" y="44" width="84" height="12" rx="2" fill="#171717"/>
+  <line x1="184" y1="68" x2="284" y2="68" stroke="#D4D4D4" stroke-dasharray="3 3"/>
+  <rect x="184" y="78" width="96" height="4" rx="2" fill="#A3A3A3" opacity="0.6"/>
+  <rect x="184" y="90" width="82" height="4" rx="2" fill="#A3A3A3" opacity="0.6"/>
+  <rect x="184" y="102" width="90" height="4" rx="2" fill="#A3A3A3" opacity="0.6"/>
+  <line x1="184" y1="122" x2="284" y2="122" stroke="#D4D4D4" stroke-dasharray="3 3"/>
+  <rect x="184" y="136" width="96" height="24" rx="4" fill="#D3E5FF"/>
+  <rect x="196" y="145" width="48" height="5" rx="2" fill="#0070F3"/>
+
+</svg>

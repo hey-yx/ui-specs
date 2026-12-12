@@ -13,7 +13,7 @@ publisher: "UISpecs 工程实践"
 
 > 来源：[ui.shadcn.com/blocks](https://ui.shadcn.com/blocks) 架构与 UISpecs 映射规范
 
-除 `Umami`（`@umami/react-zen`）与 `Carbon`（`@carbon/react`）自带官方 React 组件库外，其余主力 Brand（`Vercel Mono`、`Linear Dark`、`Claude Editorial`、`Wise Lime`、`Family`、`Teenage Engineering`）在 React + Tailwind 工程中，推荐统一使用 **shadcn/ui** 作为底层无障碍原语与区块结构底座，**绝不从零手搓复杂下拉、弹窗焦点陷阱或抽屉**。
+除 `Umami`（`@umami/react-zen`）与 `Carbon`（`@carbon/react`）自带官方 React 组件库外，其余主力 Brand（`Linear Dark`、`Claude Editorial`、`Wise Lime`、`Family`、`Teenage Engineering`）在 React + Tailwind 工程中，推荐统一使用 **shadcn/ui** 作为底层无障碍原语与区块结构底座，**绝不从零手搓复杂下拉、弹窗焦点陷阱或抽屉**。
 
 ## 一、三层解耦：Layout 骨架 × shadcn 原语 × Brand Token
 
@@ -33,7 +33,7 @@ publisher: "UISpecs 工程实践"
      - `--muted-foreground` ← Brand `--muted`
      - `--border` / `--input` ← Brand `--line`
      - `--primary` / `--primary-foreground` ← Brand `--accent` / `--on-accent`
-     - `--radius` ← Brand 控件圆角（如 `Carbon` 设为 `0px`，`Vercel Mono` / `Umami` 设为 `6px`，`Family` 设为 `12px`）
+     - `--radius` ← Brand 控件圆角（如 `Carbon` 设为 `0px`，`Umami` 设为 `6px`，`Family` 设为 `12px`）
 3. **按 `anti-ai-slop` 裁剪现成 Block，禁止直接照搬“shadcn 默认样板”**
    - 引入社区或官方 Block（如 `dashboard-01`）时，必须做减法：
      - **砍掉 `SectionCards`（顶部 4 格大数字 KPI 卡片）**：改为 `product--cockpit-dashboard` 的页头单行内联指标带；

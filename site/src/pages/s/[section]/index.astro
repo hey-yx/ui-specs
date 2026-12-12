@@ -6,6 +6,8 @@ import ItemRow from '../../../components/ItemRow.astro'
 import LayoutDiagram from '../../../components/LayoutDiagram.astro'
 import { LAYOUT_PRESETS } from '../../../data/layout-presets'
 import { buildBrandsIndex, LAYOUT_LABELS } from '../../../lib/brands-index'
+import brandTokensRaw from '../../../data/brand-tokens.json'
+import type { BrandToken } from '../../../components/BrandPreview.astro'
 import { buildModel, SECTIONS } from '../../../lib/model'
 import { canonicalUrl, siteRoot, withBase } from '../../../lib/url'
 
@@ -23,6 +25,7 @@ const isLayouts = section.key === 'layouts'
 const isBrands = section.key === 'brands'
 const initialPreset = LAYOUT_PRESETS[0]
 const brandEntries = isBrands ? buildBrandsIndex(specs, siteRoot(Astro.site)) : []
+const brandTokensMap = brandTokensRaw as Record<string, BrandToken>
 const layoutFilterEntries = isBrands
   ? Object.entries(LAYOUT_LABELS).map(([key, label]) => ({
       key,
@@ -58,7 +61,7 @@ const jsonLd = {
 
       {
         isLayouts && initialPreset && (
-          <section class="preset-bench" aria-label="9 套产品布局骨架预设">
+          <section class="preset-bench" aria-label={`${LAYOUT_PRESETS.length} 套产品布局骨架预设`}>
             <div class="preset-head">
               <div>
                 <h2 class="preset-h2">开箱即用骨架预设</h2>
@@ -108,7 +111,7 @@ const jsonLd = {
         {
           isLayouts ? (
             <>
-              <div class="layout-gallery" aria-label="9 套产品布局 SVG 结构图">
+              <div class="layout-gallery" aria-label={`${LAYOUT_PRESETS.length} 套产品布局 SVG 结构图`}>
                 {LAYOUT_PRESETS.map((p, idx) => (
                   <article class="lcard">
                     <a class="lcard-shot" href={withBase(`/a/layouts/${p.id}/`)} aria-label={`查看 ${p.name} 布局规范`}>
@@ -138,7 +141,7 @@ const jsonLd = {
                 <div class="layout-picker-head">
                   <h3>Layout × 常见搭配 Brand 速查表</h3>
                   <a href={withBase('/ai/brands.json')} target="_blank" rel="noopener noreferrer">
-                    全部 89 套 Brand 关系 JSON（/ai/brands.json）↗
+                    全部全库 Brand 关系 JSON（/ai/brands.json）↗
                   </a>
                 </div>
                 <div class="layout-picker-table-wrap">
@@ -147,7 +150,7 @@ const jsonLd = {
                       <tr>
                         <th>产品形态</th>
                         <th>产品布局（Layout）</th>
-                        <th>常见搭配 Brand（全库 89 套任选一）</th>
+                        <th>常见搭配 Brand（全库任选一）</th>
                       </tr>
                     </thead>
                     <tbody>
@@ -160,7 +163,6 @@ const jsonLd = {
                             { name: 'Claude', stem: 'designmd--claude' },
                             { name: 'Ollama', stem: 'designmd--ollama' },
                             { name: 'Linear', stem: 'designmd--linear.app' },
-                            { name: 'Vercel', stem: 'designmd--vercel' },
                           ],
                         },
                         {
@@ -171,7 +173,6 @@ const jsonLd = {
                             { name: 'Raycast', stem: 'designmd--raycast' },
                             { name: 'Teenage Engineering', stem: 'designmd--teenage.engineering' },
                             { name: 'Linear', stem: 'designmd--linear.app' },
-                            { name: 'Vercel', stem: 'designmd--vercel' },
                           ],
                         },
                         {
@@ -181,7 +182,6 @@ const jsonLd = {
                           brands: [
                             { name: 'Cursor', stem: 'designmd--cursor' },
                             { name: 'Supabase', stem: 'designmd--supabase' },
-                            { name: 'Vercel', stem: 'designmd--vercel' },
                             { name: 'Typeless', stem: 'designmd--typeless' },
                           ],
                         },
@@ -204,7 +204,6 @@ const jsonLd = {
                             { name: 'Umami', stem: 'designmd--umami' },
                             { name: 'Sentry', stem: 'designmd--sentry' },
                             { name: 'ClickHouse', stem: 'designmd--clickhouse' },
-                            { name: 'Vercel', stem: 'designmd--vercel' },
                           ],
                         },
                         {
@@ -212,7 +211,6 @@ const jsonLd = {
                           layout: 'product--asymmetric-ledger-index',
                           layoutName: '非对称档案账本',
                           brands: [
-                            { name: 'Vercel', stem: 'designmd--vercel' },
                             { name: 'Claude', stem: 'designmd--claude' },
                             { name: 'Mintlify', stem: 'designmd--mintlify' },
                           ],
@@ -308,35 +306,60 @@ const jsonLd = {
                   <thead>
                     <tr>
                       <th>Brand 规范</th>
+                      <th>视觉标本</th>
                       <th>官网地址</th>
                       <th>适配 Product Layout</th>
                     </tr>
                   </thead>
                   <tbody id="brandsTbody">
-                    {brandEntries.map((b) => (
-                      <tr
-                        class="brow"
-                        data-layouts={b.layout_affinity.join(',')}
-                        data-search={`${b.title} ${b.sourceHost} ${b.stem}`.toLowerCase()}
-                      >
-                        <td class="bname">
-                          <a href={withBase(`/a/brands/${b.stem}/`)}>{b.title}</a>
-                        </td>
-                        <td class="bsite">
-                          <a href={b.source} target="_blank" rel="nofollow noopener">
-                            {b.sourceHost} ↗
-                          </a>
-                        </td>
-                        <td class="blayouts">
-                          {b.layout_affinity.map((lid, i) => (
-                            <>
-                              {i > 0 && <span class="sep"> · </span>}
-                              <a href={withBase(`/a/layouts/${lid}/`)}>{LAYOUT_LABELS[lid] ?? lid}</a>
-                            </>
-                          ))}
-                        </td>
-                      </tr>
-                    ))}
+                    {brandEntries.map((b) => {
+                      const t = brandTokensMap[b.stem]
+                      return (
+                        <tr
+                          class="brow"
+                          data-layouts={b.layout_affinity.join(',')}
+                          data-search={`${b.title} ${b.sourceHost} ${b.stem}`.toLowerCase()}
+                        >
+                          <td class="bname">
+                            <a href={withBase(`/a/brands/${b.stem}/`)}>{b.title}</a>
+                          </td>
+                          <td class="bswatch">
+                            {t && (
+                              <a href={withBase(`/a/brands/${b.stem}/`)} class="mini-ui-chip" title="点击查看完整配置预览">
+                                <span
+                                  class="mini-canvas"
+                                  style={`background:${t.canvas};border-color:${t.line};`}
+                                >
+                                  <span class="mini-card" style={`background:${t.sheet};border-radius:${t.radius};`}>
+                                    <span class="mini-ink" style={`background:${t.ink};`} />
+                                    <span class="mini-btn" style={`background:${t.accent};border-radius:${t.radius};`} />
+                                  </span>
+                                </span>
+                                <span class="mini-dots">
+                                  {t.palette.slice(0, 4).map((hx) => (
+                                    <span class="mini-dot" style={`background:${hx};`} />
+                                  ))}
+                                </span>
+                                <span class="mini-mode">{t.theme === 'dark' ? 'Dark' : 'Light'}</span>
+                              </a>
+                            )}
+                          </td>
+                          <td class="bsite">
+                            <a href={b.source} target="_blank" rel="nofollow noopener">
+                              {b.sourceHost} ↗
+                            </a>
+                          </td>
+                          <td class="blayouts">
+                            {b.layout_affinity.map((lid, i) => (
+                              <>
+                                {i > 0 && <span class="sep"> · </span>}
+                                <a href={withBase(`/a/layouts/${lid}/`)}>{LAYOUT_LABELS[lid] ?? lid}</a>
+                              </>
+                            ))}
+                          </td>
+                        </tr>
+                      )
+                    })}
                   </tbody>
                 </table>
               </div>
@@ -444,6 +467,8 @@ const jsonLd = {
         .preset-list {
           display: flex;
           flex-direction: column;
+          max-height: 460px;
+          overflow-y: auto;
           border-right: 1px solid var(--line);
           background: var(--canvas);
         }
@@ -508,6 +533,7 @@ const jsonLd = {
         .pview {
           position: relative;
           flex: 1 1 auto;
+          height: 460px;
           min-height: 320px;
           overflow: hidden;
           background: var(--canvas);
@@ -970,6 +996,49 @@ const jsonLd = {
 
         .brands-table tr:hover td {
           background: var(--canvas);
+        }
+        .mini-ui-chip {
+          display: inline-flex;
+          align-items: center;
+          gap: 8px;
+          text-decoration: none;
+          color: var(--muted);
+        }
+        .mini-canvas {
+          display: inline-flex;
+          align-items: center;
+          padding: 3px;
+          border: 1px solid var(--line);
+          border-radius: 5px;
+        }
+        .mini-card {
+          display: inline-flex;
+          align-items: center;
+          gap: 5px;
+          padding: 3px 5px;
+        }
+        .mini-ink {
+          width: 14px;
+          height: 4px;
+          border-radius: 2px;
+        }
+        .mini-btn {
+          width: 12px;
+          height: 7px;
+        }
+        .mini-dots {
+          display: inline-flex;
+          gap: 3px;
+        }
+        .mini-dot {
+          width: 8px;
+          height: 8px;
+          border-radius: 2px;
+          border: 1px solid rgb(0 0 0 / 0.14);
+        }
+        .mini-mode {
+          font-size: 11px;
+          color: var(--faint);
         }
 
         .bname a {

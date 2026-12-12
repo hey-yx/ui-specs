@@ -141,14 +141,17 @@ def main() -> int:
     guide_ts = ROOT / "site/src/data/guide.ts"
     if guide_ts.exists():
         ts = guide_ts.read_text()
-        block = ts.split("REQUIRED_SCENARIOS", 1)[-1].split("export function", 1)[0]
-        used = re.findall(r"id:\s*'(s\d+)'", block)
-        for t in used:
-            if t not in tasks:
-                errors.append(f"必选场景表引用了未定义的场景 {t}")
-        dup = {t for t in used if used.count(t) > 1}
-        if dup:
-            errors.append(f"必选场景表有重复项 {sorted(dup)}")
+        m = re.search(r"export const REQUIRED_SCENARIOS[^=]*=\s*\[([\s\S]*?)\n\]", ts)
+        if not m:
+            errors.append("未能在 site/src/data/guide.ts 中定位 REQUIRED_SCENARIOS")
+        else:
+            used = re.findall(r"id:\s*'(s\d+)'", m.group(1))
+            for t in used:
+                if t not in tasks:
+                    errors.append(f"必选场景表引用了未定义的场景 {t}")
+            dup = {t for t in used if used.count(t) > 1}
+            if dup:
+                errors.append(f"必选场景表有重复项 {sorted(dup)}")
 
     # 7. 重复点的信息汇总
     # 选型点（S1）由 site/src/data/project-points.ts 生成，不在 star-points.json 里；

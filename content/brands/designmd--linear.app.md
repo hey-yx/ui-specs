@@ -184,9 +184,11 @@ Linear's depth is carried by surface ladder + hairline borders. The brand resist
 
 ### Pricing Tabs
 
-**`pricing-tab-default`** + **`pricing-tab-selected`** — Pill-toggle on `/pricing`.
+**`pricing-tab-default`** + **`pricing-tab-selected`** + **`billing-toggle`** — Pill-toggle & inline billing switch on `/pricing`.
 - Default: `{colors.canvas}` background, `{colors.ink-subtle}` text, rounded `{rounded.pill}`, padding 6px 14px.
 - Selected: `{colors.surface-2}` background, `{colors.ink}` text — selected = surface lift.
+- **Inline Billing Switch** (live-verified on `/pricing`): `32×20px` capsule track embedded inside paid tier cards (`Basic` / `Business`); toggles synchronize across tiers (`#5E6AD2` indigo active track with white thumb) and drive animated price transitions.
+- **Comparison Matrix (`role="table"`)**: Full-width sticky-header Div grid (`Features` first column + 4 equal tier columns, `44px` row height with subtle hover surface lift). On `< 768px`, collapses to a 2-column comparison (`Features` + `<combobox>` tier selector).
 
 ### Cards & Containers
 
@@ -219,8 +221,12 @@ Linear's depth is carried by surface ladder + hairline borders. The brand resist
 
 ### Status & Build Page
 
-**`changelog-row`** — Each row in `/build` (changelog page) listing version, date, and changes.
-- Background `{colors.canvas}`, text `{colors.ink}`, type `{typography.body}`, rounded `{rounded.xs}`, padding 24px 0. 1px `{colors.hairline}` bottom rule.
+**`changelog-row`** — Asymmetric sticky-date timeline on `/changelog`.
+- Left rail features a `1px` vertical track with an orange active dot for the latest release and muted grey dots for historical entries, paired with sticky date labels.
+- Right content column holds H2 heading, `8px`-rounded expandable media, prose, and full-width `56px` collapsible disclosure drawers (`Fixes`, `Improvements`, `API`, `MCP server`) containing inline `<code>` tokens.
+
+**`method-editorial-index`** — High-contrast serif + monospace index on `/method`.
+- Switches H1 to a centered serif display face over a subtle dashed Venn line illustration, followed by a `688px`-wide directory list with `1px dashed` bottom dividers and right-aligned monospace section numbers (`1.1`, `2.1`).
 
 **`status-badge`** — Small status pill.
 - Background `{colors.surface-2}`, text `{colors.ink-muted}`, type `{typography.caption}`, rounded `{rounded.pill}`, padding 2px 8px.

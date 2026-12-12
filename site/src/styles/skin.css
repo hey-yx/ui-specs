@@ -3,7 +3,6 @@
    macrostructure: Asymmetric-Ledger-Index + Full-Bleed-Band
    surfaces: canvas-soft / canvas / canvas-soft-2 / primary-stage
    palette: near-white #fafafa, pure-white #ffffff, ink #171717, link #0070f3
-   source: content/brands/designmd--vercel.md
 */
 
 /* 设计 token。除本块外，所有颜色与字体只能引用这里的变量。 */
@@ -25,7 +24,7 @@
   --muted: #666666;
   --faint: #767676;
 
-  /* 主强调色：墨黑 CTA + Vercel Link Blue */
+  /* 主强调色：墨黑 CTA + Link Blue */
   --accent: #171717;
   --accent-deep: #0070f3;
   --accent-soft: #d3e5ff;
@@ -91,10 +90,10 @@
   --shadow-3: 0 0 0 1px rgb(0 0 0 / 0.08), 0 1px 1px rgb(0 0 0 / 0.02), 0 8px 16px -4px rgb(0 0 0 / 0.04), 0 24px 32px -8px rgb(0 0 0 / 0.06);
 
   /* 尺寸与节奏 */
-  --page-max: 1200px;
+  --page-max: 1320px;
   --nav-h: 64px;
   --gutter: clamp(16px, 4vw, 40px);
-  --panel-pad: clamp(20px, 3.5vw, 40px);
+  --panel-pad: clamp(24px, 3.5vw, 44px);
   --ease: cubic-bezier(0.22, 1, 0.36, 1);
 }
 
@@ -111,6 +110,31 @@
 html {
   overflow-x: clip;
   -webkit-text-size-adjust: 100%;
+  scrollbar-width: thin;
+  scrollbar-color: rgb(0 0 0 / 0.16) transparent;
+}
+
+* {
+  scrollbar-width: thin;
+  scrollbar-color: rgb(0 0 0 / 0.16) transparent;
+}
+
+::-webkit-scrollbar {
+  width: 6px;
+  height: 6px;
+}
+
+::-webkit-scrollbar-track {
+  background: transparent;
+}
+
+::-webkit-scrollbar-thumb {
+  background: rgb(0 0 0 / 0.14);
+  border-radius: 999px;
+}
+
+::-webkit-scrollbar-thumb:hover {
+  background: rgb(0 0 0 / 0.28);
 }
 
 body {
@@ -526,10 +550,10 @@ button:disabled {
 .toc-rail {
   position: sticky;
   top: calc(var(--nav-h) + var(--space-5));
-  display: block;
+  display: none;
   max-height: calc(100dvh - var(--nav-h) - var(--space-9));
   overflow-y: auto;
-  padding-left: var(--space-2);
+  padding-left: var(--space-3);
   border-left: 1px solid var(--line-soft);
 }
 
@@ -741,9 +765,10 @@ button:disabled {
 .article-page {
   min-width: 0;
   padding: var(--panel-pad);
-  border: 1px solid var(--line);
+  border: 0;
   border-radius: var(--radius-md);
   background: var(--sheet);
+  box-shadow: 0 0 0 1px rgb(0 0 0 / 0.05);
   overflow-x: clip;
 }
 
@@ -768,8 +793,8 @@ button:disabled {
 }
 
 .doc-body h2 {
-  margin: 2em 0 0.6em;
-  padding-top: 0.7em;
+  margin: 2.2em 0 0.7em;
+  padding-top: 0.8em;
   border-top: 1px solid var(--line-soft);
   color: var(--ink);
   font-family: var(--font-display);
@@ -816,13 +841,15 @@ button:disabled {
 }
 
 .doc-body blockquote {
-  margin: 1.5em 0;
-  padding: var(--space-1) 0 var(--space-1) var(--space-5);
+  margin: 1.6em 0;
+  padding: var(--space-3) var(--space-4) var(--space-3) var(--space-5);
   border-left: 3px solid var(--coral);
+  border-radius: 0;
+  background: var(--canvas);
   color: var(--ink-2);
   font-family: var(--font-display);
-  font-size: var(--text-lg);
-  line-height: 1.6;
+  font-size: var(--text-md);
+  line-height: 1.65;
 }
 
 .doc-body blockquote p {
@@ -849,6 +876,15 @@ button:disabled {
   color: var(--on-stage);
   font-size: var(--text-sm);
   line-height: 1.7;
+  scrollbar-color: rgb(255 255 255 / 0.24) transparent;
+}
+
+.doc-body pre::-webkit-scrollbar-thumb {
+  background: rgb(255 255 255 / 0.22);
+}
+
+.doc-body pre::-webkit-scrollbar-thumb:hover {
+  background: rgb(255 255 255 / 0.38);
 }
 
 .doc-body pre code {
@@ -881,21 +917,22 @@ button:disabled {
 }
 
 .doc-body th {
-  padding: var(--space-2) var(--space-3);
+  padding: 10px 14px;
   border-bottom: 1px solid var(--line-strong);
   background: var(--sheet-2);
-  color: var(--muted);
+  color: var(--ink-2);
   font-family: var(--font-mono);
   font-size: var(--text-2xs);
-  font-weight: 400;
+  font-weight: 500;
   text-align: left;
   white-space: nowrap;
 }
 
 .doc-body td {
-  padding: var(--space-2) var(--space-3);
+  padding: 10px 14px;
   border-bottom: 1px solid var(--line-soft);
   vertical-align: top;
+  line-height: 1.6;
 }
 
 .doc-body tr:hover td {
@@ -2381,9 +2418,13 @@ kbd {
   }
 }
 
-@media (min-width: 1240px) {
+@media (min-width: 1400px) {
   .shell.has-side:has(.toc-rail:not([hidden])) {
-    grid-template-columns: 216px minmax(0, 1fr) 200px;
+    grid-template-columns: 216px minmax(0, 1fr) 208px;
+  }
+
+  .shell.has-side .toc-rail:not([hidden]) {
+    display: block;
   }
 }
 

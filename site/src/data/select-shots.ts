@@ -24,11 +24,6 @@ export const SELECT_SHOTS: Record<string, SelectShot> = {
     caption: 'Linear 官方暗色工作台实测',
     source: 'https://linear.app/',
   },
-  'project-vercel-mono': {
-    src: withBase('/img/select/project-vercel-mono.png'),
-    caption: 'Vercel 官方黑白几何官网实测',
-    source: 'https://vercel.com/',
-  },
   'project-carbon': {
     src: withBase('/img/select/project-carbon.png'),
     caption: 'Carbon 色彩页概览',

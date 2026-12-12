@@ -1,11 +1,14 @@
 import { describe, it } from 'node:test'
 import assert from 'node:assert/strict'
+import { existsSync, readdirSync, readFileSync } from 'node:fs'
+import { join } from 'node:path'
 
 import { buildIndex, tokenize } from './search.ts'
 import { loadIndex, query } from './client-search.ts'
 import { absolutizeLinks, resolveInPageAnchors } from './content.js'
 import { validateDocs, validateStarPoints } from './validate.ts'
 import { withBase, stripBase } from './url.ts'
+import { LAYOUT_PRESETS } from '../data/layout-presets.ts'
 
 describe('高信号事故拦截单测', () => {
   it('1. loadIndex 失败时不永久卡死 pending，且带 HTTP 状态码', async () => {
@@ -120,5 +123,46 @@ describe('高信号事故拦截单测', () => {
     assert.equal(tokenize('').size, 0)
     assert.equal(withBase('https://example.com/x'), 'https://example.com/x')
     assert.equal(stripBase('/a/b/'), '/a/b/')
+  })
+
+  it('6. brand-tokens.json 与 content/brands/*.md 双向严格对齐', () => {
+    const repoRoot = join(import.meta.dirname, '..', '..', '..')
+    const brands = readdirSync(join(repoRoot, 'content/brands'))
+      .filter((f) => f.endsWith('.md'))
+      .map((f) => f.replace(/\.md$/, ''))
+      .sort()
+    const tokens = JSON.parse(readFileSync(join(repoRoot, 'site/src/data/brand-tokens.json'), 'utf8'))
+    const tokenKeys = Object.keys(tokens).sort()
+    assert.deepEqual(tokenKeys, brands)
+  })
+
+  it('7. LAYOUT_PRESETS 使用的全部 CSS 变量均被 BrandPreview 注入', () => {
+    const repoRoot = join(import.meta.dirname, '..', '..', '..')
+    const bp = readFileSync(join(repoRoot, 'site/src/components/BrandPreview.astro'), 'utf8')
+    const injected = new Set([...bp.matchAll(/^\s*(--[a-z0-9-]+):/gm)].map((m) => m[1]))
+    const used = new Set<string>()
+    for (const preset of LAYOUT_PRESETS) {
+      for (const m of preset.css.matchAll(/var\((--[a-z0-9-]+)/g)) {
+        used.add(m[1])
+      }
+    }
+    const missing = [...used].filter((v) => !injected.has(v))
+    assert.deepEqual(missing, [], `BrandPreview 缺少变量：${missing.join(', ')}`)
+  })
+
+  it('8. LAYOUT_PRESETS 与 content/layouts/product--*.md 及布局 SVG 示意图三方对齐', () => {
+    const repoRoot = join(import.meta.dirname, '..', '..', '..')
+    const presetIds = LAYOUT_PRESETS.map((p) => p.id).sort()
+    const layoutDocs = readdirSync(join(repoRoot, 'content/layouts'))
+      .filter((f) => f.startsWith('product--') && f.endsWith('.md'))
+      .map((f) => f.replace(/\.md$/, ''))
+      .sort()
+    assert.deepEqual(presetIds, layoutDocs)
+    for (const id of presetIds) {
+      assert.ok(
+        existsSync(join(repoRoot, 'site/public/img/layouts', `${id}.svg`)),
+        `缺少布局示意图：site/public/img/layouts/${id}.svg`,
+      )
+    }
   })
 })

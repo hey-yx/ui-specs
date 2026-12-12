@@ -70,7 +70,7 @@ export function buildMetaJson() {
 const USAGE = {
   core: [
     '按需拉取优先：仓库外优先拉轻端点 /ai/routing.json、/ai/layout-presets.json、/ai/reference-screens.json，再按需拉 /ai/points/<id>.json 与原文 /md/<path>，避免一次性加载整包被截断。仓库内可直接读本地路径。',
-    'Product Layout × 全库 Brand 两步定型：先按产品核心动作从 9 套 Product Layout（/ai/layout-presets.json）定骨架拓扑与疏密节奏，再从全库 content/brands/ 任选 1 套 Brand 锁定唯一官方 Token（优选参照见 main_sources；无官方组件库的 React + Tailwind 工程统一搭配 shadcn/ui 原语底座）。',
+    'Product Layout × 全库 Brand 两步定型：先按产品核心动作从 16 套 Product Layout（/ai/layout-presets.json）定骨架拓扑与疏密节奏，再从全库 content/brands/ 任选 1 套 Brand 锁定唯一官方 Token（优选参照见 main_sources；无官方组件库的 React + Tailwind 工程统一搭配 shadcn/ui 原语底座）。',
     '自动补全规格：用户只给一句话时由 AI 自动补全产品、用户、主任务、8–12 条可互相对账的业务样本数据与 1 个产品专属实体视觉锚，不反问、不写 CONCEPT/DECISIONS/VISUAL/FINDINGS 考评台账。',
     '全库文章通用、数值单源锁定：patterns/components/dataviz/a11y/howto/layouts/motion 等设计知识文章对全部选型通用，只把 hex/px/ms 具体数值锁定在选中 Brand；按需协同 uispecs / anti-ai-slop / hallmark / ui-ux-design / interfaces / impeccable 落稿并打磨质感。',
     '同色板辅色分层与表面景深：交互主色单源锁定选中 Brand，同时鼓励从同一色板取非主色相及浅底档用于分区底带、信息型 SVG 图形与数据可视化；靠三阶表面明度差、半透明描边环与多层柔影拉开层次，严禁多层四边边框嵌套、顶部 3–4 格独立 KPI 卡、满屏浅底胶囊、圆角警示竖线与汉字单字头像。',

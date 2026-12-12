@@ -4,7 +4,7 @@ import { promptOrigin } from '../../lib/url.ts'
 export const prerender = true
 
 /**
- * 9 套 Product Layout 的开箱即用 HTML/CSS 骨架预设。
+ * 16 套 Product Layout 的开箱即用 HTML/CSS 骨架预设。
  * 只含骨架拓扑与响应式降级，颜色/字体/圆角全部引用语义变量，可直接配合选中 Brand 的 `tokens/` 与 `brands/` 原文写入 `:root` 变量使用。
  */
 export function GET({ site }: { site: URL | undefined }) {

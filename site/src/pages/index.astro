@@ -18,9 +18,8 @@ const showcaseMeta: Record<string, { tab: string; pairing: string }> = {
   'project-umami': { tab: '看板 × Umami', pairing: 'cockpit-dashboard × Umami' },
   'project-carbon': { tab: '控台 × Carbon', pairing: 'three-column-triage × Carbon' },
   'project-linear-dark': { tab: '分诊 × Linear', pairing: 'three-column-triage × Linear Dark' },
-  'project-vercel-mono': { tab: '官网 × Vercel', pairing: 'full-bleed-band-editorial × Vercel Mono' },
 }
-const showcaseIds = ['project-umami', 'project-carbon', 'project-linear-dark', 'project-vercel-mono']
+const showcaseIds = ['project-umami', 'project-carbon', 'project-linear-dark']
 const showcases = showcaseIds
   .map((id) => {
     const src = MAIN_SOURCES.find((m) => m.id === id)
@@ -112,7 +111,7 @@ const aiPromptText = `先读取 https://hey-yx.com/ui-specs/ai/routing.json、/a
           initialShow && (
             <div class="hero-stage" aria-label="Layout × Brand 精选示例预览">
               <div class="stage-bar">
-                <div class="stage-tabs" role="tablist" aria-label="切换精选示例（共 89 套 Brand）">
+                <div class="stage-tabs" role="tablist" aria-label={`切换精选示例（共 ${brandCount} 套 Brand）`}>
                   {showcases.map((s, idx) => (
                     <button
                       type="button"

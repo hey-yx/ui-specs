@@ -1,0 +1,32 @@
+<svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="创作者主页">
+  <rect width="320" height="200" fill="#FAFAFA"/>
+  
+  <!-- 极简顶栏 -->
+  <rect width="320" height="20" fill="#171717"/>
+  <!-- 顶部横幅档案卡 -->
+  <rect x="16" y="28" width="288" height="56" rx="6" fill="#FFFFFF" stroke="#E5E5E5"/>
+  <circle cx="48" cy="56" r="18" fill="#F5F5F5" stroke="#D4D4D4"/>
+  <rect x="76" y="44" width="74" height="7" rx="2" fill="#171717"/>
+  <rect x="156" y="44" width="34" height="7" rx="3.5" fill="#D3E5FF"/>
+  <rect x="76" y="57" width="120" height="4" rx="2" fill="#A3A3A3"/>
+  <rect x="252" y="48" width="40" height="16" rx="8" fill="#171717"/>
+  <!-- 主 Tab 切换（粗高亮指示条） -->
+  <rect x="20" y="94" width="46" height="6" rx="2" fill="#171717"/>
+  <rect x="20" y="103" width="46" height="3" fill="#0070F3"/>
+  <rect x="80" y="94" width="54" height="6" rx="2" fill="#A3A3A3"/>
+  <line x1="16" y1="106" x2="304" y2="106" stroke="#E5E5E5"/>
+  <!-- 4 列作品/商品网格 -->
+  <rect x="16" y="114" width="66" height="72" rx="6" fill="#FFFFFF" stroke="#E5E5E5"/>
+  <rect x="20" y="118" width="58" height="42" rx="4" fill="#F5F5F5"/>
+  <rect x="20" y="166" width="28" height="5" rx="2" fill="#0070F3"/>
+  <rect x="90" y="114" width="66" height="72" rx="6" fill="#FFFFFF" stroke="#E5E5E5"/>
+  <rect x="94" y="118" width="58" height="42" rx="4" fill="#F5F5F5"/>
+  <rect x="94" y="166" width="28" height="5" rx="2" fill="#0070F3"/>
+  <rect x="164" y="114" width="66" height="72" rx="6" fill="#FFFFFF" stroke="#E5E5E5"/>
+  <rect x="168" y="118" width="58" height="42" rx="4" fill="#F5F5F5"/>
+  <rect x="168" y="166" width="28" height="5" rx="2" fill="#0070F3"/>
+  <rect x="238" y="114" width="66" height="72" rx="6" fill="#FFFFFF" stroke="#E5E5E5"/>
+  <rect x="242" y="118" width="58" height="42" rx="4" fill="#F5F5F5"/>
+  <rect x="242" y="166" width="28" height="5" rx="2" fill="#0070F3"/>
+
+</svg>

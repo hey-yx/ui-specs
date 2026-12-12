@@ -100,7 +100,7 @@ def ref_targets():
             continue
         if path.suffix not in {".md", ".json", ".ts", ".astro", ".mjs", ".py", ".css", ".html"}:
             continue
-        if rel == "scripts/check-source-coverage.py":
+        if rel == "scripts/check-source-coverage.py" or rel.endswith((".test.ts", ".test.mjs")):
             continue
         if rel == "design-coverage.md" or rel.startswith("site/public/"):
             # 报告自身与 public 下的构建副本：前者会把坏链表算成新引用，后者是生成物

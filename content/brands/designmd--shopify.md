@@ -180,8 +180,16 @@ Photography is full-bleed with no border. On cinematic pages it escapes the cont
 
 ### Inputs & Forms
 
-**`text-input`** — standard text input on light surfaces.
+**`text-input`** — standard text input on light surfaces, plus capsule newsletter form on `/pricing`.
 - Background `{colors.canvas-light}`, text `{colors.ink}`, type `{typography.body-md}`, padding `{spacing.sm}+ {spacing.md}` (10px 12px), rounded `{rounded.md}` 8px, 1px `{colors.hairline-light}` border.
+- **Billing Toggle (`/pricing`)**: `48×24px` rounded-rectangle track (`8px` radius, `1px` subtle alpha border) with a bright green thumb — intentionally distinct from pill toggles.
+- **Capsule Lead Form & FAQ (`/pricing`)**: Outer pill border wrapping email input + `48px` primary white pill submit button; paired with native `<details>/<summary>` FAQ accordions (`44px` collapsed row height).
+
+### App Store & Marketplace (`apps.shopify.com`)
+
+- **Light Marketplace Track**: Switches to pure white canvas with a `500×48px` full-pill top search bar, deep-navy hero showcase, and 3-column compact app cards (`border-radius: 12px`).
+- **Trust & Rating Badges**: `Built for Shopify` light-blue diamond pill (`24px` height), emerald `#008060` 5-star ratings on listing cards, and dark stars + 5-bar rating distribution histogram on app detail pages.
+- **Sticky Install Sidebar**: Left sticky summary column with full-width black pill `Install` CTA (`tw-rounded-full tw-button-primary`, `49px` desktop / `38px` mobile) and `24px` `Show features` subtle pill triggers.
 
 ### Navigation
 
