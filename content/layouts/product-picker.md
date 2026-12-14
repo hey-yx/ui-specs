@@ -33,3 +33,6 @@ publisher: "UISpecs 产品布局库"
 | 个人卖家 / 独立设计师 / 创作者店铺主页 | `创作者主页` / `Profile Hub` | `product--profile-showcase-hub` | `Goofish` / `Figma` / `Framer` / `Pinterest` | **市集套件④（主页）**：顶部横幅档案卡（大头像/徽章/统计/关注）+ 粗指示 Tab + 作品/评价双模切换 |
 | SaaS 多档订阅 / AI 额度套餐 / 云服务计费 | `定价对比矩阵` / `Pricing Matrix` | `product--pricing-matrix` | `Linear` / `Shopify` / `Stripe` | 页头计费周期切换 + 3–4 列等高套餐卡（主 CTA 高亮）+ 吸顶功能对比矩阵 + FAQ 手风琴 |
 | 开发者文档 / API 手册 / 帮助中心 / 知识库 | `技术文档门户` / `Docs Portal` | `product--docs-portal` | `Claude` / `Umami` / `Mintlify` | 紧凑顶栏（`⌘K` 搜索）+ 左粘性目录树 + 中定宽正文与多语言代码块 + 右 `On this page` 锚点 |
+| 多产品线云控制台 / API 代理后台 / 会员中心 | `云控制台` / `Cloud Console` | `product--cloud-console-workspace` | `Kuaidaili` / `IBM Carbon` / `Umami` / `Supabase` | `56px` 深色全局域顶栏（防两行折行）+ `200px` 左侧固定导航 + `#F5F7F9` 浅灰画布非对称双栏与行式配置卡 |
+| AI 办公智能体 / 多轮对话 + Artifact 预览工作台 | `智能体工作台` / `Agent Workspace` | `product--agent-task-workspace` | `WorkBuddy` / `Claude` / `Linear` / `Cursor` | `260–280px↔48px` 可折叠左任务轨 + 新建居中/对话吸底双态舞台 + 按需滑出右侧产物预览抽屉 |
+| 政务网厅 / 税务社保医保 / 在线公共办事大厅 | `政务办事大厅` / `Gov Service Hall` | `product--gov-service-hall` | `自然人电子税务局` / `cn-public` / `IBM Carbon` | 通栏双层政务页头 + 居中定宽舞台（3列分类办事卡 / 燕尾步骤向导 / KPI汇总 + 2列键值详情表 / 双栏个人档案） |

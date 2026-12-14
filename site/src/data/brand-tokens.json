@@ -459,6 +459,26 @@
       "#D9D9D9"
     ]
   },
+  "designmd--etax.chinatax.gov.cn": {
+    "theme": "light",
+    "canvas": "#F5F7FA",
+    "sheet": "#FFFFFF",
+    "ink": "#303133",
+    "muted": "#606266",
+    "accent": "#1E72E8",
+    "onAccent": "#FFFFFF",
+    "line": "#EBEEF5",
+    "radius": "4px",
+    "fontBody": "\"PingFang SC\", \"Microsoft YaHei\", \"Helvetica Neue\", Arial, sans-serif",
+    "palette": [
+      "#1E72E8",
+      "#409EFF",
+      "#F5F7FA",
+      "#FFFFFF",
+      "#FF6600",
+      "#67C23A"
+    ]
+  },
   "designmd--expo": {
     "theme": "light",
     "canvas": "#FFFFFF",
@@ -692,6 +712,26 @@
       "#F5F5F7",
       "#9497A9",
       "#5741D8"
+    ]
+  },
+  "designmd--kuaidaili": {
+    "theme": "light",
+    "canvas": "#F5F7F9",
+    "sheet": "#FFFFFF",
+    "ink": "#12141D",
+    "muted": "#6B6D70",
+    "accent": "#2878FF",
+    "onAccent": "#FFFFFF",
+    "line": "#F0F0F0",
+    "radius": "4px",
+    "fontBody": "'Source Han Sans CN', 'PingFang SC', -apple-system, BlinkMacSystemFont, sans-serif",
+    "palette": [
+      "#F5F7F9",
+      "#FFFFFF",
+      "#2878FF",
+      "#262F3E",
+      "#12141D",
+      "#EBD8AE"
     ]
   },
   "designmd--lamborghini": {
@@ -1738,6 +1778,26 @@
       "#0E0F0C",
       "#454745",
       "#CDFFAD"
+    ]
+  },
+  "designmd--workbuddy": {
+    "theme": "light",
+    "canvas": "#FFFFFF",
+    "sheet": "#F8F8F8",
+    "ink": "#3B3B3B",
+    "muted": "#6B7280",
+    "accent": "#1AD28A",
+    "onAccent": "#FFFFFF",
+    "line": "#E5E5E5",
+    "radius": "16px",
+    "fontBody": "-apple-system, BlinkMacSystemFont, 'Segoe UI', Roboto, sans-serif",
+    "palette": [
+      "#FFFFFF",
+      "#F8F8F8",
+      "#1AD28A",
+      "#3B3B3B",
+      "#1A1A1A",
+      "#E6FAF2"
     ]
   },
   "designmd--x.ai": {

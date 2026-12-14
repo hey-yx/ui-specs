@@ -41,8 +41,20 @@ const AFFINITY_RULES: Array<{ test: RegExp; layouts: string[] }> = [
     layouts: ['product--spatial-infinite-canvas', 'product--bottom-dock-workbench'],
   },
   {
+    test: /etax\.chinatax/i,
+    layouts: ['product--gov-service-hall', 'product--single-task-form-receipt'],
+  },
+  {
     test: /gov\.cn|edu\.cn|chinatax|dzyz|estudy/i,
     layouts: ['product--single-task-form-receipt'],
+  },
+  {
+    test: /kuaidaili/i,
+    layouts: ['product--cloud-console-workspace', 'product--pricing-matrix', 'product--cockpit-dashboard', 'product--docs-portal'],
+  },
+  {
+    test: /workbuddy/i,
+    layouts: ['product--agent-task-workspace', 'product--cloud-console-workspace', 'product--pricing-matrix', 'product--docs-portal'],
   },
   {
     test: /ibm|sap|oracle|hashicorp|mongodb|supabase|expo|resend|mintlify|sanity/i,

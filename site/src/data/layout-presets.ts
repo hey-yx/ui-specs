@@ -1,5 +1,5 @@
 /**
- * 16 套 Product Layout 的最小开箱即用 HTML/CSS 骨架预设。
+ * 18 套 Product Layout 的最小开箱即用 HTML/CSS 骨架预设。
  * 只管骨架拓扑、疏密比例与 <768px 移动端降级；颜色/字体/圆角全部引用语义 CSS 变量，
  * 可直接配合选中 Brand 的 `tokens/` 与 `brands/` 原文写入 `:root` 变量使用。
  */
@@ -24,45 +24,49 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
     docPath: '/md/layouts/product--single-focal-prompt.md',
     fit: 'AI 对话 / Agent 任务入口、无广告搜索引擎、灵感检索首屏',
     html: `<header class="top-bar">
-  <a class="brand" href="#">Brand</a>
+  <a class="brand" href="#">TraceHub</a>
   <nav class="top-nav" aria-label="主导航">
-    <a href="#">历史</a>
-    <a href="#">文档</a>
-    <button type="button" class="btn-primary">新建任务</button>
+    <a href="#">历史记录</a>
+    <a href="#">接入文档</a>
+    <button type="button" class="btn-primary">新建会话</button>
   </nav>
 </header>
 <main class="focal-main">
   <div class="focal-box">
-    <h1>一句标题说明核心任务。</h1>
-    <p class="focal-sub">简短说明输入内容或支持格式。</p>
+    <h1>输入接口路径、报错栈或变更单</h1>
+    <p class="focal-sub">支持粘贴 cURL、Trace ID、SQL 片段，或直接描述排查目标。</p>
     <form class="prompt-shell" role="search">
-      <textarea rows="3" placeholder="输入需求、命令或检索词..." aria-label="任务输入"></textarea>
+      <textarea rows="3" placeholder="例如：对比 /v2/orders 在 14:00 前后的 P95 耗时与异常分布..." aria-label="任务输入"></textarea>
       <div class="prompt-actions">
-        <button type="button" class="btn-ghost">附件</button>
-        <button type="submit" class="btn-primary">执行</button>
+        <button type="button" class="btn-ghost">上传日志 / 片段</button>
+        <button type="submit" class="btn-primary">开始分析</button>
       </div>
     </form>
     <div class="preset-row" aria-label="快捷预设">
-      <button type="button" class="preset-chip">预设一</button>
-      <button type="button" class="preset-chip">预设二</button>
-      <button type="button" class="preset-chip">预设三</button>
+      <button type="button" class="preset-chip">排查近 2h 502 链路</button>
+      <button type="button" class="preset-chip">生成 v2.4.0 变更摘要</button>
+      <button type="button" class="preset-chip">校验 OpenAPI 必填字段</button>
     </div>
   </div>
 </main>`,
-    css: `html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
+    css: `*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
 .top-bar { display: flex; align-items: center; justify-content: space-between; height: 56px; padding-inline: clamp(16px, 4vw, 32px); }
-.top-nav { display: flex; align-items: center; gap: 16px; }
+.brand { color: var(--ink); font-weight: 600; text-decoration: none; letter-spacing: -0.01em; }
+.top-nav { display: flex; align-items: center; gap: 18px; font-size: 14px; }
+.top-nav a { color: var(--muted); text-decoration: none; }
 .focal-main { min-height: calc(100dvh - 56px); display: grid; place-items: center; padding: 24px 16px 64px; }
 .focal-box { width: 100%; max-width: 640px; text-align: center; }
-.focal-box h1 { margin: 0 0 8px; font-size: clamp(28px, 4vw, 40px); line-height: 1.12; letter-spacing: -0.025em; }
-.focal-sub { margin: 0 0 24px; color: var(--muted); font-size: 15px; }
-.prompt-shell { display: flex; flex-direction: column; gap: 12px; padding: 14px; background: var(--sheet); border-radius: var(--radius-md, 12px); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 12px 32px -12px rgb(0 0 0 / 0.08); text-align: left; }
+.focal-box h1 { margin: 0 0 10px; font-size: clamp(28px, 4vw, 40px); line-height: 1.1; letter-spacing: -0.025em; }
+.focal-sub { margin: 0 0 24px; color: var(--muted); font-size: 15px; line-height: 1.5; }
+.prompt-shell { display: flex; flex-direction: column; gap: 12px; padding: 14px 16px; background: var(--sheet); border-radius: var(--radius-md, 12px); box-shadow: 0 0 0 1px rgb(22 22 24 / 0.08), 0 12px 32px -12px rgb(0 0 0 / 0.08); text-align: left; }
 .prompt-shell textarea { width: 100%; border: 0; outline: none; resize: none; background: transparent; color: var(--ink); font: inherit; font-size: 15px; line-height: 1.5; }
 .prompt-actions { display: flex; align-items: center; justify-content: space-between; }
 .preset-row { display: flex; flex-wrap: wrap; justify-content: center; gap: 8px; margin-top: 16px; }
-.preset-chip { height: 32px; padding: 0 12px; border: 1px solid var(--line); border-radius: 999px; background: var(--sheet); color: var(--ink-2); font-size: 13px; cursor: pointer; }
-.btn-primary { min-height: 36px; padding: 0 16px; border: 0; border-radius: var(--radius-sm, 6px); background: var(--accent); color: var(--on-accent); font-weight: 500; cursor: pointer; }
-.btn-ghost { min-height: 36px; padding: 0 12px; border: 0; background: transparent; color: var(--muted); cursor: pointer; }
+.preset-chip { height: 32px; padding: 0 12px; border: 0; box-shadow: 0 0 0 1px rgb(22 22 24 / 0.08); border-radius: 999px; background: var(--sheet); color: var(--ink-2); font-size: 13px; cursor: pointer; }
+.btn-primary { min-height: 36px; padding: 0 16px; border: 0; border-radius: var(--radius-sm, 6px); background: var(--accent); color: var(--on-accent); font-weight: 500; cursor: pointer; box-shadow: inset 0 1px 0 rgb(255 255 255 / 0.22); transition: transform 140ms ease; }
+.btn-primary:active { transform: translateY(1px); }
+.btn-ghost { min-height: 36px; padding: 0 10px; border: 0; background: transparent; color: var(--muted); cursor: pointer; font-size: 13px; }
 @media (max-width: 767px) {
   .preset-row { flex-wrap: nowrap; justify-content: flex-start; overflow-x: auto; padding-bottom: 4px; }
   .preset-chip, .btn-primary { min-height: 44px; flex-shrink: 0; }
@@ -82,7 +86,15 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
   </header>
   <main class="stage-area">
     <section class="preview-stage" aria-label="中央实时预览舞台">
-      <!-- 实时渲染舞台 -->
+      <div class="shot-card">
+        <div class="shot-bar"><i class="d1"></i><i class="d2"></i><i class="d3"></i><span>theme-tokens.ts</span></div>
+        <pre class="shot-code"><code>export const designSystem = &#123;
+  theme: "adaptive",
+  accent: "var(--accent)",
+  radius: "var(--radius-md)",
+  elevation: "hairline"
+&#125;</code></pre>
+      </div>
     </section>
   </main>
   <footer class="bottom-dock" role="toolbar" aria-label="参数控制坞">
@@ -93,13 +105,21 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
     <button type="button" class="dock-btn">重置</button>
   </footer>
 </div>`,
-    css: `html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
+    css: `*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
 .dock-app { display: grid; grid-template-rows: 52px minmax(0, 1fr) auto; height: 100dvh; overflow: hidden; }
 .top-bar { display: flex; align-items: center; justify-content: space-between; padding-inline: 20px; border-bottom: 1px solid var(--line); }
 .stage-area { display: grid; place-items: center; padding: 24px; min-height: 0; overflow: auto; }
-.preview-stage { width: min(100%, 820px); aspect-ratio: 16 / 10; background: var(--sheet); border-radius: var(--radius-lg, 12px); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 20px 48px -16px rgb(0 0 0 / 0.14); }
+.preview-stage { display: grid; place-items: center; padding: 32px; width: min(100%, 760px); aspect-ratio: 16 / 9; background: linear-gradient(135deg, var(--stage), color-mix(in srgb, var(--accent) 45%, var(--stage))); border-radius: var(--radius-lg, 12px); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 20px 48px -16px rgb(0 0 0 / 0.14); }
+.shot-card { width: min(100%, 480px); background: var(--sheet); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius-md, 10px); overflow: hidden; box-shadow: 0 16px 36px -12px rgb(0 0 0 / 0.25); }
+.shot-bar { display: flex; align-items: center; gap: 6px; padding: 10px 14px; border-bottom: 1px solid var(--line); background: var(--canvas); font-size: 12px; color: var(--muted); font-family: var(--font-mono); }
+.shot-bar i { width: 9px; height: 9px; border-radius: 50%; display: inline-block; }
+.shot-bar .d1 { background: #ef4444; } .shot-bar .d2 { background: #f59e0b; } .shot-bar .d3 { background: #10b981; }
+.shot-bar span { margin-left: 6px; }
+.shot-code { margin: 0; padding: 18px 20px; font-family: var(--font-mono); font-size: 13px; line-height: 1.65; overflow: hidden; }
 .bottom-dock { display: flex; align-items: flex-end; gap: 20px; width: fit-content; max-width: calc(100vw - 32px); margin: 0 auto 20px; padding: 12px 18px; background: var(--sheet); border-radius: var(--radius-md, 10px); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 8px 24px -8px rgb(0 0 0 / 0.12); overflow-x: auto; }
 .dock-item { display: flex; flex-direction: column; align-items: flex-start; gap: 6px; flex-shrink: 0; font-size: 11px; color: var(--muted); }
+.dock-item select { background: var(--canvas); color: var(--ink); border: 1px solid var(--line); border-radius: var(--radius-sm, 6px); padding: 4px 8px; font-size: 12px; }
 .btn-primary, .dock-btn { min-height: 34px; padding: 0 14px; border: 0; border-radius: var(--radius-sm, 6px); cursor: pointer; flex-shrink: 0; }
 .btn-primary { background: var(--accent); color: var(--on-accent); font-weight: 500; }
 .dock-btn { background: var(--sheet-2); color: var(--ink); }
@@ -126,15 +146,28 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
   </header>
   <main class="split-grid">
     <section class="pane pane-left" aria-label="编辑区">
-      <textarea placeholder="在此输入源码或原文..." aria-label="源码输入"></textarea>
+      <textarea readonly aria-label="源码输入"># API 网关接入指南
+
+使用 'SECRET_ID' 签发请求令牌：
+
+- 默认并发上限：200 req/s
+- 响应格式：JSON / Text
+
+> 提示：生产环境请开启 IP 白名单校验。</textarea>
     </section>
     <section class="pane pane-right" aria-label="实时预览区">
-      <div class="pane-corner-tools"><button type="button">100%</button></div>
-      <div class="preview-content"><!-- 实时渲染输出 --></div>
+      <div class="pane-corner-tools"><button type="button" class="zoom-chip">100%</button></div>
+      <article class="preview-content">
+        <h1>API 网关接入指南</h1>
+        <p>使用 <code>SECRET_ID</code> 签发请求令牌：</p>
+        <ul><li>默认并发上限：200 req/s</li><li>响应格式：JSON / Text</li></ul>
+        <blockquote>提示：生产环境请开启 IP 白名单校验。</blockquote>
+      </article>
     </section>
   </main>
 </div>`,
-    css: `html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
+    css: `*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
 .split-app { display: grid; grid-template-rows: 52px minmax(0, 1fr); height: 100dvh; }
 .top-bar { display: flex; align-items: center; justify-content: space-between; gap: 12px; padding-inline: 16px; background: var(--sheet); border-bottom: 1px solid var(--line); }
 .mobile-tabs { display: none; }
@@ -144,6 +177,11 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
 .pane-left textarea { width: 100%; height: 100%; border: 0; outline: none; resize: none; background: transparent; color: var(--ink); font-family: var(--font-mono); font-size: 14px; line-height: 1.65; }
 .pane-right { background: var(--sheet); }
 .pane-corner-tools { position: sticky; top: 0; float: right; }
+.zoom-chip { padding: 3px 8px; border: 1px solid var(--line); border-radius: 6px; background: var(--canvas); color: var(--muted); font-size: 11px; font-family: var(--font-mono); }
+.preview-content { max-width: 52ch; font-size: 14px; line-height: 1.65; }
+.preview-content h1 { margin: 0 0 12px; font-size: 22px; }
+.preview-content code { padding: 2px 6px; border-radius: 4px; background: var(--canvas); font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+.preview-content blockquote { margin: 14px 0 0; padding: 10px 14px; border-left: 3px solid var(--accent); background: var(--canvas); color: var(--ink-2); font-size: 13px; }
 .btn-primary { min-height: 34px; padding: 0 14px; border: 0; border-radius: var(--radius-sm, 6px); background: var(--accent); color: var(--on-accent); font-weight: 500; cursor: pointer; }
 @media (max-width: 767px) {
   .mobile-tabs { display: flex; gap: 4px; }
@@ -163,44 +201,82 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
     fit: '客服工单/缺陷分诊、团队权限与密钥管理、多目录笔记与收件箱',
     html: `<div class="triage-app">
   <aside class="rail" aria-label="视图导航">
-    <a href="#" aria-current="page">全部</a>
-    <a href="#">待处理</a>
-    <a href="#">已完成</a>
+    <strong class="rail-brand">Inbox</strong>
+    <a href="#" aria-current="page">全部工单 <span>12</span></a>
+    <a href="#">待我处理 <span>4</span></a>
+    <a href="#">高优先级 <span>2</span></a>
+    <a href="#">已解决</a>
+    <a href="#">已归档</a>
   </aside>
   <section class="queue" aria-label="队列列表">
-    <header class="queue-head"><strong>队列</strong><span>12</span></header>
+    <header class="queue-head"><strong>待处理队列</strong><span>12 条</span></header>
     <ul class="queue-list" role="listbox">
-      <li><button type="button" role="option" aria-selected="true"><strong>条目标题</strong><span>2m</span></button></li>
-      <li><button type="button" role="option" aria-selected="false"><strong>第二条记录</strong><span>14m</span></button></li>
+      <li><button type="button" role="option" aria-selected="true"><div class="q-top"><span class="q-dot high"></span><strong>API 密钥白名单校验异常</strong><time>2m</time></div><p>华东节点请求返回 403，需核对签名时间窗…</p></button></li>
+      <li><button type="button" role="option" aria-selected="false"><div class="q-top"><span class="q-dot mid"></span><strong>隧道代理 Pro 并发扩容申请</strong><time>14m</time></div><p>企业用户申请临时提升并发上限至 200…</p></button></li>
+      <li><button type="button" role="option" aria-selected="false"><div class="q-top"><span class="q-dot"></span><strong>对公转账发票抬头变更</strong><time>1h</time></div><p>已上传最新营业执照扫描件，请协助审核…</p></button></li>
+      <li><button type="button" role="option" aria-selected="false"><div class="q-top"><span class="q-dot"></span><strong>Python SDK 异步连接池示例</strong><time>3h</time></div><p>咨询 aiohttp 在高并发下的超时参数建议…</p></button></li>
     </ul>
   </section>
   <main class="detail" aria-label="当前对象详情">
     <header class="detail-head">
-      <h1>条目标题</h1>
-      <button type="button" class="btn-primary">完成处理</button>
+      <div>
+        <div class="detail-meta"><span class="badge-prio">高优先 · #TK-2048</span><span>2 分钟前 · 企业版</span></div>
+        <h1>API 密钥白名单校验异常</h1>
+      </div>
+      <div class="detail-actions">
+        <button type="button" class="btn-ghost">指派</button>
+        <button type="button" class="btn-primary">完成处理</button>
+      </div>
     </header>
-    <div class="detail-body"><p>保留 ≥ 30% 留白与清晰字阶，不堆砌多余外框。</p></div>
+    <div class="detail-body">
+      <p>客户在华东集群启用动态白名单后，部分并发请求仍偶发返回 <code>403 Forbidden</code>。经日志核对，客户端本地时钟与服务端相差 42 秒，触发了签名时间窗保护。</p>
+      <div class="detail-box"><strong>建议处理方案</strong><p>引导客户端开启 NTP 时钟同步，或在控制台将时间容差调整至 ±120s。</p></div>
+      <div class="reply-box">
+        <textarea rows="3" placeholder="输入处理结论或内部备注…" aria-label="回复内容"></textarea>
+        <div class="reply-foot"><span>支持 Markdown · ⌘Enter 发送</span><button type="button" class="btn-primary">发送回复</button></div>
+      </div>
+    </div>
   </main>
 </div>`,
-    css: `html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
-.triage-app { display: grid; grid-template-columns: 180px 300px minmax(0, 1fr); height: 100dvh; }
+    css: `*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
+.triage-app { display: grid; grid-template-columns: 184px 316px minmax(0, 1fr); height: 100dvh; }
 .rail { display: flex; flex-direction: column; gap: 4px; padding: 16px 12px; background: var(--sheet-2); border-right: 1px solid var(--line); }
-.rail a { padding: 8px 12px; border-radius: var(--radius-sm, 6px); color: var(--ink-2); text-decoration: none; font-size: 14px; }
-.rail a[aria-current="page"] { background: var(--sheet); color: var(--ink); font-weight: 500; }
+.rail-brand { padding: 4px 12px 12px; font-size: 14px; }
+.rail a { display: flex; justify-content: space-between; align-items: center; padding: 8px 12px; border-radius: var(--radius-sm, 6px); color: var(--ink-2); text-decoration: none; font-size: 13px; }
+.rail a span { font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.rail a[aria-current="page"] { background: var(--sheet); color: var(--ink); font-weight: 600; }
 .queue { display: flex; flex-direction: column; min-height: 0; border-right: 1px solid var(--line); background: var(--canvas); }
 .queue-head { display: flex; justify-content: space-between; padding: 14px 16px; border-bottom: 1px solid var(--line); font-size: 13px; font-variant-numeric: tabular-nums; }
 .queue-list { list-style: none; margin: 0; padding: 0; overflow-y: auto; }
-.queue-list button { display: flex; justify-content: space-between; align-items: baseline; width: 100%; padding: 12px 16px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); text-align: left; cursor: pointer; font-size: 14px; }
-.queue-list button[aria-selected="true"] { background: var(--sheet); }
-.queue-list span { color: var(--muted); font-size: 12px; font-variant-numeric: tabular-nums; }
-.detail { min-width: 0; overflow-y: auto; padding: clamp(24px, 4vw, 48px); background: var(--sheet); }
-.detail-head { display: flex; align-items: center; justify-content: space-between; gap: 16px; margin-bottom: 24px; }
-.detail-head h1 { margin: 0; font-size: 24px; letter-spacing: -0.02em; }
-.detail-body { max-width: 58ch; line-height: 1.65; color: var(--ink-2); }
-.btn-primary { min-height: 36px; padding: 0 16px; border: 0; border-radius: var(--radius-sm, 6px); background: var(--accent); color: var(--on-accent); font-weight: 500; cursor: pointer; }
+.queue-list button { display: grid; gap: 4px; width: 100%; padding: 12px 16px; border: 0; border-bottom: 1px solid var(--line); background: transparent; color: var(--ink); text-align: left; cursor: pointer; font-size: 13px; }
+.queue-list button[aria-selected="true"] { background: var(--sheet); border-left: 3px solid var(--accent); padding-left: 13px; }
+.q-top { display: flex; align-items: center; gap: 6px; }
+.q-top strong { flex: 1; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.q-top time { color: var(--muted); font-size: 11px; font-variant-numeric: tabular-nums; }
+.q-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--muted); flex-shrink: 0; }
+.q-dot.high { background: #ef4444; }
+.q-dot.mid { background: #f59e0b; }
+.queue-list p { margin: 0; font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.detail { min-width: 0; overflow-y: auto; padding: clamp(24px, 4vw, 40px); background: var(--sheet); }
+.detail-head { display: flex; align-items: flex-start; justify-content: space-between; gap: 16px; padding-bottom: 18px; margin-bottom: 20px; border-bottom: 1px solid var(--line); }
+.detail-meta { display: flex; align-items: center; gap: 10px; margin-bottom: 6px; font-size: 12px; color: var(--muted); }
+.badge-prio { padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 12%, transparent); color: var(--accent); font-weight: 500; }
+.detail-head h1 { margin: 0; font-size: 22px; letter-spacing: -0.02em; }
+.detail-actions { display: flex; gap: 8px; flex-shrink: 0; }
+.detail-body { max-width: 60ch; display: grid; gap: 16px; line-height: 1.65; color: var(--ink-2); font-size: 14px; }
+.detail-body p { margin: 0; }
+.detail-body code { padding: 2px 5px; border-radius: 4px; background: var(--canvas); font-family: var(--font-mono); font-size: 12px; }
+.detail-box { padding: 12px 14px; border-radius: var(--radius-sm, 6px); background: var(--canvas); border: 1px solid var(--line); display: grid; gap: 4px; font-size: 13px; }
+.reply-box { border: 1px solid var(--line); border-radius: var(--radius-md, 8px); padding: 12px; display: grid; gap: 10px; background: var(--canvas); }
+.reply-box textarea { width: 100%; border: 0; outline: none; resize: none; background: transparent; color: var(--ink); font: inherit; font-size: 13px; }
+.reply-foot { display: flex; align-items: center; justify-content: space-between; font-size: 12px; color: var(--muted); }
+.btn-primary { min-height: 34px; padding: 0 14px; border: 0; border-radius: var(--radius-sm, 6px); background: var(--accent); color: var(--on-accent); font-size: 13px; font-weight: 500; cursor: pointer; }
+.btn-ghost { min-height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: var(--radius-sm, 6px); background: transparent; color: var(--ink); font-size: 13px; cursor: pointer; }
 @media (max-width: 767px) {
   .triage-app { grid-template-columns: minmax(0, 1fr); height: auto; min-height: 100dvh; }
   .rail { flex-direction: row; overflow-x: auto; border-right: 0; border-bottom: 1px solid var(--line); }
+  .rail-brand { display: none; }
   .queue { border-right: 0; }
   .queue-list button { min-height: 48px; }
   .detail { display: none; }
@@ -227,7 +303,8 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
   </section>
   <aside class="ledger-space" aria-label="预览留白区"></aside>
 </main>`,
-    css: `html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
+    css: `*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
 .top-bar { display: flex; align-items: center; justify-content: space-between; max-width: 1200px; margin-inline: auto; height: 64px; padding-inline: clamp(16px, 4vw, 40px); }
 .top-nav { display: flex; gap: 20px; font-size: 14px; }
 .ledger-wrap { display: grid; grid-template-columns: minmax(0, 6fr) minmax(0, 6fr); gap: 48px; max-width: 1200px; margin-inline: auto; padding: 32px clamp(16px, 4vw, 40px) 80px; }
@@ -252,7 +329,13 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
     fit: '空间白板、思维导图、节点工作流编排器、系统拓扑图编辑器',
     html: `<div class="canvas-app">
   <div class="infinite-surface" role="application" aria-label="空间画布">
-    <!-- 可拖拽/缩放画布层 -->
+    <svg class="edges" viewBox="0 0 1200 680" preserveAspectRatio="none" aria-hidden="true">
+      <path d="M 350 259 C 420 259, 425 199, 495 199" fill="none" stroke="var(--accent)" stroke-width="2.2" />
+      <path d="M 705 199 C 775 199, 780 299, 850 299" fill="none" stroke="var(--muted)" stroke-width="2" stroke-dasharray="5 4" />
+    </svg>
+    <div class="node" style="left:140px;top:220px;"><span class="n-tag">Trigger</span><strong>Webhook 接收请求</strong><p>POST /api/v2/dispatch</p></div>
+    <div class="node active" style="left:495px;top:160px;"><span class="n-tag">Router</span><strong>节点智能调度</strong><p>延迟 &lt; 18ms · 华东集群</p></div>
+    <div class="node" style="left:850px;top:260px;"><span class="n-tag">Output</span><strong>回调与日志归档</strong><p>状态 200 OK · 写入队列</p></div>
   </div>
   <div class="hud hud-tl"><strong>Canvas</strong></div>
   <div class="hud hud-tr"><button type="button" class="btn-primary">分享</button></div>
@@ -265,7 +348,12 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
 </div>`,
     css: `html, body { margin: 0; overflow: hidden; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
 .canvas-app { position: relative; width: 100%; height: 100dvh; overflow: hidden; }
-.infinite-surface { position: absolute; inset: 0; background-image: radial-gradient(rgb(0 0 0 / 0.08) 1px, transparent 1px); background-size: 20px 20px; }
+.infinite-surface { position: absolute; inset: 0; background-image: radial-gradient(var(--line) 1.2px, transparent 1.2px); background-size: 22px 22px; }
+.edges { position: absolute; inset: 0; width: 100%; height: 100%; pointer-events: none; }
+.node { position: absolute; width: 210px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-md, 10px); background: var(--sheet); box-shadow: 0 8px 24px -10px rgb(0 0 0 / 0.12); display: grid; gap: 4px; font-size: 13px; }
+.node.active { border-color: var(--accent); box-shadow: 0 0 0 2px color-mix(in srgb, var(--accent) 20%, transparent), 0 12px 28px -10px rgb(0 0 0 / 0.16); }
+.n-tag { font-size: 10px; font-family: var(--font-mono); color: var(--accent); text-transform: uppercase; letter-spacing: 0.04em; }
+.node p { margin: 0; font-size: 11px; color: var(--muted); font-family: var(--font-mono); }
 .hud { position: absolute; z-index: 10; display: flex; align-items: center; gap: 8px; padding: 6px 10px; background: var(--sheet); border-radius: var(--radius-md, 10px); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08), 0 8px 20px -6px rgb(0 0 0 / 0.12); }
 .hud-tl { top: 16px; left: 16px; }
 .hud-tr { top: 16px; right: 16px; }
@@ -288,28 +376,56 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
     html: `<main class="band-doc">
   <section class="band band-light">
     <div class="measure">
-      <h1>章节主标题。</h1>
-      <p>正文严格控制行宽 38em–44em，保持宽裕留白与阅读呼吸。</p>
+      <p class="band-meta">工程手记 · 2026-12</p>
+      <h1>为什么 16.6ms 帧预算决定交互是否跟手</h1>
+      <p>当指针按下、列表拖拽或弹窗展开时，浏览器只有 16.6ms（120Hz 下仅 8.3ms）完成输入采样、样式重算与合成提交。把行宽收敛在 38em–44em 之间，先用清晰段落建立阅读节奏，再进入深色交互图解。</p>
     </div>
   </section>
-  <section class="band band-dark">
+  <section class="band band-dark" aria-label="帧预算时间轴图解">
     <div class="band-stage">
-      <h2>深色交互舞台</h2>
-      <div class="stage-anchor"><!-- 产品特写或交互图解 --></div>
+      <div class="stage-head-row">
+        <h2>单帧管线分配（60Hz / 16.67ms）</h2>
+        <span class="stage-stat">合成器线程提交 · 0.9ms</span>
+      </div>
+      <div class="stage-anchor">
+        <svg viewBox="0 0 760 200" class="frame-svg" role="img" aria-label="渲染帧时间分配图">
+          <line x1="28" y1="36" x2="732" y2="36" stroke="currentColor" stroke-opacity="0.16"/>
+          <line x1="28" y1="164" x2="732" y2="164" stroke="currentColor" stroke-opacity="0.16"/>
+          <line x1="650" y1="24" x2="650" y2="176" stroke="#f59e0b" stroke-dasharray="4 4"/>
+          <text x="656" y="34" fill="#f59e0b" font-size="11" font-family="monospace">16.6ms 截止线</text>
+          <rect x="28" y="64" width="110" height="34" rx="4" fill="var(--accent)" fill-opacity="0.9"/>
+          <text x="40" y="85" fill="var(--on-accent)" font-size="12">Input · 1.8ms</text>
+          <rect x="144" y="64" width="168" height="34" rx="4" fill="currentColor" fill-opacity="0.16"/>
+          <text x="156" y="85" fill="currentColor" font-size="12">Script · 3.4ms</text>
+          <rect x="318" y="64" width="136" height="34" rx="4" fill="currentColor" fill-opacity="0.12"/>
+          <text x="330" y="85" fill="currentColor" font-size="12">Layout · 2.6ms</text>
+          <rect x="460" y="64" width="118" height="34" rx="4" fill="currentColor" fill-opacity="0.22"/>
+          <text x="472" y="85" fill="currentColor" font-size="12">Composite · 2.1ms</text>
+          <text x="28" y="136" fill="currentColor" fill-opacity="0.6" font-size="12" font-family="monospace">仅修改 transform 与 opacity 可跳过 Layout 与 Paint，把主线程占用压回 4ms 内。</text>
+        </svg>
+      </div>
     </div>
   </section>
   <footer class="band band-light">
-    <div class="measure"><p>页脚与结语。</p></div>
+    <div class="measure"><p class="band-foot">上一节：合成层与 GPU 纹理上传 · 下一节：prefers-reduced-motion 降级策略</p></div>
   </footer>
 </main>`,
-    css: `html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
-.band { width: 100%; padding-block: clamp(48px, 7vw, 96px); padding-inline: clamp(16px, 4vw, 40px); }
+    css: `*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
+.band { width: 100%; box-sizing: border-box; padding-block: clamp(44px, 6vw, 84px); padding-inline: clamp(16px, 4vw, 40px); }
 .band-light { background: var(--canvas); color: var(--ink); }
 .band-dark { background: var(--stage); color: var(--on-stage); }
 .measure { max-width: 44em; margin-inline: auto; line-height: 1.68; }
-.measure h1 { margin: 0 0 16px; font-size: clamp(30px, 4.5vw, 46px); line-height: 1.1; letter-spacing: -0.03em; }
-.band-stage { max-width: 1120px; margin-inline: auto; }
-.stage-anchor { margin-top: 24px; aspect-ratio: 16 / 9; border-radius: var(--radius-md, 8px); background: var(--stage-2); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1); }
+.band-meta { margin: 0 0 10px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.measure h1 { margin: 0 0 16px; font-size: clamp(28px, 4.2vw, 44px); line-height: 1.1; letter-spacing: -0.03em; }
+.measure p { margin: 0; color: var(--ink-2); }
+.band-stage { max-width: 960px; margin-inline: auto; }
+.stage-head-row { display: flex; justify-content: space-between; align-items: baseline; gap: 16px; flex-wrap: wrap; }
+.stage-head-row h2 { margin: 0; font-size: 18px; font-weight: 600; letter-spacing: -0.015em; }
+.stage-stat { font-size: 12px; opacity: 0.72; font-family: var(--font-mono); }
+.stage-anchor { margin-top: 20px; padding: 12px 16px; border-radius: var(--radius-md, 8px); background: var(--stage-2); box-shadow: 0 0 0 1px rgb(255 255 255 / 0.1); }
+.frame-svg { display: block; width: 100%; height: auto; }
+.band-foot { font-size: 13px; color: var(--muted); }
 @media (max-width: 767px) {
   .measure p { font-size: 16px; }
 }`,
@@ -339,7 +455,8 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
     </dl>
   </aside>
 </main>`,
-    css: `html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
+    css: `*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
 .service-head { background: var(--sheet); border-bottom: 1px solid var(--line); }
 .service-inner { display: flex; justify-content: space-between; align-items: center; max-width: 1080px; margin-inline: auto; height: 56px; padding-inline: clamp(16px, 4vw, 32px); }
 .task-grid { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: clamp(24px, 4vw, 48px); max-width: 1080px; margin-inline: auto; padding: 32px clamp(16px, 4vw, 32px) 64px; align-items: start; }
@@ -369,50 +486,71 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
     fit: 'API 网关监控、SaaS 轻量分析面板、队列与通道健康度驾驶舱',
     html: `<div class="cockpit-app">
   <header class="cockpit-top">
-    <div class="top-left"><strong>Console</strong><span class="status-dot">在线 · 10ms</span></div>
-    <nav class="top-nav" aria-label="视图"><a href="#" aria-current="page">概览</a><a href="#">接口</a><a href="#">密钥</a></nav>
-    <div class="range-tabs" role="tablist" aria-label="时间窗">
-      <button type="button" role="tab" aria-selected="true">24h</button>
-      <button type="button" role="tab" aria-selected="false">7d</button>
-      <button type="button" role="tab" aria-selected="false">30d</button>
+    <div class="top-left">
+      <strong>API 网关 · cn-east-1</strong>
+      <span class="status-dot"><i class="dot ok"></i>健康 · P95 184ms</span>
+    </div>
+    <div class="top-actions">
+      <div class="range-tabs" role="tablist" aria-label="时间窗">
+        <button type="button" role="tab" aria-selected="true">24h</button>
+        <button type="button" role="tab" aria-selected="false">7d</button>
+        <button type="button" role="tab" aria-selected="false">30d</button>
+      </div>
+      <button type="button" class="ghost-action">导出快照</button>
     </div>
   </header>
   <section class="metric-strip" aria-label="核心摘要指标">
-    <div class="metric-item"><span class="m-label">解析请求</span><strong class="m-val">106,399</strong><span class="m-delta">-17.0%</span></div>
-    <div class="metric-item"><span class="m-label">成功率</span><strong class="m-val">98.4%</strong><span class="m-delta">-0.3pp</span></div>
-    <div class="metric-item"><span class="m-label">P95 延迟</span><strong class="m-val">1.98s</strong><span class="m-delta">+13.0%</span></div>
-    <div class="metric-item"><span class="m-label">缓存命中</span><strong class="m-val">38.0%</strong><span class="m-delta">0.0pp</span></div>
+    <div class="metric-item"><span class="m-label">总请求</span><strong class="m-val">106,399</strong><span class="m-delta">-17.0%</span></div>
+    <div class="metric-item"><span class="m-label">可用率</span><strong class="m-val">99.42%</strong><span class="m-delta">+0.1pp</span></div>
+    <div class="metric-item"><span class="m-label">5xx 异常</span><strong class="m-val">64</strong><span class="m-delta">-12</span></div>
   </section>
   <main class="cockpit-grid">
     <section class="trend-stage" aria-label="主趋势舞台">
-      <header class="stage-head"><h2>请求趋势</h2><span>样本与实测口径</span></header>
-      <svg class="trend-svg" viewBox="0 0 640 240" preserveAspectRatio="none" aria-hidden="true">
-        <path d="M0,180 C120,140 220,60 360,90 C480,115 560,40 640,55" fill="none" stroke="var(--accent)" stroke-width="2" />
-      </svg>
+      <header class="stage-head"><h2>请求量分布（24h）</h2><span>15:00 峰值 6,420 req/h</span></header>
+      <div class="trend-card">
+        <svg class="trend-svg" viewBox="0 0 640 220" preserveAspectRatio="none" aria-hidden="true">
+          <defs>
+            <linearGradient id="cpArea" x1="0" y1="0" x2="0" y2="1">
+              <stop offset="0%" stop-color="currentColor" stop-opacity="0.14"/>
+              <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+            </linearGradient>
+          </defs>
+          <g class="cp-grid">
+            <line x1="0" y1="36" x2="640" y2="36"/><line x1="0" y1="90" x2="640" y2="90"/><line x1="0" y1="144" x2="640" y2="144"/><line x1="0" y1="196" x2="640" y2="196"/>
+          </g>
+          <path d="M8,184 L58,188 L112,186 L168,162 L224,112 L278,128 L334,84 L392,52 L446,44 L504,76 L562,118 L632,148 L632,196 L8,196 Z" fill="url(#cpArea)"/>
+          <path d="M8,184 L58,188 L112,186 L168,162 L224,112 L278,128 L334,84 L392,52 L446,44 L504,76 L562,118 L632,148" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round" />
+          <line x1="446" y1="24" x2="446" y2="196" stroke="currentColor" stroke-opacity="0.28" stroke-dasharray="3 3"/>
+          <circle cx="446" cy="44" r="4" fill="var(--sheet)" stroke="currentColor" stroke-width="2.2"/>
+        </svg>
+        <div class="trend-axis"><span>00:00</span><span>06:00</span><span>12:00</span><span>18:00</span><span>23:59</span></div>
+      </div>
     </section>
     <aside class="stream-col" aria-label="Top 5 与通道健康">
-      <header class="stage-head"><h2>通道分布</h2><button type="button" class="link-btn">全部</button></header>
+      <header class="stage-head"><h2>边缘节点 Top 5</h2><button type="button" class="link-btn">抽屉详情 →</button></header>
       <ul class="stream-list">
-        <li><span>抖音</span><span class="num">31.9k · 712ms</span></li>
-        <li><span>小红书</span><span class="num">18.1k · 1340ms</span></li>
-        <li><span>快手</span><span class="num">13.8k · 448ms</span></li>
+        <li><span class="ch-name"><i class="dot ok"></i>华东 · 上海</span><span class="num">31.9k · 30%</span></li>
+        <li><span class="ch-name"><i class="dot ok"></i>华南 · 广州</span><span class="num">18.1k · 17%</span></li>
+        <li><span class="ch-name"><i class="dot ok"></i>华北 · 北京</span><span class="num">13.8k · 13%</span></li>
+        <li><span class="ch-name"><i class="dot warn"></i>亚太 · 新加坡</span><span class="num">11.7k · 11%</span></li>
+        <li><span class="ch-name"><i class="dot ok"></i>美西 · 硅谷</span><span class="num">8.4k · 8%</span></li>
       </ul>
     </aside>
   </main>
 </div>`,
-    css: `html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
+    css: `*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
 .cockpit-app { max-width: 1200px; margin-inline: auto; padding: 0 clamp(16px, 4vw, 32px) 48px; }
 .cockpit-top { display: flex; align-items: center; justify-content: space-between; gap: 16px; min-height: 56px; border-bottom: 1px solid var(--line); }
-.top-left { display: flex; align-items: center; gap: 10px; flex-shrink: 0; }
-.status-dot { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
-.top-nav { display: flex; gap: 16px; font-size: 14px; }
-.top-nav a { color: var(--muted); text-decoration: none; }
-.top-nav a[aria-current="page"] { color: var(--ink); font-weight: 500; }
+.top-left { display: flex; align-items: center; gap: 12px; flex-shrink: 0; }
+.status-dot { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.top-actions { display: flex; align-items: center; gap: 12px; }
 .range-tabs { display: flex; gap: 4px; flex-shrink: 0; }
 .range-tabs button { height: 30px; padding: 0 10px; border: 0; border-radius: var(--radius-sm, 6px); background: transparent; color: var(--muted); cursor: pointer; font-size: 13px; }
-.range-tabs button[aria-selected="true"] { background: var(--sheet); color: var(--ink); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.08); }
-.metric-strip { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 16px; padding-block: 16px; border-bottom: 1px solid var(--line); }
-.metric-item { display: flex; align-items: baseline; gap: 8px; min-width: 0; }
+.range-tabs button[aria-selected="true"] { background: var(--sheet); color: var(--ink); box-shadow: 0 0 0 1px rgb(22 22 24 / 0.08); }
+.ghost-action { height: 30px; padding: 0 10px; border: 0; border-radius: var(--radius-sm, 6px); background: transparent; color: var(--ink-2); font-size: 12px; cursor: pointer; box-shadow: 0 0 0 1px rgb(22 22 24 / 0.08); }
+.metric-strip { display: flex; flex-wrap: wrap; gap: 12px 32px; padding-block: 14px; border-bottom: 1px solid var(--line); }
+.metric-item { display: inline-flex; align-items: baseline; gap: 8px; }
 .m-label { font-size: 12px; color: var(--muted); }
 .m-val { font-size: 18px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .m-delta { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
@@ -421,14 +559,20 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
 .stage-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 12px; }
 .stage-head h2 { margin: 0; font-size: 15px; font-weight: 600; }
 .stage-head span, .link-btn { font-size: 12px; color: var(--muted); border: 0; background: transparent; padding: 0; cursor: pointer; }
-.trend-svg { display: block; width: 100%; height: auto; background: var(--sheet); border-radius: var(--radius-md, 8px); box-shadow: 0 0 0 1px rgb(0 0 0 / 0.06); }
+.trend-card { padding: 16px 18px 12px; background: var(--sheet); border-radius: var(--radius-md, 8px); box-shadow: 0 0 0 1px rgb(22 22 24 / 0.06); color: var(--accent); }
+.trend-svg { display: block; width: 100%; height: 220px; }
+.cp-grid line { stroke: var(--line); stroke-width: 1; }
+.trend-axis { display: flex; justify-content: space-between; margin-top: 6px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
 .stream-list { list-style: none; margin: 0; padding: 0; border-top: 1px dashed var(--line); }
-.stream-list li { display: flex; justify-content: space-between; align-items: baseline; padding-block: 10px; border-bottom: 1px dashed var(--line); font-size: 14px; }
+.stream-list li { display: flex; justify-content: space-between; align-items: center; padding-block: 11px; border-bottom: 1px dashed var(--line); font-size: 13px; }
+.ch-name { display: inline-flex; align-items: center; gap: 8px; }
+.dot { width: 7px; height: 7px; border-radius: 50%; display: inline-block; }
+.dot.ok { background: #10b981; }
+.dot.warn { background: #f59e0b; }
 .stream-list .num { color: var(--muted); font-family: var(--font-mono); font-size: 12px; font-variant-numeric: tabular-nums; }
 @media (max-width: 767px) {
   .cockpit-top { flex-wrap: wrap; padding-block: 10px; }
-  .top-nav { order: 3; width: 100%; overflow-x: auto; padding-top: 4px; }
-  .metric-strip { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px 16px; }
+  .ghost-action { display: none; }
   .cockpit-grid { grid-template-columns: minmax(0, 1fr); gap: 24px; }
   .range-tabs button { min-height: 36px; }
 }`,
@@ -459,7 +603,8 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
     <footer class="release-foot"><a href="#">GPL v3</a> · <a href="#">GitHub</a> · <a href="#">Beta version</a></footer>
   </main>
 </div>`,
-    css: `html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
+    css: `*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
 .release-shell { min-height: 100dvh; display: flex; flex-direction: column; }
 .release-top { display: flex; align-items: center; justify-content: space-between; padding: 0 clamp(16px, 4vw, 32px); min-height: 52px; border-bottom: 1px solid var(--line); }
 .release-nav { display: flex; gap: 20px; font-size: 15px; font-weight: 500; }
@@ -537,7 +682,8 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
     <button type="button">发闲置</button><button type="button">消息</button><button type="button">回顶部</button>
   </aside>
 </div>`,
-    css: `html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
+    css: `*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
 .market-top { background: var(--accent); padding: 14px 16px; }
 .market-top-inner { max-width: 1296px; margin: auto; display: flex; align-items: center; gap: 16px; }
 .market-brand { font-size: 20px; color: var(--on-accent); flex-shrink: 0; }
@@ -619,7 +765,8 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
     </section>
   </main>
 </div>`,
-    css: `html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
+    css: `*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
 .detail-top { background: var(--accent); padding: 12px 16px; }
 .detail-top-inner { max-width: 1040px; margin: auto; display: flex; align-items: center; justify-content: space-between; gap: 16px; color: var(--on-accent); }
 .detail-top-inner input { flex: 1; max-width: 420px; height: 36px; border: 2px solid var(--ink); border-radius: 999px; padding: 0 14px; background: var(--sheet); }
@@ -691,7 +838,8 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
     <nav class="pager-foot" aria-label="分页"><button type="button" class="active">1</button><button type="button">2</button><button type="button">3</button><span>到第 1 页</span></nav>
   </main>
 </div>`,
-    css: `html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
+    css: `*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
 .search-top { background: var(--accent); padding: 14px 16px; }
 .search-top-inner { max-width: 1040px; margin: auto; display: flex; align-items: center; gap: 16px; color: var(--on-accent); }
 .search-top-inner input { flex: 1; max-width: 504px; height: 40px; border: 2px solid var(--ink); border-radius: 999px; padding: 0 18px; background: var(--sheet); }
@@ -751,7 +899,8 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
     </div>
   </main>
 </div>`,
-    css: `html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
+    css: `*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
 .profile-top { background: var(--accent); padding: 12px 16px; }
 .profile-top-inner { max-width: 1040px; margin: auto; display: flex; justify-content: space-between; align-items: center; color: var(--on-accent); }
 .profile-top-inner nav { display: flex; gap: 16px; font-size: 13px; }
@@ -798,9 +947,27 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
     <label class="billing-switch"><input type="checkbox" checked /><span>按年付（省 20%）</span></label>
   </header>
   <section class="tier-grid" aria-label="套餐对比">
-    <article class="tier-card"><h2>Free</h2><p class="tier-price">$0<span>/mo</span></p><p class="tier-desc">个人与轻量试用项目</p><a href="#" class="tier-btn">Get started</a></article>
-    <article class="tier-card featured"><h2>Pro</h2><p class="tier-price">$16<span>/mo</span></p><p class="tier-desc">成长团队与生产工作流</p><a href="#" class="tier-btn primary">Start trial</a></article>
-    <article class="tier-card"><h2>Enterprise</h2><p class="tier-price">Custom</p><p class="tier-desc">专属 SLA、SSO 与合规审计</p><a href="#" class="tier-btn">Contact sales</a></article>
+    <article class="tier-card">
+      <div class="tier-top"><h2>Starter</h2><span class="tier-badge">个人试用</span></div>
+      <p class="tier-price">¥0<span>/月</span></p>
+      <p class="tier-desc">个人开发与轻量 API 调试</p>
+      <a href="#" class="tier-btn">免费开始</a>
+      <ul class="tier-list"><li>✓ 每日 1,000 次调用</li><li>✓ 2 个并发通道</li><li>✓ 基础 7 天日志</li></ul>
+    </article>
+    <article class="tier-card featured">
+      <div class="tier-top"><h2>Pro 专业版</h2><span class="tier-badge hot">推荐</span></div>
+      <p class="tier-price">¥128<span>/月</span></p>
+      <p class="tier-desc">生产级业务与高频稳定采集</p>
+      <a href="#" class="tier-btn primary">立即开通</a>
+      <ul class="tier-list"><li>✓ 每日 100,000 次调用</li><li>✓ 50 个高并发通道</li><li>✓ 90 天审计与告警</li></ul>
+    </article>
+    <article class="tier-card">
+      <div class="tier-top"><h2>Enterprise</h2><span class="tier-badge">企业定制</span></div>
+      <p class="tier-price">定制</p>
+      <p class="tier-desc">专属 SLA、独享资源池与合规支持</p>
+      <a href="#" class="tier-btn">联系顾问</a>
+      <ul class="tier-list"><li>✓ 无限并发与独享池</li><li>✓ SAML SSO 与子账号</li><li>✓ 7×24 专属技术群</li></ul>
+    </article>
   </section>
   <section class="matrix-wrap" aria-label="功能对比矩阵">
     <table class="matrix-table">
@@ -813,7 +980,8 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
     </table>
   </section>
 </div>`,
-    css: `html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
+    css: `*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
 .pricing-shell { max-width: 1120px; margin: 0 auto; padding: clamp(24px, 5vw, 48px) 16px; display: grid; gap: 28px; }
 .pricing-head { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: 16px; }
 .pricing-head h1 { margin: 0 0 6px; font-size: clamp(28px, 4vw, 40px); letter-spacing: -0.02em; }
@@ -823,6 +991,10 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
 .tier-card { padding: 24px; display: grid; gap: 12px; align-content: start; border-right: 1px solid var(--line); }
 .tier-card:last-child { border-right: 0; }
 .tier-card.featured { background: var(--canvas); }
+.tier-top { display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.tier-badge { padding: 2px 8px; border-radius: 999px; border: 1px solid var(--line); font-size: 11px; color: var(--muted); }
+.tier-badge.hot { background: var(--accent); color: var(--on-accent); border-color: transparent; }
+.tier-list { list-style: none; margin: 4px 0 0; padding: 12px 0 0; border-top: 1px solid var(--line); display: grid; gap: 8px; font-size: 13px; color: var(--ink-2); }
 .tier-card h2 { margin: 0; font-size: 16px; font-weight: 600; }
 .tier-price { margin: 0; font-size: 32px; font-weight: 600; font-variant-numeric: tabular-nums; }
 .tier-price span { font-size: 14px; font-weight: 400; color: var(--muted); margin-left: 2px; }
@@ -849,55 +1021,562 @@ export const LAYOUT_PRESETS: LayoutPreset[] = [
     fit: '开发者文档、API 参考手册、SaaS 帮助中心与知识库',
     html: `<div class="docs-shell">
   <header class="docs-top">
-    <div class="docs-brand"><strong>Docs</strong><span>API v2</span></div>
-    <div class="docs-actions"><button type="button" class="search-trigger">Search docs… <kbd>⌘K</kbd></button><button type="button" class="theme-btn" aria-label="切换主题">◐</button></div>
+    <div class="docs-brand"><strong>Docs</strong><span>API v2.4</span></div>
+    <div class="docs-actions"><button type="button" class="search-trigger">搜索文档、接口或错误码… <kbd>⌘K</kbd></button><button type="button" class="theme-btn" aria-label="切换主题">◐</button></div>
   </header>
   <div class="docs-grid">
     <aside class="docs-nav" aria-label="文档目录">
-      <p class="nav-group">Getting Started</p>
+      <p class="nav-group">快速入门</p>
       <a href="#" aria-current="page">Quickstart</a>
-      <a href="#">Authentication</a>
-      <a href="#">SDK &amp; CLI</a>
+      <a href="#">密钥鉴权</a>
+      <a href="#">SDK 与 CLI</a>
+      <p class="nav-group" style="margin-top:12px;">API 参考</p>
+      <a href="#">获取代理列表</a>
+      <a href="#">IP 白名单管理</a>
+      <a href="#">错误码表</a>
     </aside>
     <article class="docs-article">
-      <p class="docs-crumb">Getting Started / Quickstart</p>
+      <p class="docs-crumb">快速入门 / Quickstart</p>
       <h1>Quickstart</h1>
-      <p class="docs-lead">Install the SDK and issue your first authenticated request in under two minutes.</p>
-      <pre class="docs-code"><code>npm install @acme/sdk
-npx acme init --project demo</code></pre>
-      <div class="docs-pager"><a href="#">← Overview</a><a href="#">Authentication →</a></div>
+      <p class="docs-lead">安装官方 SDK 并配置密钥令牌，两分钟内发起你的第一次高并发代理请求。</p>
+      <div class="docs-callout"><strong>开发提示</strong><span>建议在服务端环境变量中注入 <code>SECRET_ID</code> 与 <code>SECRET_KEY</code>，避免明文写入客户端代码。</span></div>
+      <div class="docs-code-card">
+        <div class="code-tabs"><span class="active">Python</span><span>cURL</span><span>Node.js</span><button type="button">复制</button></div>
+        <pre class="docs-code"><code>import requests
+
+resp = requests.get(
+    "https://dps.kdlapi.com/api/getdps/",
+    params={"secret_id": "o9097...", "num": 5, "format": "json"}
+)
+print(resp.json())</code></pre>
+      </div>
+      <table class="docs-table">
+        <thead><tr><th>参数名</th><th>类型</th><th>说明</th></tr></thead>
+        <tbody>
+          <tr><td><code>secret_id</code></td><td>string</td><td>订单唯一密钥标识（必填）</td></tr>
+          <tr><td><code>num</code></td><td>integer</td><td>单次提取 IP 数量（1–200）</td></tr>
+        </tbody>
+      </table>
+      <div class="docs-pager"><a href="#">← 产品概览</a><a href="#">密钥鉴权 →</a></div>
     </article>
     <aside class="docs-toc" aria-label="本页目录">
-      <p class="toc-title">On this page</p>
-      <a href="#" class="active">Installation</a>
-      <a href="#">First request</a>
-      <a href="#">Next steps</a>
+      <p class="toc-title">本页目录</p>
+      <a href="#" class="active">安装与配置</a>
+      <a href="#">发起请求</a>
+      <a href="#">请求参数表</a>
+      <a href="#">下一步</a>
     </aside>
   </div>
 </div>`,
-    css: `html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
-.docs-top { position: sticky; top: 0; z-index: 10; height: 56px; padding: 0 20px; display: flex; align-items: center; justify-content: space-between; background: var(--canvas); border-bottom: 1px solid var(--line); }
+    css: `*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
+.docs-top { position: sticky; top: 0; z-index: 10; height: 56px; padding: 0 24px; display: flex; align-items: center; justify-content: space-between; background: var(--canvas); border-bottom: 1px solid var(--line); }
 .docs-brand { display: flex; align-items: baseline; gap: 8px; font-size: 15px; }
-.docs-brand span { font-size: 12px; color: var(--muted); }
+.docs-brand span { padding: 1px 7px; border-radius: 999px; background: var(--sheet); border: 1px solid var(--line); font-size: 11px; color: var(--muted); }
 .docs-actions { display: flex; align-items: center; gap: 10px; }
 .search-trigger { display: inline-flex; align-items: center; gap: 16px; height: 34px; padding: 0 12px; border: 1px solid var(--line); border-radius: 8px; background: var(--sheet); color: var(--muted); font-size: 13px; cursor: pointer; }
 .search-trigger kbd { font-family: var(--font-mono); font-size: 11px; }
 .theme-btn { width: 34px; height: 34px; border: 1px solid var(--line); border-radius: 8px; background: transparent; color: var(--ink); cursor: pointer; }
-.docs-grid { max-width: 1360px; margin: 0 auto; display: grid; grid-template-columns: 240px minmax(0, 1fr) 220px; gap: 32px; padding: 24px 20px 64px; align-items: start; }
-.docs-nav, .docs-toc { position: sticky; top: 76px; display: grid; gap: 6px; font-size: 13px; }
+.docs-grid { max-width: 1360px; margin: 0 auto; display: grid; grid-template-columns: 220px minmax(0, 1fr) 200px; gap: 32px; padding: 24px 24px 48px; align-items: start; }
+.docs-nav, .docs-toc { position: sticky; top: 76px; display: grid; gap: 4px; font-size: 13px; }
 .nav-group, .toc-title { margin: 0 0 6px; font-size: 12px; font-weight: 600; color: var(--ink); }
 .docs-nav a, .docs-toc a { padding: 5px 10px; border-left: 2px solid transparent; color: var(--muted); text-decoration: none; }
 .docs-nav a[aria-current="page"], .docs-toc a.active { color: var(--accent); border-left-color: var(--accent); font-weight: 500; }
 .docs-article { min-width: 0; max-width: 720px; }
 .docs-crumb { margin: 0 0 8px; font-size: 12px; color: var(--muted); }
-.docs-article h1 { margin: 0 0 10px; font-size: 32px; letter-spacing: -0.02em; }
-.docs-lead { margin: 0 0 20px; font-size: 16px; line-height: 1.6; color: var(--muted); }
-.docs-code { margin: 0 0 28px; padding: 14px 16px; border-radius: 10px; background: var(--sheet); border: 1px solid var(--line); overflow-x: auto; font-family: var(--font-mono); font-size: 13px; line-height: 1.6; }
-.docs-pager { display: flex; justify-content: space-between; padding-top: 20px; border-top: 1px solid var(--line); font-size: 14px; }
+.docs-article h1 { margin: 0 0 10px; font-size: 30px; letter-spacing: -0.02em; }
+.docs-lead { margin: 0 0 18px; font-size: 15px; line-height: 1.6; color: var(--muted); }
+.docs-callout { margin: 0 0 20px; padding: 12px 14px; border-left: 3px solid var(--accent); border-radius: 0 8px 8px 0; background: color-mix(in srgb, var(--accent) 8%, var(--sheet)); display: grid; gap: 4px; font-size: 13px; }
+.docs-callout code { font-family: var(--font-mono); font-size: 12px; }
+.docs-code-card { margin: 0 0 22px; border: 1px solid var(--line); border-radius: 10px; overflow: hidden; background: var(--sheet); }
+.code-tabs { display: flex; align-items: center; gap: 14px; padding: 8px 14px; border-bottom: 1px solid var(--line); background: var(--canvas); font-size: 12px; color: var(--muted); }
+.code-tabs span.active { color: var(--accent); font-weight: 600; }
+.code-tabs button { margin-left: auto; border: 1px solid var(--line); border-radius: 4px; background: var(--sheet); color: var(--ink); font-size: 11px; padding: 2px 8px; cursor: pointer; }
+.docs-code { margin: 0; padding: 14px 16px; overflow-x: auto; font-family: var(--font-mono); font-size: 12.5px; line-height: 1.6; }
+.docs-table { width: 100%; border-collapse: collapse; margin-bottom: 24px; font-size: 13px; }
+.docs-table th, .docs-table td { padding: 9px 10px; border-bottom: 1px solid var(--line); text-align: left; }
+.docs-table th { color: var(--muted); font-weight: 500; }
+.docs-table code { font-family: var(--font-mono); font-size: 12px; color: var(--accent); }
+.docs-pager { display: flex; justify-content: space-between; padding-top: 18px; border-top: 1px solid var(--line); font-size: 13px; }
 .docs-pager a { color: var(--accent); text-decoration: none; }
 @media (max-width: 767px) {
   .docs-grid { grid-template-columns: minmax(0, 1fr); padding: 18px 16px 48px; }
   .docs-nav, .docs-toc { display: none; }
+}`,
+  },
+  {
+    id: 'product--cloud-console-workspace',
+    shortName: '云控制台',
+    shortEn: 'Cloud Console',
+    name: '云服务控制台工作区',
+    docPath: '/md/layouts/product--cloud-console-workspace.md',
+    fit: '多产品线云控制台、API 代理与节点会员中心、密钥/Agent 权限后台',
+    html: `<div class="console-shell">
+  <header class="console-top">
+    <div class="console-top-l">
+      <strong class="console-logo"><span class="logo-dot"></span>Cloud Console</strong>
+      <nav class="console-domains" aria-label="全局产品域">
+        <a href="#" aria-current="page">实例与配额</a>
+        <a href="#">隧道代理</a>
+        <a href="#">Agent 授权</a>
+        <a href="#">用量账单</a>
+      </nav>
+    </div>
+    <div class="console-top-r">
+      <a href="#">接入文档</a>
+      <a href="#">工单</a>
+      <span class="user-id">dev@acme.io</span>
+    </div>
+  </header>
+  <div class="console-body">
+    <aside class="console-side" aria-label="模块导航">
+      <p class="side-title">资源与账务</p>
+      <a href="#" aria-current="page">额度与实例</a>
+      <a href="#">密钥与白名单</a>
+      <a href="#">Agent 凭证</a>
+      <a href="#">调用明细</a>
+      <a href="#">订单与发票</a>
+    </aside>
+    <main class="console-main">
+      <div class="console-grid">
+        <section class="console-primary">
+          <div class="uc-summary">
+            <div class="uc-sum-item">
+              <span>可用余额</span>
+              <div class="uc-sum-val"><strong>¥ 1,280.00</strong><button type="button" class="btn-mini">充值</button></div>
+            </div>
+            <div class="uc-sum-item"><span>运行实例</span><strong>4</strong></div>
+            <div class="uc-sum-item"><span>今日调用</span><strong>42,180</strong></div>
+          </div>
+
+          <section class="uc-section">
+            <div class="uc-sec-head">
+              <h2>今日调用趋势（24h）</h2>
+              <span class="chart-legend">成功率 99.4% · 峰值 4,820/h</span>
+            </div>
+            <div class="uc-chart-box">
+              <svg viewBox="0 0 640 132" class="uc-chart" role="img" aria-label="24小时调用趋势图">
+                <defs>
+                  <linearGradient id="ucArea" x1="0" y1="0" x2="0" y2="1">
+                    <stop offset="0%" stop-color="currentColor" stop-opacity="0.14"/>
+                    <stop offset="100%" stop-color="currentColor" stop-opacity="0"/>
+                  </linearGradient>
+                </defs>
+                <g class="grid-lines">
+                  <line x1="0" y1="20" x2="640" y2="20"/>
+                  <line x1="0" y1="54" x2="640" y2="54"/>
+                  <line x1="0" y1="88" x2="640" y2="88"/>
+                  <line x1="0" y1="118" x2="640" y2="118"/>
+                </g>
+                <path d="M 10 106 L 65 110 L 120 104 L 175 82 L 230 56 L 285 62 L 340 46 L 395 32 L 450 28 L 505 48 L 560 68 L 628 84 L 628 118 L 10 118 Z" fill="url(#ucArea)"/>
+                <path d="M 10 106 L 65 110 L 120 104 L 175 82 L 230 56 L 285 62 L 340 46 L 395 32 L 450 28 L 505 48 L 560 68 L 628 84" fill="none" stroke="currentColor" stroke-width="2" stroke-linejoin="round"/>
+                <line x1="450" y1="14" x2="450" y2="118" stroke="currentColor" stroke-opacity="0.3" stroke-dasharray="3 3"/>
+                <circle cx="450" cy="28" r="3.5" fill="var(--sheet)" stroke="currentColor" stroke-width="2.2"/>
+              </svg>
+              <div class="chart-x"><span>00:00</span><span>06:00</span><span>12:00</span><span>16:00</span><span>23:00</span></div>
+            </div>
+          </section>
+
+          <section class="uc-section">
+            <div class="uc-sec-head"><h2>我的实例</h2><a href="#">新建实例</a></div>
+            <div class="uc-table-wrap">
+              <table class="uc-table">
+                <thead><tr><th>实例名称</th><th>鉴权密钥</th><th>状态</th><th>到期时间</th><th>操作</th></tr></thead>
+                <tbody>
+                  <tr><td>隧道代理 Pro</td><td><code>tps_9097...526</code></td><td><span class="st-dot ok">运行中</span></td><td>2027-01-12</td><td><a href="#">管理</a></td></tr>
+                  <tr><td>私密代理专业版</td><td><code>dps_8842...109</code></td><td><span class="st-dot warn">即将到期</span></td><td>明天到期</td><td><a href="#">续费</a></td></tr>
+                  <tr><td>Agent 凭证授权</td><td><code>agt_3c18...a4f</code></td><td><span class="st-dot">已启用</span></td><td>长期有效</td><td><a href="#">配置</a></td></tr>
+                </tbody>
+              </table>
+            </div>
+          </section>
+        </section>
+        <aside class="console-aside" aria-label="安全与公告">
+          <div class="aside-sec">
+            <div class="uc-sec-head"><h2>安全与白名单</h2><span class="aside-meta">个人实名</span></div>
+            <p class="uc-alert">建议开启 IP 白名单与密钥轮换，避免未授权流量消耗。</p>
+            <div class="uc-kv"><span>API 白名单</span><strong>12 / 50 IP</strong></div>
+            <div class="uc-kv"><span>上次密钥轮换</span><strong>14 天前</strong></div>
+          </div>
+          <div class="aside-sec">
+            <div class="uc-sec-head"><h2>快速接入</h2><a href="#">全部文档</a></div>
+            <div class="support-links">
+              <a href="#">API 鉴权快速接入 →</a>
+              <a href="#">CLI 与 Agent 授权 →</a>
+              <a href="#">对公转账与发票 →</a>
+            </div>
+          </div>
+          <div class="aside-sec">
+            <div class="uc-sec-head"><h2>变更公告</h2><a href="#">历史</a></div>
+            <ul class="uc-notice">
+              <li><span>华东节点集群维护窗口公告</span><time>12-12</time></li>
+              <li><span>CLI 与 Agent 授权已上线</span><time>12-08</time></li>
+              <li><span>隧道代理 Pro 支持按量扩容</span><time>11-29</time></li>
+            </ul>
+          </div>
+        </aside>
+      </div>
+    </main>
+  </div>
+</div>`,
+    css: `*, *::before, *::after { box-sizing: border-box; }
+html, body { margin: 0; overflow-x: clip; background: var(--canvas); color: var(--ink); font-family: var(--font-body); }
+.console-shell { min-height: 100dvh; display: flex; flex-direction: column; }
+.console-top { height: 50px; padding: 0 20px; background: var(--stage); color: var(--on-stage); display: flex; align-items: center; justify-content: space-between; gap: 16px; }
+.console-top-l, .console-top-r { display: flex; align-items: center; gap: 18px; }
+.console-logo { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; white-space: nowrap; }
+.logo-dot { width: 7px; height: 7px; border-radius: 50%; background: var(--accent); }
+.console-domains { display: flex; gap: 16px; }
+.console-top a { color: inherit; opacity: 0.72; text-decoration: none; font-size: 13px; white-space: nowrap; }
+.console-top a[aria-current="page"], .console-top a:hover { opacity: 1; font-weight: 500; }
+.user-id { font-size: 12px; opacity: 0.78; font-family: var(--font-mono); white-space: nowrap; }
+.console-body { flex: 1; display: grid; grid-template-columns: 188px minmax(0, 1fr); }
+.console-side { background: var(--sheet); border-right: 1px solid var(--line); padding: 16px 0; display: flex; flex-direction: column; }
+.side-title { margin: 0 0 8px; padding: 0 20px; font-size: 12px; color: var(--muted); font-weight: 500; }
+.console-side a { height: 38px; padding: 0 20px; display: flex; align-items: center; font-size: 13px; color: var(--ink-2); text-decoration: none; }
+.console-side a[aria-current="page"] { color: var(--accent); background: color-mix(in srgb, var(--accent) 8%, transparent); font-weight: 500; border-right: 2px solid var(--accent); }
+.console-main { padding: 20px 24px; min-width: 0; }
+.console-grid { display: grid; grid-template-columns: minmax(0, 1fr) 280px; gap: 28px; align-items: start; }
+.console-primary, .console-aside { display: flex; flex-direction: column; gap: 24px; min-width: 0; }
+.uc-summary { display: flex; flex-wrap: wrap; align-items: center; gap: 16px 36px; padding-bottom: 16px; border-bottom: 1px solid var(--line); }
+.uc-sum-item { display: flex; flex-direction: column; gap: 4px; }
+.uc-sum-item span { font-size: 12px; color: var(--muted); }
+.uc-sum-item strong { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.uc-sum-val { display: flex; align-items: center; gap: 10px; }
+.btn-mini { padding: 3px 10px; border: 0; border-radius: var(--radius-sm, 4px); background: var(--accent); color: var(--on-accent); font-size: 12px; cursor: pointer; }
+.uc-sec-head { display: flex; align-items: baseline; justify-content: space-between; margin-bottom: 10px; gap: 8px; }
+.uc-sec-head h2 { margin: 0; font-size: 14px; font-weight: 600; }
+.uc-sec-head a { font-size: 12px; color: var(--accent); text-decoration: none; }
+.chart-legend, .aside-meta { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.uc-chart-box { padding: 14px 16px 10px; background: var(--sheet); border-radius: var(--radius-sm, 6px); color: var(--accent); }
+.uc-chart { width: 100%; height: 124px; display: block; }
+.grid-lines line { stroke: var(--line); stroke-width: 1; }
+.chart-x { display: flex; justify-content: space-between; margin-top: 4px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.uc-table-wrap { overflow-x: auto; background: var(--sheet); border-radius: var(--radius-sm, 6px); }
+.uc-table { width: 100%; border-collapse: collapse; font-size: 13px; }
+.uc-table th, .uc-table td { padding: 10px 12px; border-bottom: 1px solid var(--line); text-align: left; white-space: nowrap; }
+.uc-table tr:last-child td { border-bottom: 0; }
+.uc-table th { color: var(--muted); font-weight: 500; font-size: 12px; }
+.uc-table code { font-family: var(--font-mono); font-size: 12px; color: var(--ink-2); }
+.uc-table td a { color: var(--accent); text-decoration: none; }
+.st-dot { display: inline-flex; align-items: center; gap: 6px; font-size: 12px; color: var(--ink-2); }
+.st-dot::before { content: ""; width: 6px; height: 6px; border-radius: 50%; background: var(--muted); }
+.st-dot.ok { color: #059669; }
+.st-dot.ok::before { background: #10b981; }
+.st-dot.warn { color: #d97706; }
+.st-dot.warn::before { background: #f59e0b; }
+.aside-sec { padding-bottom: 18px; border-bottom: 1px solid var(--line); }
+.aside-sec:last-child { border-bottom: 0; }
+.uc-alert { margin: 0 0 12px; padding: 8px 10px; border-radius: 0; border-left: 2px solid #ef4444; background: color-mix(in srgb, #ef4444 8%, var(--sheet)); font-size: 12px; line-height: 1.5; color: var(--ink-2); }
+.uc-kv { display: flex; justify-content: space-between; align-items: center; font-size: 12px; color: var(--muted); padding: 4px 0; }
+.uc-kv strong { color: var(--ink); font-variant-numeric: tabular-nums; }
+.support-links { display: grid; gap: 6px; }
+.support-links a { padding: 6px 0; color: var(--ink-2); font-size: 12px; text-decoration: none; border-bottom: 1px dashed var(--line); }
+.support-links a:last-child { border-bottom: 0; }
+.uc-notice { margin: 0; padding: 0; list-style: none; display: grid; gap: 8px; font-size: 12px; color: var(--muted); }
+.uc-notice li { display: flex; justify-content: space-between; gap: 8px; }
+.uc-notice span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; color: var(--ink-2); }
+.uc-notice time { flex-shrink: 0; font-variant-numeric: tabular-nums; }
+@media (max-width: 767px) {
+  .console-domains, .user-id { display: none; }
+  .console-body { grid-template-columns: minmax(0, 1fr); }
+  .console-side { flex-direction: row; overflow-x: auto; padding: 8px 12px; border-right: 0; border-bottom: 1px solid var(--line); }
+  .side-title { display: none; }
+  .console-side a { height: 36px; padding: 0 12px; flex-shrink: 0; border-right: 0; }
+  .console-main { padding: 16px; }
+  .console-grid { grid-template-columns: minmax(0, 1fr); }
+}`,
+  },
+  {
+    id: 'product--agent-task-workspace',
+    shortName: '智能体工作台',
+    shortEn: 'Agent Workspace',
+    name: '智能体任务工作台',
+    docPath: '/md/layouts/product--agent-task-workspace.md',
+    fit: 'AI 办公智能体工作台、多轮对话 + Artifact 实时预览、带扩展市场与知识库的 Copilot 应用',
+    html: `<div class="agent-shell">
+  <aside class="agent-rail" aria-label="任务导航">
+    <div class="rail-head">
+      <strong class="rail-brand"><span class="brand-mark"></span>AgentDesk</strong>
+      <button type="button" class="icon-btn" aria-label="折叠侧栏">◧</button>
+    </div>
+    <nav class="rail-nav">
+      <a href="#" class="rail-item active">新建任务</a>
+      <a href="#" class="rail-item">知识库</a>
+      <a href="#" class="rail-item">技能 · 连接器</a>
+    </nav>
+    <div class="rail-recent">
+      <p class="rail-label">最近任务</p>
+      <a href="#" class="thread-link active"><span>Q4 营收复盘与图表生成</span><time>Oct 23</time></a>
+      <a href="#" class="thread-link"><span>接口异常日志自动分诊</span><time>Oct 22</time></a>
+      <a href="#" class="thread-link"><span>产品发布页多端适配</span><time>Oct 21</time></a>
+    </div>
+    <footer class="rail-foot">
+      <span class="acct-name">dev@workspace.ai</span>
+      <span class="acct-badge">Pro</span>
+    </footer>
+  </aside>
+
+  <main class="agent-stage">
+    <header class="stage-bar">
+      <div class="stage-title">
+        <h2>Q4 营收复盘与图表生成</h2>
+        <span class="mode-pill">Work</span>
+      </div>
+      <div class="stage-actions">
+        <button type="button" class="btn-ghost">检索对话</button>
+        <button type="button" class="btn-ghost">预览面板</button>
+      </div>
+    </header>
+
+    <div class="stage-stream">
+      <div class="msg-user">整理华东与华南区 Q4 订单数据，输出结构化结论并生成可交互看板预览。</div>
+      <article class="msg-ai">
+        <details class="think-box">
+          <summary>已完成推理与数据核验（3.2s）</summary>
+          <p>已校验 12,480 条订单记录，剔除测试单 42 笔并按周聚合环比增速。</p>
+        </details>
+        <div class="ai-body">
+          <p>已完成 Q4 区域营收核对，核心结论如下：</p>
+          <ul>
+            <li><strong>华东区</strong>：环比增长 18.4%，高客单企业版续费贡献主要增量；</li>
+            <li><strong>华南区</strong>：环比增长 11.2%，渠道自助开通转化率提升至 24.6%。</li>
+          </ul>
+        </div>
+        <div class="ai-meta"><span>0.45 credits</span><span>·</span><span>Fast Model</span></div>
+      </article>
+    </div>
+
+    <form class="dock-composer">
+      <textarea rows="2" placeholder="继续追问，输入 @ 引用文件，或 / 调用技能..." aria-label="任务输入"></textarea>
+      <div class="composer-bar">
+        <div class="composer-left">
+          <button type="button" class="btn-mini">+ 上下文</button>
+          <button type="button" class="btn-mini">技能</button>
+        </div>
+        <div class="composer-right">
+          <span class="model-tag">Fast 0.15x</span>
+          <button type="submit" class="send-circle" aria-label="发送">↑</button>
+        </div>
+      </div>
+    </form>
+  </main>
+
+  <aside class="artifact-drawer" aria-label="产物预览抽屉">
+    <header class="drawer-bar">
+      <span class="drawer-url">preview://q4-revenue-board</span>
+      <button type="button" class="btn-mini">刷新</button>
+    </header>
+    <div class="drawer-card">
+      <span class="drawer-kicker">LIVE ARTIFACT</span>
+      <h3>Q4 区域营收对比看板</h3>
+      <div class="drawer-metrics">
+        <div><span>华东区</span><strong>+18.4%</strong></div>
+        <div><span>华南区</span><strong>+11.2%</strong></div>
+      </div>
+    </div>
+  </aside>
+</div>`,
+    css: `.agent-shell { min-height: 100%; display: grid; grid-template-columns: 260px minmax(0, 1fr) 300px; background: var(--canvas); color: var(--ink); }
+.agent-rail { background: var(--sheet); border-right: 1px solid var(--line); display: flex; flex-direction: column; padding: 12px; gap: 12px; }
+.rail-head { display: flex; align-items: center; justify-content: space-between; gap: 8px; padding: 4px; }
+.rail-brand { display: inline-flex; align-items: center; gap: 8px; font-size: 14px; font-weight: 600; }
+.brand-mark { width: 10px; height: 10px; border-radius: 999px; background: var(--accent); }
+.icon-btn { width: 30px; height: 30px; border: 1px solid var(--line); border-radius: var(--radius-sm, 6px); background: transparent; color: var(--muted); cursor: pointer; }
+.rail-nav { display: grid; gap: 4px; }
+.rail-item { padding: 8px 10px; border-radius: var(--radius-sm, 6px); font-size: 13px; font-weight: 500; color: var(--ink-2); text-decoration: none; }
+.rail-item.active { background: color-mix(in srgb, var(--ink) 6%, transparent); color: var(--ink); }
+.rail-recent { flex: 1; display: grid; align-content: start; gap: 4px; padding-top: 8px; border-top: 1px solid var(--line); }
+.rail-label { margin: 0 0 4px; padding: 0 8px; font-size: 11px; color: var(--muted); }
+.thread-link { display: flex; justify-content: space-between; align-items: center; gap: 8px; padding: 7px 8px; border-radius: var(--radius-sm, 6px); font-size: 13px; color: var(--ink-2); text-decoration: none; }
+.thread-link span { overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.thread-link time { font-size: 11px; color: var(--muted); flex-shrink: 0; font-variant-numeric: tabular-nums; }
+.thread-link.active { background: color-mix(in srgb, var(--ink) 5%, transparent); color: var(--ink); font-weight: 500; }
+.rail-foot { display: flex; align-items: center; justify-content: space-between; padding-top: 10px; border-top: 1px solid var(--line); font-size: 12px; }
+.acct-name { color: var(--ink-2); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.acct-badge { padding: 2px 8px; border-radius: 999px; background: color-mix(in srgb, var(--accent) 16%, transparent); color: var(--accent); font-size: 11px; font-weight: 600; }
+.agent-stage { display: flex; flex-direction: column; min-width: 0; }
+.stage-bar { height: 48px; padding: 0 20px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 12px; }
+.stage-title { display: flex; align-items: center; gap: 10px; min-width: 0; }
+.stage-title h2 { margin: 0; font-size: 14px; font-weight: 600; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.mode-pill { padding: 2px 10px; border-radius: 999px; border: 1px solid var(--line); font-size: 11px; color: var(--muted); }
+.stage-actions { display: flex; gap: 8px; }
+.btn-ghost, .btn-mini { padding: 5px 10px; border: 1px solid var(--line); border-radius: 999px; background: transparent; color: var(--ink-2); font-size: 12px; cursor: pointer; }
+.stage-stream { flex: 1; padding: 20px 24px; display: grid; align-content: start; gap: 18px; max-width: 44em; width: 100%; margin: 0 auto; }
+.msg-user { justify-self: end; max-width: 82%; padding: 10px 14px; border-radius: var(--radius-md, 12px); background: var(--sheet); border: 1px solid var(--line); font-size: 14px; line-height: 1.5; }
+.msg-ai { display: grid; gap: 10px; font-size: 14px; line-height: 1.6; }
+.think-box { font-size: 12px; color: var(--muted); }
+.think-box summary { cursor: pointer; font-weight: 500; }
+.think-box p { margin: 6px 0 0; padding-left: 10px; border-left: 2px solid var(--line); }
+.ai-body p { margin: 0 0 8px; }
+.ai-body ul { margin: 0; padding-left: 18px; display: grid; gap: 4px; }
+.ai-meta { display: flex; gap: 6px; font-size: 11px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.dock-composer { margin: 0 20px 16px; padding: 12px 14px; border: 1px solid var(--line); border-radius: var(--radius-md, 12px); background: var(--canvas); display: grid; gap: 10px; }
+.dock-composer textarea { width: 100%; border: 0; outline: 0; resize: none; background: transparent; color: var(--ink); font: inherit; font-size: 14px; }
+.composer-bar { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
+.composer-left, .composer-right { display: flex; align-items: center; gap: 8px; }
+.model-tag { font-size: 12px; color: var(--muted); font-variant-numeric: tabular-nums; }
+.send-circle { width: 32px; height: 32px; border: 0; border-radius: 50%; background: var(--accent); color: var(--on-accent); font-weight: 600; cursor: pointer; }
+.artifact-drawer { border-left: 1px solid var(--line); background: var(--sheet); display: flex; flex-direction: column; }
+.drawer-bar { height: 48px; padding: 0 14px; border-bottom: 1px solid var(--line); display: flex; align-items: center; justify-content: space-between; gap: 8px; }
+.drawer-url { font-size: 12px; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+.drawer-card { margin: 16px; padding: 16px; border: 1px solid var(--line); border-radius: var(--radius-md, 12px); background: var(--canvas); display: grid; gap: 12px; }
+.drawer-kicker { font-size: 11px; font-weight: 600; color: var(--accent); letter-spacing: 0.04em; }
+.drawer-card h3 { margin: 0; font-size: 15px; }
+.drawer-metrics { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 10px; }
+.drawer-metrics div { padding: 10px; border: 1px solid var(--line); border-radius: var(--radius-sm, 6px); display: grid; gap: 4px; }
+.drawer-metrics span { font-size: 12px; color: var(--muted); }
+.drawer-metrics strong { font-size: 16px; font-variant-numeric: tabular-nums; }
+@media (max-width: 767px) {
+  .agent-shell { grid-template-columns: minmax(0, 1fr); }
+  .agent-rail, .artifact-drawer { display: none; }
+  .stage-bar { padding: 0 14px; }
+  .stage-stream { padding: 16px 14px; }
+  .dock-composer { margin: 0 12px 12px; }
+  .btn-ghost, .btn-mini, .send-circle { min-height: 44px; min-width: 44px; }
+}`,
+  },
+  {
+    id: 'product--gov-service-hall',
+    shortName: '政务办事大厅',
+    shortEn: 'Gov Service Hall',
+    name: '政务办事大厅',
+    docPath: '/md/layouts/product--gov-service-hall.md',
+    fit: '政务网厅、在线报税与社保医保平台、高校一站式办事大厅',
+    html: `<div class="gov-shell">
+  <header class="gov-header">
+    <div class="gov-inner gov-utility">
+      <div class="gov-brand">
+        <span class="gov-emblem" aria-hidden="true">税</span>
+        <strong>自然人电子税务局</strong>
+      </div>
+      <div class="gov-tools">
+        <input class="gov-search" type="search" placeholder="搜索政策或办税事项" aria-label="站内搜索" />
+        <a href="#">待办</a>
+        <a href="#">消息</a>
+        <a href="#">帮助中心</a>
+        <span class="gov-avatar">张</span>
+      </div>
+    </div>
+    <nav class="gov-inner gov-nav" aria-label="主导航">
+      <a href="#">首页</a>
+      <a href="#">我要办税</a>
+      <a class="is-active" href="#">我要查询</a>
+      <a href="#">公众服务</a>
+      <a href="#">特色应用</a>
+    </nav>
+  </header>
+  <main class="gov-stage">
+    <div class="gov-crumb-row">
+      <nav class="gov-crumb" aria-label="面包屑">
+        <span>我要查询</span><span aria-hidden="true">&gt;</span>
+        <span>申报查询</span><span aria-hidden="true">&gt;</span>
+        <strong>综合所得年度汇算（简易申报）</strong>
+      </nav>
+      <div class="gov-crumb-actions">
+        <button type="button" class="btn-outline">更正</button>
+        <button type="button" class="btn-outline">作废</button>
+      </div>
+    </div>
+    <ol class="gov-steps" aria-label="办理步骤">
+      <li class="is-done">1 核对基础信息</li>
+      <li class="is-current">2 确认收入与扣除</li>
+      <li>3 提交并获取回执</li>
+    </ol>
+    <section class="gov-kpi-card" aria-label="申报汇总">
+      <div class="gov-kpi-item">
+        <span>税款所属期</span>
+        <strong>2024年</strong>
+      </div>
+      <div class="gov-kpi-item">
+        <span>应补 / 退税额</span>
+        <strong class="is-accent">0.00 元</strong>
+      </div>
+      <div class="gov-kpi-item">
+        <span>缴税状态</span>
+        <strong>已完成</strong>
+      </div>
+    </section>
+    <section class="gov-detail-card">
+      <div class="gov-sec-head">
+        <h2>纳税人基本信息</h2>
+      </div>
+      <div class="gov-kv-grid">
+        <div class="gov-kv"><span>纳税人姓名</span><strong>张永鑫</strong></div>
+        <div class="gov-kv"><span>国籍（地区）</span><strong>中华人民共和国</strong></div>
+        <div class="gov-kv"><span>身份证件号码</span><strong>3****************X</strong></div>
+        <div class="gov-kv"><span>联系手机</span><strong>131****3535</strong></div>
+      </div>
+      <div class="gov-sec-head">
+        <h2>汇算地与已缴税额</h2>
+      </div>
+      <div class="gov-kv-grid">
+        <div class="gov-kv"><span>主管税务机关</span><strong>国家税务总局济南市历下区税务局</strong></div>
+        <div class="gov-kv"><span>年度收入合计</span><strong>14,612.28 元</strong></div>
+        <div class="gov-kv"><span>减除费用与专项扣除</span><strong>60,000.00 元</strong></div>
+        <div class="gov-kv"><span>已预缴税额</span><strong>0.00 元</strong></div>
+      </div>
+    </section>
+  </main>
+  <footer class="gov-dock">
+    <div class="gov-inner gov-dock-bar">
+      <button type="button" class="btn-secondary">返回列表</button>
+      <button type="button" class="btn-primary">下一步</button>
+    </div>
+  </footer>
+</div>`,
+    css: `*, *::before, *::after { box-sizing: border-box; }
+body { margin: 0; font-family: var(--font-body); background: var(--canvas); color: var(--ink); overflow-x: clip; }
+.gov-shell { min-height: 100vh; display: flex; flex-direction: column; }
+.gov-header { background: var(--accent); color: var(--on-accent); }
+.gov-inner { width: min(1000px, 100% - 32px); margin: 0 auto; }
+.gov-utility { display: flex; align-items: center; justify-content: space-between; gap: 16px; padding: 14px 0 10px; flex-wrap: wrap; }
+.gov-brand { display: flex; align-items: center; gap: 10px; font-size: 16px; }
+.gov-emblem { width: 26px; height: 26px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 700; background: var(--on-accent); color: var(--accent); }
+.gov-tools { display: flex; align-items: center; gap: 14px; font-size: 13px; flex-wrap: wrap; }
+.gov-tools a { color: var(--on-accent); text-decoration: none; opacity: 0.9; }
+.gov-search { width: 180px; height: 30px; padding: 0 10px; border: 1px solid color-mix(in srgb, var(--on-accent) 30%, transparent); border-radius: var(--radius-sm, 4px); background: color-mix(in srgb, var(--on-accent) 16%, transparent); color: var(--on-accent); font: inherit; font-size: 12px; }
+.gov-search::placeholder { color: color-mix(in srgb, var(--on-accent) 75%, transparent); }
+.gov-avatar { width: 28px; height: 28px; border-radius: 50%; display: grid; place-items: center; font-size: 12px; font-weight: 600; background: color-mix(in srgb, var(--on-accent) 22%, transparent); }
+.gov-nav { display: flex; gap: 24px; border-top: 1px solid color-mix(in srgb, var(--on-accent) 18%, transparent); }
+.gov-nav a { padding: 10px 0; color: var(--on-accent); text-decoration: none; font-size: 14px; opacity: 0.85; border-bottom: 2px solid transparent; }
+.gov-nav a.is-active { opacity: 1; font-weight: 600; border-bottom-color: var(--on-accent); }
+.gov-stage { flex: 1; width: min(1000px, 100% - 32px); margin: 0 auto; padding: 18px 0 28px; display: grid; gap: 16px; align-content: start; }
+.gov-crumb-row { display: flex; align-items: center; justify-content: space-between; gap: 12px; flex-wrap: wrap; }
+.gov-crumb { display: flex; align-items: center; gap: 8px; font-size: 13px; color: var(--muted); flex-wrap: wrap; }
+.gov-crumb strong { color: var(--ink); font-weight: 600; }
+.gov-crumb-actions { display: flex; gap: 8px; }
+.btn-outline { height: 32px; padding: 0 14px; border: 1px solid var(--accent); border-radius: var(--radius-sm, 4px); background: var(--sheet); color: var(--accent); font: inherit; font-size: 13px; cursor: pointer; }
+.gov-steps { list-style: none; margin: 0; padding: 0; display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); border: 1px solid var(--line); border-radius: var(--radius-sm, 4px); overflow: hidden; background: var(--sheet); }
+.gov-steps li { padding: 10px 14px; font-size: 13px; text-align: center; color: var(--muted); border-right: 1px solid var(--line); }
+.gov-steps li:last-child { border-right: 0; }
+.gov-steps li.is-done { background: color-mix(in srgb, var(--accent) 10%, var(--sheet)); color: var(--accent); font-weight: 500; }
+.gov-steps li.is-current { background: var(--accent); color: var(--on-accent); font-weight: 600; }
+.gov-kpi-card { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius-sm, 4px); padding: 18px 0; }
+.gov-kpi-item { padding: 0 24px; border-right: 1px solid var(--line); display: grid; gap: 6px; }
+.gov-kpi-item:last-child { border-right: 0; }
+.gov-kpi-item span { font-size: 12px; color: var(--muted); }
+.gov-kpi-item strong { font-size: 20px; font-weight: 600; font-variant-numeric: tabular-nums; }
+.gov-kpi-item strong.is-accent { color: var(--accent); }
+.gov-detail-card { background: var(--sheet); border: 1px solid var(--line); border-radius: var(--radius-sm, 4px); padding: 20px; display: grid; gap: 16px; }
+.gov-sec-head { background: var(--sheet-2); padding: 10px 14px; border-left: 3px solid var(--accent); }
+.gov-sec-head h2 { margin: 0; font-size: 14px; font-weight: 600; }
+.gov-kv-grid { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); border-top: 1px solid var(--line); border-left: 1px solid var(--line); }
+.gov-kv { display: flex; justify-content: space-between; gap: 12px; padding: 10px 14px; border-right: 1px solid var(--line); border-bottom: 1px solid var(--line); font-size: 13px; }
+.gov-kv span { color: var(--muted); }
+.gov-kv strong { font-weight: 500; text-align: right; font-variant-numeric: tabular-nums; }
+.gov-dock { background: var(--sheet); border-top: 1px solid var(--line); padding: 12px 0; }
+.gov-dock-bar { display: flex; justify-content: flex-end; gap: 12px; }
+.btn-secondary { height: 36px; padding: 0 18px; border: 1px solid var(--line); border-radius: var(--radius-sm, 4px); background: var(--sheet); color: var(--ink); font: inherit; font-size: 14px; cursor: pointer; }
+.btn-primary { height: 36px; padding: 0 20px; border: 0; border-radius: var(--radius-sm, 4px); background: var(--accent); color: var(--on-accent); font: inherit; font-size: 14px; font-weight: 500; cursor: pointer; }
+@media (max-width: 767px) {
+  .gov-search, .gov-tools a { display: none; }
+  .gov-nav { overflow-x: auto; gap: 16px; }
+  .gov-nav a { white-space: nowrap; }
+  .gov-steps, .gov-kpi-card, .gov-kv-grid { grid-template-columns: minmax(0, 1fr); }
+  .gov-steps li, .gov-kpi-item { border-right: 0; border-bottom: 1px solid var(--line); padding: 12px 16px; }
+  .gov-steps li:last-child, .gov-kpi-item:last-child { border-bottom: 0; }
+  .btn-outline, .btn-secondary, .btn-primary { min-height: 44px; }
 }`,
   },
 ]

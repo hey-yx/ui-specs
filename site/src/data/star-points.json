@@ -630,7 +630,8 @@
         "brands/designmd--meta.md",
         "brands/designmd--oracle.md",
         "brands/designmd--sap.md",
-        "brands/designmd--vodafone.md"
+        "brands/designmd--vodafone.md",
+        "brands/designmd--etax.chinatax.gov.cn.md"
       ],
       "checks": [
         {
@@ -1307,7 +1308,10 @@
         "layouts/product--faceted-search-grid.md",
         "layouts/product--profile-showcase-hub.md",
         "layouts/product--pricing-matrix.md",
-        "layouts/product--docs-portal.md"
+        "layouts/product--docs-portal.md",
+        "layouts/product--cloud-console-workspace.md",
+        "layouts/product--agent-task-workspace.md",
+        "layouts/product--gov-service-hall.md"
       ]
     },
     {
@@ -1341,7 +1345,9 @@
         "tokens/fluent-2--dark-tokens.md",
         "tokens/spectrum.adobe.com--color-sets.md",
         "brands/designmd--telegram.md",
-        "brands/designmd--goofish.md"
+        "brands/designmd--goofish.md",
+        "brands/designmd--kuaidaili.md",
+        "brands/designmd--workbuddy.md"
       ]
     },
     {

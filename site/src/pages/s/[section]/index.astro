@@ -24,8 +24,120 @@ if (!section) throw new Error(`未知分区：${sectionKey}`)
 const isLayouts = section.key === 'layouts'
 const isBrands = section.key === 'brands'
 const initialPreset = LAYOUT_PRESETS[0]
-const brandEntries = isBrands ? buildBrandsIndex(specs, siteRoot(Astro.site)) : []
+const brandEntries = isBrands || isLayouts ? buildBrandsIndex(specs, siteRoot(Astro.site)) : []
 const brandTokensMap = brandTokensRaw as Record<string, BrandToken>
+const brandChoices = isLayouts
+  ? [...new Map(brandEntries.map((b) => [b.stem, { stem: b.stem, name: b.title.split('·')[0].trim() }])).values()]
+  : []
+const LAYOUT_BRAND_MAP: Record<string, Array<{ name: string; stem: string }>> = {
+  'product--single-focal-prompt': [
+    { name: 'Claude', stem: 'designmd--claude' },
+    { name: 'Ollama', stem: 'designmd--ollama' },
+    { name: 'Linear', stem: 'designmd--linear.app' },
+  ],
+  'product--bottom-dock-workbench': [
+    { name: 'Raycast', stem: 'designmd--raycast' },
+    { name: 'Teenage Engineering', stem: 'designmd--teenage.engineering' },
+    { name: 'Linear', stem: 'designmd--linear.app' },
+  ],
+  'product--dual-pane-split-stage': [
+    { name: 'Cursor', stem: 'designmd--cursor' },
+    { name: 'Supabase', stem: 'designmd--supabase' },
+    { name: 'Typeless', stem: 'designmd--typeless' },
+  ],
+  'product--three-column-triage': [
+    { name: 'Umami', stem: 'designmd--umami' },
+    { name: 'Linear', stem: 'designmd--linear.app' },
+    { name: 'Notion', stem: 'designmd--notion' },
+    { name: 'IBM Carbon', stem: 'designmd--ibm' },
+  ],
+  'product--cockpit-dashboard': [
+    { name: 'Umami', stem: 'designmd--umami' },
+    { name: 'Sentry', stem: 'designmd--sentry' },
+    { name: 'ClickHouse', stem: 'designmd--clickhouse' },
+  ],
+  'product--asymmetric-ledger-index': [
+    { name: 'Claude', stem: 'designmd--claude' },
+    { name: 'Mintlify', stem: 'designmd--mintlify' },
+  ],
+  'product--spatial-infinite-canvas': [
+    { name: 'Figma', stem: 'designmd--figma' },
+    { name: 'Miro', stem: 'designmd--miro' },
+    { name: 'Family', stem: 'designmd--family.co' },
+  ],
+  'product--full-bleed-band-editorial': [
+    { name: 'Claude', stem: 'designmd--claude' },
+    { name: 'Typeless', stem: 'designmd--typeless' },
+    { name: 'Stripe', stem: 'designmd--stripe' },
+    { name: 'Wise', stem: 'designmd--wise' },
+    { name: 'Apple', stem: 'designmd--apple' },
+  ],
+  'product--single-task-form-receipt': [
+    { name: '国家税务总局', stem: 'designmd--chinatax.gov.cn' },
+    { name: 'Wise', stem: 'designmd--wise' },
+    { name: 'Stripe', stem: 'designmd--stripe' },
+  ],
+  'product--cloud-console-workspace': [
+    { name: '快代理', stem: 'designmd--kuaidaili' },
+    { name: 'IBM Carbon', stem: 'designmd--ibm' },
+    { name: 'Umami', stem: 'designmd--umami' },
+    { name: 'Supabase', stem: 'designmd--supabase' },
+  ],
+  'product--centered-release-stage': [
+    { name: 'Telegram', stem: 'designmd--telegram' },
+    { name: 'Raycast', stem: 'designmd--raycast' },
+    { name: 'Apple', stem: 'designmd--apple' },
+    { name: 'Linear', stem: 'designmd--linear.app' },
+  ],
+  'product--marketplace-feed-grid': [
+    { name: '闲鱼 Goofish', stem: 'designmd--goofish' },
+    { name: 'Pinterest', stem: 'designmd--pinterest' },
+    { name: 'Shopify', stem: 'designmd--shopify' },
+    { name: 'Mydealz', stem: 'designmd--mydealz' },
+  ],
+  'product--commerce-detail-stage': [
+    { name: '闲鱼 Goofish', stem: 'designmd--goofish' },
+    { name: 'Apple', stem: 'designmd--apple' },
+    { name: 'Shopify', stem: 'designmd--shopify' },
+    { name: 'Nike', stem: 'designmd--nike' },
+  ],
+  'product--faceted-search-grid': [
+    { name: '闲鱼 Goofish', stem: 'designmd--goofish' },
+    { name: 'Airbnb', stem: 'designmd--airbnb' },
+    { name: 'Airtable', stem: 'designmd--airtable' },
+    { name: 'Mydealz', stem: 'designmd--mydealz' },
+  ],
+  'product--profile-showcase-hub': [
+    { name: '闲鱼 Goofish', stem: 'designmd--goofish' },
+    { name: 'Figma', stem: 'designmd--figma' },
+    { name: 'Framer', stem: 'designmd--framer' },
+    { name: 'Pinterest', stem: 'designmd--pinterest' },
+  ],
+  'product--pricing-matrix': [
+    { name: 'Linear', stem: 'designmd--linear.app' },
+    { name: 'Shopify', stem: 'designmd--shopify' },
+    { name: 'Stripe', stem: 'designmd--stripe' },
+    { name: '快代理', stem: 'designmd--kuaidaili' },
+  ],
+  'product--docs-portal': [
+    { name: 'Claude', stem: 'designmd--claude' },
+    { name: 'Umami', stem: 'designmd--umami' },
+    { name: 'Mintlify', stem: 'designmd--mintlify' },
+    { name: '快代理', stem: 'designmd--kuaidaili' },
+  ],
+  'product--agent-task-workspace': [
+    { name: 'WorkBuddy', stem: 'designmd--workbuddy' },
+    { name: 'Claude', stem: 'designmd--claude' },
+    { name: 'Linear', stem: 'designmd--linear.app' },
+    { name: 'Cursor', stem: 'designmd--cursor' },
+  ],
+  'product--gov-service-hall': [
+    { name: '自然人电子税务局', stem: 'designmd--etax.chinatax.gov.cn' },
+    { name: '国家税务总局', stem: 'designmd--chinatax.gov.cn' },
+    { name: '山东政务', stem: 'designmd--dzyz.gat.shandong.gov.cn' },
+    { name: 'IBM Carbon', stem: 'designmd--ibm' },
+  ],
+}
 const layoutFilterEntries = isBrands
   ? Object.entries(LAYOUT_LABELS).map(([key, label]) => ({
       key,
@@ -64,16 +176,23 @@ const jsonLd = {
           <section class="preset-bench" aria-label={`${LAYOUT_PRESETS.length} 套产品布局骨架预设`}>
             <div class="preset-head">
               <div>
-                <h2 class="preset-h2">开箱即用骨架预设</h2>
+                <h2 class="preset-h2">Layout × Brand 组合预览台</h2>
                 <p class="preset-sub">
-                  纯结构与响应式降级（无硬编码色值），可配合全库任意 Brand 的 `:root` 语义变量使用。
+                  左侧选产品布局骨架，右侧切换全库任意品牌实时换肤，或直接复制 HTML / CSS。
                 </p>
               </div>
               <div class="preset-modes" role="tablist" aria-label="视图模式">
+                <select id="presetBrandSelect" class="pbrand-select" aria-label="选择配对品牌">
+                  <option value="">默认中性骨架</option>
+                  {brandChoices.map((b) => (
+                    <option value={b.stem}>{b.name}</option>
+                  ))}
+                </select>
                 <button type="button" role="tab" class="pmode" data-mode="preview" aria-selected="true">实时预览</button>
                 <button type="button" role="tab" class="pmode" data-mode="html" aria-selected="false">HTML</button>
                 <button type="button" role="tab" class="pmode" data-mode="css" aria-selected="false">CSS</button>
                 <button type="button" class="pcopy" id="copyPresetBtn">复制当前</button>
+                <button type="button" class="pcopy" id="pExpandBtn">全屏 ⤢</button>
               </div>
             </div>
 
@@ -88,7 +207,7 @@ const jsonLd = {
                     data-idx={idx}
                   >
                     <span class="pnum">{String(idx + 1).padStart(2, '0')}</span>
-                    <span class="pname">{p.name}</span>
+                    <span class="pname">{p.shortName}</span>
                   </button>
                 ))}
               </div>
@@ -111,169 +230,64 @@ const jsonLd = {
         {
           isLayouts ? (
             <>
-              <div class="layout-gallery" aria-label={`${LAYOUT_PRESETS.length} 套产品布局 SVG 结构图`}>
-                {LAYOUT_PRESETS.map((p, idx) => (
-                  <article class="lcard">
-                    <a class="lcard-shot" href={withBase(`/a/layouts/${p.id}/`)} aria-label={`查看 ${p.name} 布局规范`}>
-                      <LayoutDiagram id={p.id} />
-                    </a>
-                    <div class="lcard-body">
-                      <div class="lcard-head">
-                        <span class="lcard-num">{String(idx + 1).padStart(2, '0')}</span>
-                        <h3 class="lcard-title">
-                          <a href={withBase(`/a/layouts/${p.id}/`)}>{p.name}</a>
-                        </h3>
-                      </div>
-                      <p class="lcard-fit">{p.fit}</p>
-                      <div class="lcard-foot">
-                        <button type="button" class="lcard-btn" data-preset-idx={idx}>
-                          在工作台预览
-                        </button>
-                        <a class="lcard-link" href={withBase(`/a/layouts/${p.id}/`)}>
-                          查看规范 →
-                        </a>
-                      </div>
-                    </div>
-                  </article>
-                ))}
-              </div>
-              <div class="layout-picker-box">
-                <div class="layout-picker-head">
-                  <h3>Layout × 常见搭配 Brand 速查表</h3>
-                  <a href={withBase('/ai/brands.json')} target="_blank" rel="noopener noreferrer">
-                    全部全库 Brand 关系 JSON（/ai/brands.json）↗
-                  </a>
+              <div class="layout-dir-head">
+                <h2 class="preset-h2">{LAYOUT_PRESETS.length} 套布局目录与常见搭配 Brand</h2>
+                <div class="layout-dir-links">
+                  <a href={withBase('/a/layouts/product-picker/')}>选型速查原文 →</a>
+                  <a href={withBase('/ai/brands.json')} target="_blank" rel="noopener noreferrer">/ai/brands.json ↗</a>
                 </div>
-                <div class="layout-picker-table-wrap">
-                  <table class="layout-picker-table">
-                    <thead>
-                      <tr>
-                        <th>产品形态</th>
-                        <th>产品布局（Layout）</th>
-                        <th>常见搭配 Brand（全库任选一）</th>
-                      </tr>
-                    </thead>
-                    <tbody>
-                      {[
-                        {
-                          kind: 'AI 对话 / Agent 任务入口 / 检索',
-                          layout: 'product--single-focal-prompt',
-                          layoutName: '单主角居中工作台',
-                          brands: [
-                            { name: 'Claude', stem: 'designmd--claude' },
-                            { name: 'Ollama', stem: 'designmd--ollama' },
-                            { name: 'Linear', stem: 'designmd--linear.app' },
-                          ],
-                        },
-                        {
-                          kind: '代码/样张/配色/音频参数工作台',
-                          layout: 'product--bottom-dock-workbench',
-                          layoutName: '底部悬浮控制坞工作台',
-                          brands: [
-                            { name: 'Raycast', stem: 'designmd--raycast' },
-                            { name: 'Teenage Engineering', stem: 'designmd--teenage.engineering' },
-                            { name: 'Linear', stem: 'designmd--linear.app' },
-                          ],
-                        },
-                        {
-                          kind: 'Markdown / Diff / AI 改写对照',
-                          layout: 'product--dual-pane-split-stage',
-                          layoutName: '左右双窗对照舞台',
-                          brands: [
-                            { name: 'Cursor', stem: 'designmd--cursor' },
-                            { name: 'Supabase', stem: 'designmd--supabase' },
-                            { name: 'Typeless', stem: 'designmd--typeless' },
-                          ],
-                        },
-                        {
-                          kind: '工单分诊 / 权限密钥 / 多目录笔记',
-                          layout: 'product--three-column-triage',
-                          layoutName: '三栏主从分诊台',
-                          brands: [
-                            { name: 'Umami', stem: 'designmd--umami' },
-                            { name: 'Linear', stem: 'designmd--linear.app' },
-                            { name: 'Notion', stem: 'designmd--notion' },
-                            { name: 'IBM Carbon', stem: 'designmd--ibm' },
-                          ],
-                        },
-                        {
-                          kind: 'API 网关监控 / SaaS 指标驾驶舱',
-                          layout: 'product--cockpit-dashboard',
-                          layoutName: '精简驾驶舱仪表盘',
-                          brands: [
-                            { name: 'Umami', stem: 'designmd--umami' },
-                            { name: 'Sentry', stem: 'designmd--sentry' },
-                            { name: 'ClickHouse', stem: 'designmd--clickhouse' },
-                          ],
-                        },
-                        {
-                          kind: '更新日志 / 档案库 / 规范索引',
-                          layout: 'product--asymmetric-ledger-index',
-                          layoutName: '非对称档案账本',
-                          brands: [
-                            { name: 'Claude', stem: 'designmd--claude' },
-                            { name: 'Mintlify', stem: 'designmd--mintlify' },
-                          ],
-                        },
-                        {
-                          kind: '白板 / 节点编排 / 拓扑画布',
-                          layout: 'product--spatial-infinite-canvas',
-                          layoutName: '全屏自由画布',
-                          brands: [
-                            { name: 'Figma', stem: 'designmd--figma' },
-                            { name: 'Miro', stem: 'designmd--miro' },
-                            { name: 'Family', stem: 'designmd--family.co' },
-                          ],
-                        },
-                        {
-                          kind: '技术长文 / 硬件或软件发布页',
-                          layout: 'product--full-bleed-band-editorial',
-                          layoutName: '通栏色带叙事长文',
-                          brands: [
-                            { name: 'Claude', stem: 'designmd--claude' },
-                            { name: 'Typeless', stem: 'designmd--typeless' },
-                            { name: 'Stripe', stem: 'designmd--stripe' },
-                            { name: 'Wise', stem: 'designmd--wise' },
-                            { name: 'Apple', stem: 'designmd--apple' },
-                          ],
-                        },
-                        {
-                          kind: '政务查询 / 汇率与税费计算回执',
-                          layout: 'product--single-task-form-receipt',
-                          layoutName: '单任务查询与回执单',
-                          brands: [
-                            { name: '国家税务总局', stem: 'designmd--chinatax.gov.cn' },
-                            { name: 'Wise', stem: 'designmd--wise' },
-                            { name: 'Stripe', stem: 'designmd--stripe' },
-                          ],
-                        },
-                      ].map((row) => (
-                        <tr>
-                          <td>{row.kind}</td>
-                          <td>
-                            <a href={withBase(`/a/layouts/${row.layout}/`)}>{row.layoutName}</a>
-                          </td>
-                          <td class="picker-brands">
-                            {row.brands.map((b, i) => (
-                              <>
-                                {i > 0 && <span class="sep"> · </span>}
-                                <a href={withBase(`/a/brands/${b.stem}/`)}>{b.name}</a>
-                              </>
+              </div>
+              <div class="layout-gallery" aria-label={`${LAYOUT_PRESETS.length} 套产品布局与搭配目录`}>
+                {LAYOUT_PRESETS.map((p, idx) => {
+                  const recBrands = LAYOUT_BRAND_MAP[p.id] || []
+                  return (
+                    <article class="lcard">
+                      <a class="lcard-shot" href={withBase(`/a/layouts/${p.id}/`)} aria-label={`查看 ${p.name} 布局规范`}>
+                        <LayoutDiagram id={p.id} />
+                      </a>
+                      <div class="lcard-body">
+                        <div class="lcard-head">
+                          <span class="lcard-num">{String(idx + 1).padStart(2, '0')}</span>
+                          <h3 class="lcard-title">
+                            <a href={withBase(`/a/layouts/${p.id}/`)}>{p.name}</a>
+                          </h3>
+                        </div>
+                        <p class="lcard-fit">{p.fit}</p>
+                        {recBrands.length > 0 && (
+                          <div class="lcard-brands" aria-label="常见搭配品牌">
+                            {recBrands.map((b) => (
+                              <button
+                                type="button"
+                                class="lbrand-chip"
+                                data-preset-idx={idx}
+                                data-brand-stem={b.stem}
+                                title={`用 ${b.name} 预览 ${p.name}`}
+                              >
+                                {b.name}
+                              </button>
                             ))}
-                          </td>
-                        </tr>
-                      ))}
-                    </tbody>
-                  </table>
+                          </div>
+                        )}
+                        <div class="lcard-foot">
+                          <button type="button" class="lcard-btn" data-preset-idx={idx}>
+                            在工作台预览
+                          </button>
+                          <a class="lcard-link" href={withBase(`/a/layouts/${p.id}/`)}>
+                            查看规范 →
+                          </a>
+                        </div>
+                      </div>
+                    </article>
+                  )
+                })}
+              </div>
+              <dialog id="pModal" class="pmodal" aria-label="全屏组合预览">
+                <div class="pmodal-bar">
+                  <span id="pModalTitle">全屏预览</span>
+                  <button type="button" id="pCloseModal" class="pcopy">关闭 ✕</button>
                 </div>
-              </div>
-              <div class="layout-picker-row">
-                {section.items
-                  .filter((spec) => spec.data.file.endsWith('product-picker.md'))
-                  .map((spec) => (
-                    <ItemRow spec={spec} sectionTitle={section.title} />
-                  ))}
-              </div>
+                <iframe id="pModalFrame" title="全屏组合预览" sandbox=""></iframe>
+              </dialog>
             </>
           ) : isBrands ? (
             <div class="brands-bench" aria-label="全库 Brand 与 Product Layout 关系索引">
@@ -426,8 +440,10 @@ const jsonLd = {
 
         .preset-modes {
           display: flex;
+          flex-wrap: wrap;
           align-items: center;
           gap: var(--space-1);
+          min-width: 0;
         }
 
         .pmode,
@@ -438,6 +454,8 @@ const jsonLd = {
           border-radius: var(--radius-sm);
           font-size: var(--text-xs);
           font-weight: 500;
+          white-space: nowrap;
+          flex-shrink: 0;
           cursor: pointer;
         }
 
@@ -458,44 +476,69 @@ const jsonLd = {
           color: var(--on-accent);
         }
 
+        .page:has(.preset-bench) {
+          max-width: none;
+        }
+
+        body:has(.preset-bench) {
+          --page-max: 1560px;
+        }
+
+        body:has(.preset-bench) .shell.has-side .toc-rail:not([hidden]) {
+          display: none;
+        }
+
+        @media (min-width: 1024px) {
+          body:has(.preset-bench) .shell.has-side,
+          body:has(.preset-bench) .shell.has-side:has(.toc-rail:not([hidden])) {
+            grid-template-columns: 216px minmax(0, 1fr);
+          }
+        }
+
         .preset-grid {
-          display: grid;
-          grid-template-columns: 220px minmax(0, 1fr);
-          min-height: 360px;
+          display: flex;
+          flex-direction: column;
         }
 
         .preset-list {
           display: flex;
-          flex-direction: column;
-          max-height: 460px;
-          overflow-y: auto;
-          border-right: 1px solid var(--line);
+          flex-wrap: wrap;
+          gap: 6px;
+          padding: 10px var(--space-4);
+          border-bottom: 1px solid var(--line);
           background: var(--canvas);
         }
 
         .pitem {
-          display: flex;
-          align-items: baseline;
-          gap: var(--space-2);
-          width: 100%;
-          padding: 10px var(--space-4);
-          border: 0;
-          border-bottom: 1px dashed var(--line);
-          background: transparent;
+          display: inline-flex;
+          align-items: center;
+          gap: 6px;
+          padding: 5px 10px;
+          border: 1px solid var(--line);
+          border-radius: 999px;
+          background: var(--sheet);
           color: var(--ink-2);
           text-align: left;
           font-size: var(--text-xs);
+          white-space: nowrap;
           cursor: pointer;
+          transition: border-color 150ms ease, background-color 150ms ease;
         }
 
         .pitem:hover {
-          background: var(--sheet-2);
+          border-color: var(--ink-2);
         }
 
         .pitem[aria-selected='true'] {
-          background: var(--sheet);
-          color: var(--ink);
-          font-weight: 600;
+          background: var(--ink);
+          border-color: var(--ink);
+          color: var(--sheet);
+          font-weight: 500;
+        }
+
+        .pitem[aria-selected='true'] .pnum {
+          color: inherit;
+          opacity: 0.75;
         }
 
         .pnum {
@@ -563,15 +606,18 @@ const jsonLd = {
         }
 
         @media (max-width: 767px) {
-          .preset-grid {
-            grid-template-columns: minmax(0, 1fr);
+          .pbrand-select {
+            flex: 1 1 100%;
+            max-width: none;
+          }
+
+          .pcopy {
+            margin-left: 0;
           }
 
           .preset-list {
-            flex-direction: row;
+            flex-wrap: nowrap;
             overflow-x: auto;
-            border-right: 0;
-            border-bottom: 1px solid var(--line);
           }
 
           .pitem {
@@ -707,76 +753,98 @@ const jsonLd = {
           overflow: hidden;
         }
 
-        .layout-picker-head {
+        .pbrand-select {
+          height: 30px;
+          max-width: 170px;
+          padding: 0 8px;
+          border: 1px solid var(--line);
+          border-radius: var(--radius-sm);
+          background: var(--sheet);
+          color: var(--ink);
+          font-size: var(--text-xs);
+          font-family: inherit;
+          cursor: pointer;
+        }
+
+        .layout-dir-head {
           display: flex;
           flex-wrap: wrap;
           align-items: center;
           justify-content: space-between;
           gap: var(--space-2);
-          padding: var(--space-3) var(--space-4);
-          border-bottom: 1px solid var(--line);
-          background: var(--sheet-2);
+          margin: var(--space-5) 0 var(--space-3);
         }
 
-        .layout-picker-head h3 {
-          margin: 0;
-          font-size: var(--text-sm);
-          font-weight: 600;
-          color: var(--ink);
-        }
-
-        .layout-picker-head a {
-          font-family: var(--font-mono);
-          font-size: var(--text-2xs);
-          color: var(--accent-deep);
-          text-decoration: none;
-        }
-
-        .layout-picker-head a:hover {
-          text-decoration: underline;
-        }
-
-        .layout-picker-table-wrap {
-          overflow-x: auto;
-        }
-
-        .layout-picker-table {
-          width: 100%;
-          border-collapse: collapse;
+        .layout-dir-links {
+          display: flex;
+          align-items: center;
+          gap: var(--space-4);
           font-size: var(--text-xs);
         }
 
-        .layout-picker-table th {
-          padding: var(--space-2) var(--space-4);
-          border-bottom: 1px solid var(--line);
-          text-align: left;
-          font-weight: 500;
-          color: var(--muted);
-          white-space: nowrap;
-        }
-
-        .layout-picker-table td {
-          padding: var(--space-2) var(--space-4);
-          border-bottom: 1px solid var(--line-soft);
-          color: var(--ink-2);
-          vertical-align: top;
-        }
-
-        .layout-picker-table tr:last-child td {
-          border-bottom: 0;
-        }
-
-        .layout-picker-table a {
+        .layout-dir-links a {
           color: var(--accent-deep);
           text-decoration: none;
         }
 
-        .layout-picker-table a:hover {
+        .layout-dir-links a:hover {
           text-decoration: underline;
         }
 
-        .picker-brands .sep {
-          color: var(--faint);
+        .lcard-brands {
+          display: flex;
+          flex-wrap: wrap;
+          gap: 6px;
+        }
+
+        .lbrand-chip {
+          padding: 2px 8px;
+          border: 1px solid var(--line);
+          border-radius: 999px;
+          background: var(--canvas);
+          color: var(--ink-2);
+          font-size: 11px;
+          font-family: inherit;
+          cursor: pointer;
+          transition: border-color 150ms ease, color 150ms ease;
+        }
+
+        .lbrand-chip:hover {
+          border-color: var(--accent-deep);
+          color: var(--accent-deep);
+        }
+
+        .pmodal {
+          width: min(1240px, 94vw);
+          height: min(820px, 86vh);
+          padding: 0;
+          border: 1px solid var(--line);
+          border-radius: 10px;
+          background: var(--sheet);
+          overflow: hidden;
+          box-shadow: 0 24px 60px rgb(0 0 0 / 0.28);
+        }
+
+        .pmodal::backdrop {
+          background: rgb(0 0 0 / 0.52);
+        }
+
+        .pmodal-bar {
+          display: flex;
+          align-items: center;
+          justify-content: space-between;
+          padding: 10px 16px;
+          border-bottom: 1px solid var(--line);
+          background: var(--canvas);
+          font-size: var(--text-xs);
+          font-weight: 500;
+        }
+
+        .pmodal iframe {
+          width: 100%;
+          height: calc(100% - 49px);
+          border: 0;
+          display: block;
         }
 
         @media (max-width: 960px) {
@@ -792,9 +860,10 @@ const jsonLd = {
         }
       </style>
 
-      <script define:vars={{ presets: LAYOUT_PRESETS }}>
+      <script define:vars={{ presets: LAYOUT_PRESETS, brandTokens: brandTokensMap }}>
         let currentIdx = 0
         let currentMode = 'preview'
+        let currentBrand = ''
 
         const pItems = document.querySelectorAll('.pitem')
         const pModes = document.querySelectorAll('.pmode')
@@ -804,8 +873,22 @@ const jsonLd = {
         const pCodeWrap = document.getElementById('pCodeWrap')
         const pCode = document.getElementById('pCode')
         const copyBtn = document.getElementById('copyPresetBtn')
+        const brandSelect = document.getElementById('presetBrandSelect')
+        const expandBtn = document.getElementById('pExpandBtn')
+        const pModal = document.getElementById('pModal')
+        const pModalTitle = document.getElementById('pModalTitle')
+        const pModalFrame = document.getElementById('pModalFrame')
+        const pCloseModal = document.getElementById('pCloseModal')
 
         const BASE_VARS = `:root{--canvas:#fafafa;--sheet:#ffffff;--sheet-2:#f5f5f5;--line:#ebebeb;--ink:#171717;--ink-2:#4d4d4d;--muted:#666666;--accent:#171717;--on-accent:#ffffff;--stage:#171717;--stage-2:#1f1f1f;--on-stage:#ffffff;--font-body:"Inter",-apple-system,sans-serif;--font-mono:"JetBrains Mono",monospace;--radius-sm:6px;--radius-md:8px;--radius-lg:12px;}`
+
+        const buildVarsCss = (stem) => {
+          const t = stem ? brandTokens[stem] : null
+          if (!t) return BASE_VARS
+          const stage = t.theme === 'dark' ? t.sheet : t.ink
+          const onStage = t.theme === 'dark' ? t.ink : t.canvas
+          return `:root {\n  --canvas: ${t.canvas};\n  --sheet: ${t.sheet};\n  --sheet-2: color-mix(in srgb, ${t.sheet} 82%, ${t.canvas});\n  --ink: ${t.ink};\n  --ink-2: color-mix(in srgb, ${t.ink} 82%, ${t.canvas});\n  --muted: ${t.muted};\n  --line: ${t.line};\n  --accent: ${t.accent};\n  --on-accent: ${t.onAccent};\n  --stage: ${stage};\n  --on-stage: ${onStage};\n  --stage-2: color-mix(in srgb, ${onStage} 10%, ${stage});\n  --radius-sm: ${t.radius};\n  --radius-md: ${t.radius};\n  --radius-lg: calc(${t.radius} * 1.5);\n  --font-body: ${t.fontBody};\n  --font-mono: ui-monospace, SFMono-Regular, Menlo, monospace;\n}`
+        }
 
         const scaleIframe = () => {
           if (!pPreviewWrap || !pIframe) return
@@ -818,25 +901,42 @@ const jsonLd = {
           const p = presets[currentIdx]
           if (!p) return
           if (pFit) pFit.textContent = p.fit
+          const vars = buildVarsCss(currentBrand)
+          const fullDoc = `<!doctype html><html><head><meta charset="utf-8"><style>${vars}\n${p.css}</style></head><body>${p.html}</body></html>`
 
           if (currentMode === 'preview') {
             if (pPreviewWrap) pPreviewWrap.hidden = false
             if (pCodeWrap) pCodeWrap.hidden = true
             if (pIframe) {
               pIframe.title = `${p.name} 骨架预览`
-              pIframe.srcdoc = `<!doctype html><html><head><meta charset="utf-8"><style>${BASE_VARS}\n${p.css}</style></head><body>${p.html}</body></html>`
+              pIframe.srcdoc = fullDoc
               scaleIframe()
             }
           } else {
             if (pPreviewWrap) pPreviewWrap.hidden = true
             if (pCodeWrap) pCodeWrap.hidden = false
-            if (pCode) pCode.textContent = currentMode === 'html' ? p.html : p.css
+            if (pCode) {
+              pCode.textContent = currentMode === 'html' ? p.html : currentBrand ? `${vars}\n\n${p.css}` : p.css
+            }
+          }
+          if (pModalFrame) pModalFrame.srcdoc = fullDoc
+          if (pModalTitle) {
+            const brandLabel = brandSelect && currentBrand ? brandSelect.options[brandSelect.selectedIndex]?.text : '默认中性骨架'
+            pModalTitle.textContent = `${brandLabel} × ${p.name}`
           }
         }
 
-        const selectPreset = (idx) => {
+        const selectPreset = (idx, brandStem) => {
           currentIdx = idx
-          for (const b of pItems) b.setAttribute('aria-selected', Number(b.dataset.idx ?? 0) === idx ? 'true' : 'false')
+          if (typeof brandStem === 'string') {
+            currentBrand = brandStem
+            if (brandSelect) brandSelect.value = brandStem
+          }
+          for (const b of pItems) {
+            const active = Number(b.dataset.idx ?? 0) === idx
+            b.setAttribute('aria-selected', active ? 'true' : 'false')
+            if (active) b.scrollIntoView({ inline: 'nearest', block: 'nearest' })
+          }
           render()
         }
 
@@ -854,10 +954,44 @@ const jsonLd = {
           })
         }
 
-        const hashMatch = window.location.hash.match(/^#preset=([a-z0-9-]+)$/i)
-        if (hashMatch) {
-          const foundIdx = presets.findIndex((p) => p.id === hashMatch[1])
+        for (const chip of document.querySelectorAll('.lbrand-chip')) {
+          chip.addEventListener('click', () => {
+            const idx = Number(chip.getAttribute('data-preset-idx') ?? 0)
+            const stem = chip.getAttribute('data-brand-stem') || ''
+            selectPreset(idx, stem)
+            document.querySelector('.preset-bench')?.scrollIntoView({ behavior: 'smooth', block: 'start' })
+          })
+        }
+
+        if (brandSelect) {
+          brandSelect.addEventListener('change', () => {
+            currentBrand = brandSelect.value
+            render()
+          })
+        }
+
+        if (expandBtn && pModal && typeof pModal.showModal === 'function') {
+          expandBtn.addEventListener('click', () => pModal.showModal())
+        }
+        if (pCloseModal && pModal) {
+          pCloseModal.addEventListener('click', () => pModal.close())
+        }
+        if (pModal) {
+          pModal.addEventListener('click', (e) => {
+            if (e.target === pModal) pModal.close()
+          })
+        }
+
+        const params = new URLSearchParams(window.location.search)
+        const qLayout = params.get('layout') || (window.location.hash.match(/^#preset=([a-z0-9-]+)$/i)?.[1] ?? '')
+        const qBrand = params.get('brand') || ''
+        if (qLayout) {
+          const foundIdx = presets.findIndex((p) => p.id === qLayout)
           if (foundIdx >= 0) currentIdx = foundIdx
+        }
+        if (qBrand && brandTokens[qBrand]) {
+          currentBrand = qBrand
+          if (brandSelect) brandSelect.value = qBrand
         }
 
         for (const btn of pModes) {
@@ -872,12 +1006,14 @@ const jsonLd = {
           copyBtn.addEventListener('click', async () => {
             const p = presets[currentIdx]
             if (!p) return
+            const vars = buildVarsCss(currentBrand)
+            const cssOut = currentBrand ? `${vars}\n\n${p.css}` : p.css
             const text =
               currentMode === 'html'
                 ? p.html
                 : currentMode === 'css'
-                  ? p.css
-                  : `<style>\n${p.css}\n</style>\n${p.html}`
+                  ? cssOut
+                  : `<style>\n${cssOut}\n</style>\n${p.html}`
             try {
               await navigator.clipboard.writeText(text)
               copyBtn.textContent = '已复制'

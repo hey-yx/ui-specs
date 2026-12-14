@@ -1,0 +1,72 @@
+<svg viewBox="0 0 320 200" fill="none" xmlns="http://www.w3.org/2000/svg" role="img" aria-label="智能体任务工作台">
+  <rect width="320" height="200" fill="#FFFFFF"/>
+
+  <!-- 左侧可折叠任务轨 -->
+  <rect width="68" height="200" fill="#F8F8F8"/>
+  <line x1="68" y1="0" x2="68" y2="200" stroke="#E5E5E5"/>
+  <circle cx="14" cy="14" r="5" fill="#1AD28A"/>
+  <rect x="23" y="11" width="24" height="6" rx="2" fill="#1F1F1F"/>
+  <rect x="53" y="10" width="8" height="8" rx="2" stroke="#9CA3AF" stroke-width="1.2"/>
+
+  <!-- 主导航项 -->
+  <rect x="8" y="28" width="52" height="14" rx="4" fill="#ECECEC"/>
+  <rect x="14" y="33" width="28" height="4" rx="1.5" fill="#1F1F1F"/>
+  <rect x="14" y="48" width="24" height="4" rx="1.5" fill="#6B7280"/>
+  <rect x="14" y="59" width="32" height="4" rx="1.5" fill="#6B7280"/>
+
+  <!-- 最近任务列表 -->
+  <rect x="10" y="74" width="22" height="3.5" rx="1" fill="#9CA3AF"/>
+  <rect x="10" y="84" width="44" height="4.5" rx="1.5" fill="#3B3B3B"/>
+  <rect x="10" y="95" width="38" height="4.5" rx="1.5" fill="#6B7280"/>
+  <rect x="10" y="106" width="46" height="4.5" rx="1.5" fill="#6B7280"/>
+  <rect x="10" y="117" width="34" height="4.5" rx="1.5" fill="#6B7280"/>
+
+  <!-- 底部账号区 -->
+  <line x1="0" y1="178" x2="68" y2="178" stroke="#E5E5E5"/>
+  <circle cx="14" cy="189" r="5" fill="#1AD28A"/>
+  <rect x="23" y="187" width="30" height="4" rx="1.5" fill="#3B3B3B"/>
+
+  <!-- 中央主舞台顶栏 -->
+  <line x1="68" y1="24" x2="218" y2="24" stroke="#E5E5E5"/>
+  <rect x="78" y="9" width="56" height="6" rx="2" fill="#1F1F1F"/>
+  <rect x="190" y="8" width="8" height="8" rx="2" stroke="#9CA3AF" stroke-width="1.2"/>
+  <rect x="202" y="8" width="8" height="8" rx="2" stroke="#9CA3AF" stroke-width="1.2"/>
+
+  <!-- 中央对话流 -->
+  <rect x="164" y="34" width="42" height="14" rx="7" fill="#F3F4F6"/>
+  <rect x="172" y="39" width="26" height="4" rx="1.5" fill="#3B3B3B"/>
+
+  <circle cx="84" cy="64" r="5" fill="#1AD28A"/>
+  <rect x="94" y="61" width="46" height="5" rx="2" fill="#1F1F1F"/>
+  <rect x="94" y="72" width="48" height="4" rx="1.5" fill="#9CA3AF"/>
+  <rect x="84" y="84" width="118" height="4.5" rx="1.5" fill="#3B3B3B"/>
+  <rect x="84" y="94" width="104" height="4.5" rx="1.5" fill="#6B7280"/>
+  <rect x="84" y="104" width="88" height="4.5" rx="1.5" fill="#6B7280"/>
+
+  <!-- 吸底多模态输入台 -->
+  <rect x="78" y="144" width="130" height="44" rx="8" fill="#FFFFFF" stroke="#CECECE"/>
+  <rect x="86" y="152" width="76" height="4" rx="1.5" fill="#9CA3AF"/>
+  <circle cx="89" cy="176" r="4" stroke="#6B7280" stroke-width="1.2"/>
+  <rect x="152" y="172" width="26" height="8" rx="4" fill="#F3F4F6"/>
+  <circle cx="195" cy="176" r="6" fill="#1F1F1F"/>
+
+  <!-- 右侧按需产物预览抽屉 -->
+  <rect x="218" y="0" width="102" height="200" fill="#FAFAFA"/>
+  <line x1="218" y1="0" x2="218" y2="200" stroke="#E5E5E5"/>
+  <line x1="218" y1="24" x2="320" y2="24" stroke="#E5E5E5"/>
+  <rect x="226" y="8" width="64" height="8" rx="4" fill="#FFFFFF" stroke="#E5E5E5"/>
+  <rect x="296" y="8" width="16" height="8" rx="2" fill="#E5E5E5"/>
+
+  <rect x="226" y="34" width="86" height="52" rx="6" fill="#FFFFFF" stroke="#E5E5E5"/>
+  <rect x="234" y="42" width="44" height="6" rx="2" fill="#1F1F1F"/>
+  <rect x="234" y="54" width="68" height="4" rx="1.5" fill="#9CA3AF"/>
+  <rect x="234" y="62" width="58" height="4" rx="1.5" fill="#9CA3AF"/>
+  <rect x="234" y="72" width="32" height="8" rx="4" fill="#1AD28A"/>
+
+  <rect x="226" y="94" width="86" height="94" rx="6" fill="#FFFFFF" stroke="#E5E5E5"/>
+  <rect x="234" y="104" width="38" height="5" rx="1.5" fill="#3B3B3B"/>
+  <rect x="234" y="116" width="70" height="28" rx="4" fill="#F3F4F6"/>
+  <rect x="234" y="152" width="64" height="4" rx="1.5" fill="#9CA3AF"/>
+  <rect x="234" y="160" width="52" height="4" rx="1.5" fill="#9CA3AF"/>
+  <rect x="234" y="168" width="60" height="4" rx="1.5" fill="#9CA3AF"/>
+</svg>

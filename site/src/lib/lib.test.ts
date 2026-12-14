@@ -136,9 +136,9 @@ describe('高信号事故拦截单测', () => {
     assert.deepEqual(tokenKeys, brands)
   })
 
-  it('7. LAYOUT_PRESETS 使用的全部 CSS 变量均被 BrandPreview 注入', () => {
+  it('7. LAYOUT_PRESETS 使用的全部 CSS 变量均被 brand-vars 注入', () => {
     const repoRoot = join(import.meta.dirname, '..', '..', '..')
-    const bp = readFileSync(join(repoRoot, 'site/src/components/BrandPreview.astro'), 'utf8')
+    const bp = readFileSync(join(repoRoot, 'site/src/lib/brand-vars.ts'), 'utf8')
     const injected = new Set([...bp.matchAll(/^\s*(--[a-z0-9-]+):/gm)].map((m) => m[1]))
     const used = new Set<string>()
     for (const preset of LAYOUT_PRESETS) {
