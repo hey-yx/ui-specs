@@ -261,3 +261,8 @@ Product UI mockups use `srcset` with desktop / mobile crops; mobile crops focus 
 - **控件密度**：主按钮高 `26px`（`h-[26px] text-xs font-medium rounded-md`，叠加微渐变与三层 `inset` 阴影）；输入框与下拉高 `34px`；表单卡片圆角 `0.666667rem`（`--radius-lg`）。
 - **应用层字体**：`Inter`（正文基准 `15px`）+ `Manrope`（标题）+ `Source Code Pro`（等宽/元标签）。
 - **OKLCH 参数化色彩引擎**：`--hue: 157.5`、Light `--surface: .995` / Dark `--surface: .19`、`--elevation-step: .024`、`--brand-default: 152.9deg 60% 52.9%`（`#3ecf8e`）、`--primary-solid: oklch(.525 .12 157.5)`。
+
+## Motion & Interaction Dynamics (UISpecs 动效补全)
+
+- **高频工程响应**：列表行悬停、焦点环与快捷键导航控制在 `100–160ms cubic-bezier(0.22, 1, 0.36, 1)`；命令面板与模态窗按 `200–250ms` 进 / `150ms` 出（`scale(0.96) → 1`），右侧详情抽屉 `300ms` 进 / `220ms` 出。
+- **实用微交互**：复制 Token/命令使用 `icon-swap`（`200ms` 切打勾），配置保存使用 `success-check`（`550ms`），校验失败使用 `error-state-shake`（`6px` 短脉冲），详见 [ui-specs--motion-implementation.md](file:///Users/mac/workspace/active/UISpecs/content/motion/ui-specs--motion-implementation.md)。

@@ -305,3 +305,8 @@ The only image asset is the llama mascot (raster PNG at multiple resolutions: 16
 - **Form field styling** beyond search and install-snippet is not present in the captured surfaces — there is no visible long-form form on the home or pricing pages.
 - **Authenticated chrome** (account dropdown, billing settings, model dashboard) not in the captured pages.
 - **Models / Docs pages** not in the captured set — those surfaces likely add a sidebar and a docs typography tier that this document does not describe.
+
+## Motion & Interaction Dynamics (UISpecs 动效补全)
+
+- **克制叙事与阅读节奏**：正文切换、手风琴展开与侧栏目录采用 `200–300ms cubic-bezier(0.22, 1, 0.36, 1)` 平滑过渡；AI 生成/思考态优先使用 `thinking-states` 与 `streaming-text` 渐进呈现，不打断阅读视线。
+- **浮层与降级**：弹窗与引用浮层进 `220ms` / 出 `150ms`，并遵循 `@media (prefers-reduced-motion: reduce)` 降级为纯透明度切换，详见 [ui-specs--motion-implementation.md](file:///Users/mac/workspace/active/UISpecs/content/motion/ui-specs--motion-implementation.md)。

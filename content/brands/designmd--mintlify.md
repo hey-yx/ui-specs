@@ -413,3 +413,8 @@ The radius scale is tightly disciplined — the brand never uses a corner soften
 - Animation/transition timings are not extracted; recommend 150–200ms ease for hover/focus state transitions
 - Form validation success state is not explicitly captured beyond defaults — implement following standard green-border + success badge patterns
 - Code syntax highlighting palette inside docs is not formalized; documentation samples carry their own twoslash-style annotation system tokens (e.g. `{colors.brand-tag}`, `{colors.brand-annotate}`, `{colors.brand-warn}`) but the full highlight scheme is not enumerated
+
+## Motion & Interaction Dynamics (UISpecs 动效补全)
+
+- **高频工程响应**：列表行悬停、焦点环与快捷键导航控制在 `100–160ms cubic-bezier(0.22, 1, 0.36, 1)`；命令面板与模态窗按 `200–250ms` 进 / `150ms` 出（`scale(0.96) → 1`），右侧详情抽屉 `300ms` 进 / `220ms` 出。
+- **实用微交互**：复制 Token/命令使用 `icon-swap`（`200ms` 切打勾），配置保存使用 `success-check`（`550ms`），校验失败使用 `error-state-shake`（`6px` 短脉冲），详见 [ui-specs--motion-implementation.md](file:///Users/mac/workspace/active/UISpecs/content/motion/ui-specs--motion-implementation.md)。

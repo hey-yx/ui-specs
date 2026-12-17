@@ -248,3 +248,8 @@ Hero portrait uses `srcset` with desktop / mobile crops — desktop favors the f
 4. Default body to `{typography.body-md}`; reserve `{typography.body-lg}` for marketing leads.
 5. Keep the three-canvas rhythm (indigo / white / teal) — adding a fourth canvas color breaks the system.
 6. The closing teal band is non-negotiable — every marketing page resolves there.
+
+## Motion & Interaction Dynamics (UISpecs 动效补全)
+
+- **高频工程响应**：列表行悬停、焦点环与快捷键导航控制在 `100–160ms cubic-bezier(0.22, 1, 0.36, 1)`；命令面板与模态窗按 `200–250ms` 进 / `150ms` 出（`scale(0.96) → 1`），右侧详情抽屉 `300ms` 进 / `220ms` 出。
+- **实用微交互**：复制 Token/命令使用 `icon-swap`（`200ms` 切打勾），配置保存使用 `success-check`（`550ms`），校验失败使用 `error-state-shake`（`6px` 短脉冲），详见 [ui-specs--motion-implementation.md](file:///Users/mac/workspace/active/UISpecs/content/motion/ui-specs--motion-implementation.md)。

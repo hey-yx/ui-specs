@@ -13,7 +13,7 @@ const AFFINITY_RULES: Array<{ test: RegExp; layouts: string[] }> = [
     layouts: ['product--marketplace-feed-grid', 'product--commerce-detail-stage', 'product--faceted-search-grid', 'product--profile-showcase-hub'],
   },
   {
-    test: /pinterest|mydealz/i,
+    test: /pinterest/i,
     layouts: ['product--marketplace-feed-grid', 'product--faceted-search-grid'],
   },
   {
@@ -25,7 +25,7 @@ const AFFINITY_RULES: Array<{ test: RegExp; layouts: string[] }> = [
     layouts: ['product--centered-release-stage', 'product--three-column-triage'],
   },
   {
-    test: /umami|clickhouse|sentry|grafana|datadog|binance|coinbase|kraken|stripe|revolut|wise/i,
+    test: /umami|clickhouse|sentry|grafana|datadog|binance|coinbase|stripe|revolut|wise/i,
     layouts: ['product--cockpit-dashboard', 'product--single-task-form-receipt', 'product--pricing-matrix'],
   },
   {
@@ -51,6 +51,10 @@ const AFFINITY_RULES: Array<{ test: RegExp; layouts: string[] }> = [
   {
     test: /kuaidaili/i,
     layouts: ['product--cloud-console-workspace', 'product--pricing-matrix', 'product--cockpit-dashboard', 'product--docs-portal'],
+  },
+  {
+    test: /workbuddy-manager/i,
+    layouts: ['product--cockpit-dashboard', 'product--cloud-console-workspace', 'product--three-column-triage'],
   },
   {
     test: /workbuddy/i,

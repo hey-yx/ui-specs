@@ -319,3 +319,8 @@ The defining surface of Figma's marketing. Each is a full-content-width panel wi
 - Dark mode is not documented because the marketing site does not ship a dark theme — the closest analog is the navy color-block (`color-block-section-navy`) and the inverse-canvas footer.
 - Form-field error and validation styling is not visible on `/contact/` because no error states render in the static screenshot. Inputs have hairline borders and rounded `{rounded.md}` corners; error treatment is not documented.
 - The animated marquee-strip and color-block reveal animations are not documented (per the no-interaction policy).
+
+## Motion & Interaction Dynamics (UISpecs 动效补全)
+
+- **触感与画廊节奏**：卡片悬停微浮起与图片轻缩放使用 `220–320ms cubic-bezier(0.22, 1, 0.36, 1)`；多卡片网格入场交错 `40–55ms`，分段筛选器滑块 `250ms`。
+- **弹层与交互反馈**：模态窗/抽屉进 `250–350ms`、退场 `150–250ms`，配合 `icon-swap` 与 `toast-open-close`，详见 [ui-specs--motion-implementation.md](file:///Users/mac/workspace/active/UISpecs/content/motion/ui-specs--motion-implementation.md)。

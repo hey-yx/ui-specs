@@ -310,3 +310,9 @@ Linear's depth is carried by surface ladder + hairline borders. The brand resist
 - Light mode is not documented because the marketing site does not ship a light theme.
 - Linear's actual product UI uses a richer color-tag palette (red, orange, yellow, green, blue, purple) for issue priorities and project labels — those colors live in the in-product surfaces shown in mockups.
 - The custom display, text, and mono families are proprietary; an open-source substitute is acceptable.
+
+## Motion & Interaction Dynamics (UISpecs 动效补全)
+
+- **三档利落时长（上限 `400ms`）**：微交互与开关 `100–150ms`；下拉菜单、Tooltip 与 Tab 切换 `200–250ms`；大型抽屉/模态窗 `300–400ms`（严格避免超过 `400ms` 产生拖沓感）。
+- **进退不对称曲线**：入场采用快速减速 `cubic-bezier(0.16, 1, 0.3, 1)`；退场采用加速离开 `cubic-bezier(0.4, 0, 1, 1)`；默认平滑过渡 `cubic-bezier(0.4, 0, 0.2, 1)`。
+- **实用微交互**：`⌘K` 命令面板与分诊抽屉联动 [ui-specs--motion-implementation.md](file:///Users/mac/workspace/active/UISpecs/content/motion/ui-specs--motion-implementation.md) 的 `icon-swap` 与 `page-side-by-side`。

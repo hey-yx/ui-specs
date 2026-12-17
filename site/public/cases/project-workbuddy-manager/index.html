@@ -1,0 +1,1344 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>WorkBuddy Manager · 账号池与反代网关控制台（UISpecs 动效实测）</title>
+  <style>
+    :root {
+      --canvas: #FFFFFF;
+      --surface: #FFFFFF;
+      --muted: #F4F4F5;
+      --muted-hover: #E4E4E7;
+      --ink: #18181B;
+      --ink-muted: #71717A;
+      --primary: #27272A;
+      --on-primary: #FAFAFA;
+      --line: #E4E4E7;
+      --emerald: #059669;
+      --emerald-bg: rgba(5, 150, 105, 0.1);
+      --amber: #D97706;
+      --amber-bg: rgba(217, 119, 6, 0.1);
+      --red: #DC2626;
+      --red-bg: rgba(220, 38, 38, 0.1);
+      --blue: #2563EB;
+      --blue-bg: rgba(37, 99, 235, 0.1);
+      --badge-icon-bg: rgba(255, 255, 255, 0.75);
+      --dock-bg: rgba(255, 255, 255, 0.88);
+      --dock-shadow: 0 12px 32px -8px rgba(0, 0, 0, 0.12), 0 0 0 1px rgba(0, 0, 0, 0.06);
+      --ease-out: cubic-bezier(0.22, 1, 0.36, 1);
+      --ease-pop: cubic-bezier(0.34, 1.45, 0.64, 1);
+      --font-sans: Inter, 'Noto Sans SC', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+      --font-mono: ui-monospace, SFMono-Regular, Menlo, Monaco, Consolas, monospace;
+    }
+
+    html.dark {
+      --canvas: #09090B;
+      --surface: #18181B;
+      --muted: #27272A;
+      --muted-hover: #3F3F46;
+      --ink: #FAFAFA;
+      --ink-muted: #A1A1AA;
+      --primary: #E4E4E7;
+      --on-primary: #18181B;
+      --line: rgba(255, 255, 255, 0.1);
+      --emerald: #34D399;
+      --emerald-bg: rgba(52, 211, 153, 0.14);
+      --amber: #FBBF24;
+      --amber-bg: rgba(251, 191, 36, 0.14);
+      --red: #F87171;
+      --red-bg: rgba(248, 113, 113, 0.14);
+      --blue: #60A5FA;
+      --blue-bg: rgba(96, 165, 250, 0.14);
+      --badge-icon-bg: rgba(255, 255, 255, 0.06);
+      --dock-bg: rgba(24, 24, 27, 0.88);
+      --dock-shadow: 0 14px 36px -8px rgba(0, 0, 0, 0.5), 0 0 0 1px rgba(255, 255, 255, 0.1);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    html, body {
+      background: var(--canvas);
+      color: var(--ink);
+      font-family: var(--font-sans);
+      -webkit-font-smoothing: antialiased;
+      transition: background-color 220ms var(--ease-out), color 220ms var(--ease-out);
+      overflow-x: clip;
+    }
+
+    .tabular { font-variant-numeric: tabular-nums; }
+    .mono { font-family: var(--font-mono); }
+
+    /* 主容器：无侧栏居中 max-w-7xl，底部预留 pb-24 给 FloatingDock */
+    .shell {
+      width: 100%;
+      max-width: 1280px;
+      min-width: 0;
+      margin: 0 auto;
+      padding: 28px 16px 112px;
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 20px;
+    }
+    @media (min-width: 640px) { .shell { padding: 36px 24px 112px; } }
+    @media (min-width: 1024px) { .shell { padding: 40px 48px 112px; gap: 24px; } }
+
+    /* 右上角工具条：入口(⌘K) -> 状态(语言 / 池切换 / 暗色) */
+    .top-utility {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: flex-end;
+      gap: 8px;
+    }
+    .pill-btn {
+      height: 32px;
+      padding: 0 12px;
+      border-radius: 9999px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      color: var(--ink);
+      font-size: 12px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 6px;
+      cursor: pointer;
+      transition: background-color 150ms var(--ease-out), transform 150ms var(--ease-out);
+    }
+    .pill-btn:hover { background: var(--muted); }
+    .pill-btn:active { transform: scale(0.97); }
+    .kbd {
+      font-family: var(--font-mono);
+      font-size: 10px;
+      padding: 1px 5px;
+      border-radius: 4px;
+      background: var(--muted);
+      color: var(--ink-muted);
+    }
+
+    /* 滑动分段器 (Sliding Tabs) */
+    .segmented {
+      position: relative;
+      display: inline-flex;
+      padding: 3px;
+      border-radius: 9999px;
+      background: var(--muted);
+      border: 1px solid var(--line);
+      gap: 2px;
+    }
+    .segmented-thumb {
+      position: absolute;
+      top: 3px;
+      bottom: 3px;
+      left: 3px;
+      border-radius: 9999px;
+      background: var(--surface);
+      box-shadow: 0 1px 3px rgba(0, 0, 0, 0.08);
+      transition: transform 250ms var(--ease-out), width 250ms var(--ease-out);
+      pointer-events: none;
+    }
+    .segmented button {
+      position: relative;
+      z-index: 1;
+      border: 0;
+      background: transparent;
+      color: var(--ink-muted);
+      font-size: 12px;
+      font-weight: 500;
+      height: 24px;
+      padding: 0 10px;
+      border-radius: 9999px;
+      cursor: pointer;
+      transition: color 180ms var(--ease-out);
+      white-space: nowrap;
+    }
+    .segmented button[aria-selected="true"] { color: var(--ink); }
+
+    /* PageHeader 入场动效 (y: -6 -> 0, 300ms) */
+    .page-header {
+      display: flex;
+      flex-direction: column;
+      gap: 12px;
+      opacity: 0;
+      transform: translateY(-6px);
+      animation: headerEnter 300ms var(--ease-out) forwards;
+    }
+    @media (min-width: 640px) {
+      .page-header {
+        flex-direction: row;
+        align-items: flex-end;
+        justify-content: space-between;
+      }
+    }
+    @keyframes headerEnter {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .page-header h1 {
+      font-size: 18px;
+      font-weight: 600;
+      letter-spacing: -0.01em;
+    }
+    .page-header p {
+      margin-top: 4px;
+      font-size: 12px;
+      color: var(--ink-muted);
+    }
+
+    /* LDC 柔灰无边框 StatCard (rounded-[20px] bg-muted) */
+    .kpi-grid {
+      display: grid;
+      grid-template-columns: repeat(2, minmax(0, 1fr));
+      gap: 12px;
+    }
+    @media (min-width: 768px) {
+      .kpi-grid { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
+    }
+    .stat-card {
+      min-height: 92px;
+      border-radius: 20px;
+      background: var(--muted);
+      padding: 12px 16px;
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      opacity: 0;
+      transform: translateY(12px);
+      animation: cardEnter 350ms var(--ease-out) forwards;
+      transition: background-color 180ms var(--ease-out), transform 180ms var(--ease-out);
+    }
+    .stat-card:hover { transform: translateY(-1px); }
+    @keyframes cardEnter {
+      to { opacity: 1; transform: translateY(0); }
+    }
+    .stat-top {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 8px;
+    }
+    .stat-label {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      white-space: nowrap;
+      overflow: hidden;
+      text-overflow: ellipsis;
+    }
+    .stat-icon {
+      width: 24px;
+      height: 24px;
+      border-radius: 9999px;
+      background: var(--badge-icon-bg);
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .stat-value {
+      margin-top: 10px;
+      font-size: 24px;
+      font-weight: 600;
+      letter-spacing: -0.03em;
+      line-height: 1.15;
+    }
+    .stat-hint {
+      margin-top: 8px;
+      font-size: 11px;
+      color: var(--ink-muted);
+    }
+    .tone-emerald { color: var(--emerald); }
+    .tone-amber { color: var(--amber); }
+    .tone-blue { color: var(--blue); }
+    .tone-red { color: var(--red); }
+
+    /* 主面板：65% 趋势舞台 + 35% 网关实时状态 (Cockpit 骨架) */
+    .stage-grid {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr);
+      gap: 16px;
+    }
+    @media (min-width: 1024px) {
+      .stage-grid { grid-template-columns: minmax(0, 1.85fr) minmax(0, 1fr); }
+    }
+    .panel {
+      min-width: 0;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+      padding: 18px 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 14px;
+    }
+    .panel-head {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 10px;
+    }
+    .panel-title {
+      font-size: 14px;
+      font-weight: 600;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    /* SVG 折线图与交互十字线 */
+    .chart-wrap {
+      position: relative;
+      width: 100%;
+      height: 220px;
+    }
+    .chart-svg { width: 100%; height: 100%; overflow: visible; }
+    .chart-line {
+      fill: none;
+      stroke-width: 2;
+      stroke-linecap: round;
+      stroke-linejoin: round;
+      transition: stroke-dashoffset 650ms var(--ease-out);
+    }
+    .chart-tooltip {
+      position: absolute;
+      pointer-events: none;
+      padding: 8px 10px;
+      border-radius: 10px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.08);
+      font-size: 11px;
+      opacity: 0;
+      transform: translate(-50%, -8px);
+      transition: opacity 120ms var(--ease-out), transform 120ms var(--ease-out);
+      white-space: nowrap;
+      z-index: 5;
+    }
+    .chart-tooltip.visible { opacity: 1; transform: translate(-50%, -12px); }
+
+    /* 网关实时键值对 */
+    .kv-list { display: flex; flex-direction: column; }
+    .kv-row {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      padding: 9px 0;
+      border-bottom: 1px dashed var(--line);
+      font-size: 13px;
+    }
+    .kv-row:last-child { border-bottom: 0; }
+    .kv-k { color: var(--ink-muted); }
+    .kv-v { font-weight: 500; display: inline-flex; align-items: center; gap: 6px; }
+    .dot {
+      width: 7px;
+      height: 7px;
+      border-radius: 9999px;
+      display: inline-block;
+    }
+    .dot.pulse {
+      animation: pulseDot 2s ease-in-out infinite;
+    }
+    @keyframes pulseDot {
+      0%, 100% { box-shadow: 0 0 0 0 rgba(5, 150, 105, 0.35); }
+      50% { box-shadow: 0 0 0 5px rgba(5, 150, 105, 0); }
+    }
+
+    /* 账号池数据表（wb-first-left 对齐） */
+    .table-wrap {
+      width: 100%;
+      max-width: 100%;
+      min-width: 0;
+      overflow-x: auto;
+      -webkit-overflow-scrolling: touch;
+      border-radius: 16px;
+      border: 1px solid var(--line);
+      background: var(--surface);
+    }
+    table.wb-first-left {
+      width: 100%;
+      border-collapse: collapse;
+      font-size: 13px;
+      min-width: 760px;
+    }
+    table.wb-first-left th {
+      font-size: 11px;
+      font-weight: 500;
+      color: var(--ink-muted);
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+      white-space: nowrap;
+    }
+    table.wb-first-left td {
+      padding: 11px 14px;
+      border-bottom: 1px solid var(--line);
+      text-align: center;
+      vertical-align: middle;
+    }
+    table.wb-first-left tr:last-child td { border-bottom: 0; }
+    table.wb-first-left tbody tr {
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-out);
+    }
+    table.wb-first-left tbody tr:hover { background: var(--muted); }
+    table.wb-first-left th:first-child,
+    table.wb-first-left td:first-child { text-align: left; }
+
+    .acct-cell { display: inline-flex; align-items: center; gap: 10px; }
+    .avatar {
+      width: 28px;
+      height: 28px;
+      border-radius: 9999px;
+      background: var(--primary);
+      color: var(--on-primary);
+      font-size: 12px;
+      font-weight: 600;
+      display: grid;
+      place-items: center;
+      flex-shrink: 0;
+    }
+    .tag {
+      font-size: 11px;
+      padding: 2px 7px;
+      border-radius: 6px;
+      font-weight: 500;
+      display: inline-flex;
+      align-items: center;
+      gap: 4px;
+      white-space: nowrap;
+    }
+    .progress-track {
+      width: 110px;
+      height: 5px;
+      border-radius: 9999px;
+      background: var(--muted);
+      margin: 4px auto 0;
+      overflow: hidden;
+    }
+    .progress-fill {
+      height: 100%;
+      border-radius: 9999px;
+      transition: width 450ms var(--ease-out);
+    }
+
+    /* 16px Lucide 抗锯齿按钮图标 */
+    .icon-btn {
+      width: 30px;
+      height: 30px;
+      border-radius: 8px;
+      border: 1px solid transparent;
+      background: transparent;
+      color: var(--ink-muted);
+      display: inline-grid;
+      place-items: center;
+      cursor: pointer;
+      transition: background-color 140ms var(--ease-out), color 140ms var(--ease-out), transform 140ms var(--ease-out);
+    }
+    .icon-btn:hover { background: var(--muted-hover); color: var(--ink); }
+    .icon-btn:active { transform: scale(0.92); }
+    .icon-btn svg { width: 16px; height: 16px; }
+    .spin { animation: spin 700ms linear infinite; }
+    @keyframes spin { to { transform: rotate(360deg); } }
+
+    /* FloatingDock：底部可拖拽 + 固定模式 + macOS 图标放大 */
+    .dock-host {
+      position: fixed;
+      left: 50%;
+      bottom: 20px;
+      transform: translateX(-50%);
+      z-index: 40;
+      display: none;
+      touch-action: none;
+      user-select: none;
+    }
+    @media (min-width: 768px) { .dock-host { display: flex; } }
+    .dock-bar {
+      display: flex;
+      align-items: center;
+      gap: 6px;
+      padding: 8px 12px;
+      border-radius: 9999px;
+      background: var(--dock-bg);
+      backdrop-filter: blur(14px);
+      -webkit-backdrop-filter: blur(14px);
+      box-shadow: var(--dock-shadow);
+      transition: box-shadow 200ms var(--ease-out), transform 200ms var(--ease-out);
+    }
+    .dock-host.dragging .dock-bar {
+      transform: scale(1.03);
+      cursor: grabbing;
+    }
+    .dock-item {
+      position: relative;
+      width: 38px;
+      height: 38px;
+      border-radius: 9999px;
+      border: 0;
+      background: var(--muted);
+      color: var(--ink);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+      transform-origin: bottom center;
+      transition: background-color 160ms var(--ease-out), color 160ms var(--ease-out);
+      will-change: transform;
+    }
+    .dock-item.active {
+      background: var(--primary);
+      color: var(--on-primary);
+    }
+    .dock-item svg { width: 16px; height: 16px; }
+    .dock-tip {
+      position: absolute;
+      bottom: calc(100% + 10px);
+      left: 50%;
+      transform: translateX(-50%) translateY(4px);
+      padding: 4px 8px;
+      border-radius: 6px;
+      background: var(--ink);
+      color: var(--canvas);
+      font-size: 11px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms var(--ease-out) 0ms, transform 150ms var(--ease-out);
+    }
+    .dock-item:hover .dock-tip {
+      opacity: 1;
+      transform: translateX(-50%) translateY(0);
+    }
+    .dock-sep {
+      position: relative;
+      width: 1px;
+      height: 22px;
+      background: var(--line);
+      margin: 0 4px;
+    }
+    .dock-sep::after {
+      content: attr(data-group);
+      position: absolute;
+      bottom: calc(100% + 12px);
+      left: 50%;
+      transform: translateX(-50%);
+      padding: 2px 6px;
+      border-radius: 4px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      color: var(--ink-muted);
+      font-size: 10px;
+      white-space: nowrap;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 120ms var(--ease-out);
+    }
+    .dock-sep:hover::after { opacity: 1; }
+
+    /* 移动端 Dock 折叠按钮 */
+    .dock-mobile {
+      position: fixed;
+      right: 16px;
+      bottom: 16px;
+      z-index: 40;
+    }
+    @media (min-width: 768px) { .dock-mobile { display: none; } }
+    .dock-mobile-btn {
+      width: 44px;
+      height: 44px;
+      border-radius: 9999px;
+      border: 0;
+      background: var(--primary);
+      color: var(--on-primary);
+      box-shadow: var(--dock-shadow);
+      display: grid;
+      place-items: center;
+      cursor: pointer;
+    }
+    .dock-mobile-menu {
+      position: absolute;
+      right: 0;
+      bottom: 54px;
+      width: 210px;
+      max-height: min(70dvh, 420px);
+      overflow-y: auto;
+      padding: 8px;
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: var(--dock-shadow);
+      opacity: 0;
+      transform: translateY(8px) scale(0.96);
+      pointer-events: none;
+      transition: opacity 200ms var(--ease-out), transform 200ms var(--ease-out);
+    }
+    .dock-mobile-menu.open {
+      opacity: 1;
+      transform: translateY(0) scale(1);
+      pointer-events: auto;
+    }
+    .dock-mobile-group {
+      font-size: 10px;
+      color: var(--ink-muted);
+      padding: 6px 8px 3px;
+      border-top: 1px solid var(--line);
+      margin-top: 4px;
+    }
+    .dock-mobile-group:first-child { border-top: 0; margin-top: 0; }
+    .dock-mobile-item {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      font-size: 13px;
+      padding: 8px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      cursor: pointer;
+      text-align: left;
+    }
+    .dock-mobile-item:hover { background: var(--muted); }
+
+    /* 右侧详情抽屉 (400ms in / 350ms out) */
+    .drawer-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.28);
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 250ms var(--ease-out);
+      z-index: 50;
+    }
+    .drawer-backdrop.open { opacity: 1; pointer-events: auto; }
+    .drawer {
+      position: fixed;
+      top: 12px;
+      right: 12px;
+      bottom: 12px;
+      width: min(420px, calc(100vw - 24px));
+      border-radius: 18px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 20px 48px rgba(0, 0, 0, 0.16);
+      padding: 20px;
+      display: flex;
+      flex-direction: column;
+      gap: 16px;
+      z-index: 51;
+      transform: translateX(calc(100% + 24px));
+      transition: transform 350ms var(--ease-out);
+    }
+    .drawer.open {
+      transform: translateX(0);
+      transition: transform 400ms var(--ease-out);
+    }
+
+    /* ⌘K 命令面板 Modal (250ms in / 150ms out, scale 0.96 -> 1) */
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.32);
+      backdrop-filter: blur(4px);
+      display: grid;
+      place-items: center;
+      z-index: 60;
+      opacity: 0;
+      pointer-events: none;
+      transition: opacity 150ms var(--ease-out);
+    }
+    .modal-backdrop.open {
+      opacity: 1;
+      pointer-events: auto;
+      transition: opacity 250ms var(--ease-out);
+    }
+    .modal-card {
+      width: min(500px, calc(100vw - 32px));
+      border-radius: 16px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 24px 60px rgba(0, 0, 0, 0.22);
+      overflow: hidden;
+      transform: scale(0.96);
+      transition: transform 150ms var(--ease-out);
+    }
+    .modal-backdrop.open .modal-card {
+      transform: scale(1);
+      transition: transform 250ms var(--ease-out);
+    }
+    .cmd-input {
+      width: 100%;
+      border: 0;
+      border-bottom: 1px solid var(--line);
+      background: transparent;
+      color: var(--ink);
+      padding: 14px 16px;
+      font-size: 14px;
+      outline: none;
+    }
+    .cmd-list { padding: 6px; max-height: 280px; overflow-y: auto; }
+    .cmd-row {
+      width: 100%;
+      border: 0;
+      background: transparent;
+      color: var(--ink);
+      padding: 9px 10px;
+      border-radius: 8px;
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      font-size: 13px;
+      cursor: pointer;
+    }
+    .cmd-row:hover { background: var(--muted); }
+
+    /* Toast 通知 (350ms in / 250ms out) */
+    .toast-stack {
+      position: fixed;
+      top: 16px;
+      right: 16px;
+      z-index: 70;
+      display: flex;
+      flex-direction: column;
+      gap: 8px;
+      pointer-events: none;
+    }
+    .toast {
+      padding: 10px 14px;
+      border-radius: 12px;
+      background: var(--surface);
+      border: 1px solid var(--line);
+      box-shadow: 0 10px 28px rgba(0, 0, 0, 0.12);
+      font-size: 12px;
+      font-weight: 500;
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      opacity: 0;
+      transform: translateY(-10px) scale(0.97);
+      transition: opacity 250ms var(--ease-out), transform 350ms var(--ease-out);
+    }
+    .toast.show { opacity: 1; transform: translateY(0) scale(1); }
+
+    @media (prefers-reduced-motion: reduce) {
+      *, *::before, *::after { animation-duration: 0.01ms !important; transition-duration: 0.01ms !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="shell">
+    <!-- 右上角工具条：入口(⌘K) -> 状态(语言 / 账号池 / 暗色) -->
+    <div class="top-utility">
+      <button class="pill-btn" id="openCmdBtn" type="button">
+        <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><circle cx="11" cy="11" r="8"/><path d="m21 21-4.3-4.3"/></svg>
+        <span data-i18n="cmd">命令面板</span>
+        <span class="kbd">⌘K</span>
+      </button>
+
+      <div class="segmented" data-seg="lang" role="tablist">
+        <div class="segmented-thumb"></div>
+        <button type="button" role="tab" aria-selected="true" data-val="zh">简中</button>
+        <button type="button" role="tab" aria-selected="false" data-val="en">EN</button>
+      </div>
+
+      <div class="segmented" data-seg="realm" role="tablist">
+        <div class="segmented-thumb"></div>
+        <button type="button" role="tab" aria-selected="true" data-val="prod">正式池</button>
+        <button type="button" role="tab" aria-selected="false" data-val="canary">灰度池</button>
+      </div>
+
+      <button class="pill-btn" id="themeBtn" type="button" title="切换深浅色">
+        <svg id="themeIcon" width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M12 3a6 6 0 0 0 9 9 9 9 0 1 1-9-9Z"/></svg>
+        <span id="themeLabel">暗色</span>
+      </button>
+    </div>
+
+    <!-- PageHeader -->
+    <header class="page-header">
+      <div>
+        <h1 data-i18n="title">仪表盘 · WorkBuddy Manager</h1>
+        <p data-i18n="subtitle">账号池健康度、反代网关与今日用量总览（含 LDC 柔灰胶囊卡、Dock 磁吸与微交互实测）</p>
+      </div>
+      <div class="segmented" data-seg="range" role="tablist">
+        <div class="segmented-thumb"></div>
+        <button type="button" role="tab" aria-selected="false" data-val="7d">近 7 天</button>
+        <button type="button" role="tab" aria-selected="true" data-val="14d">近 14 天</button>
+        <button type="button" role="tab" aria-selected="false" data-val="30d">近 30 天</button>
+      </div>
+    </header>
+
+    <!-- 4 张 LDC 柔灰无边框 StatCard (交错入场 + CountingNumber 滚动) -->
+    <section class="kpi-grid" aria-label="核心健康指标">
+      <div class="stat-card" style="animation-delay: 0ms;">
+        <div class="stat-top">
+          <span class="stat-label" data-i18n="kpi1">在线可用账号</span>
+          <span class="stat-icon tone-emerald">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 11.08V12a10 10 0 1 1-5.93-9.14"/><path d="m9 11 3 3L22 4"/></svg>
+          </span>
+        </div>
+        <div class="stat-value tabular tone-emerald" data-count="10" data-suffix="/10">0</div>
+        <div class="stat-hint" data-i18n="kpi1Hint">全部通过健康探测</div>
+      </div>
+
+      <div class="stat-card" style="animation-delay: 55ms;">
+        <div class="stat-top">
+          <span class="stat-label" data-i18n="kpi2">今日调用次数</span>
+          <span class="stat-icon tone-amber">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+          </span>
+        </div>
+        <div class="stat-value tabular tone-amber" data-count="7706">0</div>
+        <div class="stat-hint">RPM 18.4 · 并发 4</div>
+      </div>
+
+      <div class="stat-card" style="animation-delay: 110ms;">
+        <div class="stat-top">
+          <span class="stat-label" data-i18n="kpi3">今日 Tokens</span>
+          <span class="stat-icon tone-blue">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 2v20M17 5H9.5a3.5 3.5 0 0 0 0 7h5a3.5 3.5 0 0 1 0 7H6"/></svg>
+          </span>
+        </div>
+        <div class="stat-value tabular tone-blue" data-count="320" data-scale="0.01" data-suffix="M">0</div>
+        <div class="stat-hint">均值 123.5 tok/s · 首字 3.58s</div>
+      </div>
+
+      <div class="stat-card" style="animation-delay: 165ms;">
+        <div class="stat-top">
+          <span class="stat-label" data-i18n="kpi4">24h 请求成功率</span>
+          <span class="stat-icon">
+            <svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+          </span>
+        </div>
+        <div class="stat-value tabular" data-count="994" data-scale="0.1" data-suffix="%">0</div>
+        <div class="stat-hint">失败 47 次 · 0 次熔断</div>
+      </div>
+    </section>
+
+    <!-- 主舞台：65% 近 14 天趋势图 + 35% 反代网关状态 -->
+    <section class="stage-grid">
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="m19 9-5 5-4-4-3 3"/></svg>
+            <span data-i18n="chartTitle">近 14 天调用与 Token 趋势</span>
+          </div>
+          <div class="segmented" data-seg="metric" role="tablist">
+            <div class="segmented-thumb"></div>
+            <button type="button" role="tab" aria-selected="true" data-val="calls">调用次数</button>
+            <button type="button" role="tab" aria-selected="false" data-val="credits">积分收支</button>
+          </div>
+        </div>
+        <div class="chart-wrap" id="chartWrap">
+          <svg class="chart-svg" id="trendSvg" viewBox="0 0 680 220" preserveAspectRatio="none"></svg>
+          <div class="chart-tooltip" id="chartTip"></div>
+        </div>
+      </div>
+
+      <div class="panel">
+        <div class="panel-head">
+          <div class="panel-title">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="20" height="8" x="2" y="2" rx="2"/><rect width="20" height="8" x="2" y="14" rx="2"/><line x1="6" x2="6.01" y1="6" y2="6"/><line x1="6" x2="6.01" y1="18" y2="18"/></svg>
+            <span data-i18n="gwTitle">反代网关运行态</span>
+          </div>
+          <span class="tag" style="background: var(--emerald-bg); color: var(--emerald);">
+            <span class="dot pulse" style="background: var(--emerald);"></span>
+            运行正常
+          </span>
+        </div>
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">上游调度器</span><span class="kv-v">workbuddy2api · 轮询</span></div>
+          <div class="kv-row"><span class="kv-k">并发 / 冷却</span><span class="kv-v tabular">4 并发 · 0 冷却</span></div>
+          <div class="kv-row"><span class="kv-k">Redis 模式</span><span class="kv-v">已启用（内存兜底）</span></div>
+          <div class="kv-row"><span class="kv-k">活跃 API 密钥</span><span class="kv-v tabular">12 个分组</span></div>
+          <div class="kv-row"><span class="kv-k">最近自动签到</span><span class="kv-v tabular">08:00 · +10 积分</span></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 账号池列表 (wb-first-left 首列左对齐，其余居中) -->
+    <section class="table-wrap" aria-label="账号池状态">
+      <table class="wb-first-left">
+        <thead>
+          <tr>
+            <th>账号</th>
+            <th>UID</th>
+            <th>状态</th>
+            <th>积分余额</th>
+            <th>Token 有效期</th>
+            <th>操作</th>
+          </tr>
+        </thead>
+        <tbody id="acctBody"></tbody>
+      </table>
+    </section>
+  </div>
+
+  <!-- 桌面端 FloatingDock：支持 macOS 放大 + 500ms 长按拖拽 + Pin 固定切换 -->
+  <div class="dock-host" id="dockHost">
+    <nav class="dock-bar" id="dockBar" aria-label="主导航">
+      <button class="dock-item active" data-route="dashboard" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><rect width="7" height="9" x="3" y="3" rx="1"/><rect width="7" height="5" x="14" y="3" rx="1"/><rect width="7" height="9" x="14" y="12" rx="1"/><rect width="7" height="5" x="3" y="16" rx="1"/></svg>
+        <span class="dock-tip">仪表盘</span>
+      </button>
+      <button class="dock-item" data-route="stats" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M3 3v18h18"/><path d="M18 17V9"/><path d="M13 17V5"/><path d="M8 17v-3"/></svg>
+        <span class="dock-tip">用量统计</span>
+      </button>
+
+      <div class="dock-sep" data-group="资源密钥"></div>
+
+      <button class="dock-item" data-route="accounts" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M16 21v-2a4 4 0 0 0-4-4H6a4 4 0 0 0-4 4v2"/><circle cx="9" cy="7" r="4"/><path d="M22 21v-2a4 4 0 0 0-3-3.87"/><path d="M16 3.13a4 4 0 0 1 0 7.75"/></svg>
+        <span class="dock-tip">账号池</span>
+      </button>
+      <button class="dock-item" data-route="keys" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><circle cx="7.5" cy="15.5" r="5.5"/><path d="m21 2-9.6 9.6"/><path d="m15.5 7.5 3 3L22 7l-3-3"/></svg>
+        <span class="dock-tip">API 密钥</span>
+      </button>
+      <button class="dock-item" data-route="models" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 8a2 2 0 0 0-1-1.73l-7-4a2 2 0 0 0-2 0l-7 4A2 2 0 0 0 3 8v8a2 2 0 0 0 1 1.73l7 4a2 2 0 0 0 2 0l7-4A2 2 0 0 0 21 16Z"/></svg>
+        <span class="dock-tip">模型列表</span>
+      </button>
+
+      <div class="dock-sep" data-group="网关安全"></div>
+
+      <button class="dock-item" data-route="logs" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><path d="M14 2v6h6"/><path d="M16 13H8"/><path d="M16 17H8"/></svg>
+        <span class="dock-tip">调用日志</span>
+      </button>
+      <button class="dock-item" data-route="security" type="button">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M12 22s8-4 8-10V5l-8-3-8 3v7c0 6 8 10 8 10"/></svg>
+        <span class="dock-tip">IP 防护</span>
+      </button>
+
+      <div class="dock-sep" data-group="底栏控制"></div>
+
+      <button class="dock-item" id="pinDockBtn" type="button" data-dock-no-drag="true">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="12" x2="12" y1="17" y2="22"/><path d="M5 17h14v-1.76a2 2 0 0 0-1.11-1.79l-1.78-.9A2 2 0 0 1 15 10.76V6h1a2 2 0 0 0 0-4H8a2 2 0 0 0 0 4h1v4.76a2 2 0 0 1-1.11 1.79l-1.78.9A2 2 0 0 0 5 15.24Z"/></svg>
+        <span class="dock-tip" id="pinTip">长按 500ms 可拖动 · 点此钉住/复位</span>
+      </button>
+    </nav>
+  </div>
+
+  <!-- 移动端折叠分组 Dock -->
+  <div class="dock-mobile">
+    <div class="dock-mobile-menu" id="mobileMenu">
+      <div class="dock-mobile-group">总览监控</div>
+      <button class="dock-mobile-item" data-route="dashboard" type="button">仪表盘</button>
+      <button class="dock-mobile-item" data-route="stats" type="button">用量统计</button>
+      <div class="dock-mobile-group">资源密钥</div>
+      <button class="dock-mobile-item" data-route="accounts" type="button">账号池</button>
+      <button class="dock-mobile-item" data-route="keys" type="button">API 密钥</button>
+      <div class="dock-mobile-group">网关安全</div>
+      <button class="dock-mobile-item" data-route="logs" type="button">调用日志</button>
+      <button class="dock-mobile-item" data-route="security" type="button">IP 防护</button>
+    </div>
+    <button class="dock-mobile-btn" id="mobileDockBtn" type="button" aria-label="展开导航">
+      <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><line x1="4" x2="20" y1="12" y2="12"/><line x1="4" x2="20" y1="6" y2="6"/><line x1="4" x2="20" y1="18" y2="18"/></svg>
+    </button>
+  </div>
+
+  <!-- 右侧账号详情抽屉 -->
+  <div class="drawer-backdrop" id="drawerBackdrop"></div>
+  <aside class="drawer" id="drawer" aria-label="账号详情">
+    <div style="display:flex;align-items:center;justify-content:space-between;">
+      <strong id="drawerTitle" style="font-size:15px;">账号详情</strong>
+      <button class="icon-btn" id="closeDrawerBtn" type="button" aria-label="关闭">
+        <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M18 6 6 18"/><path d="m6 6 12 12"/></svg>
+      </button>
+    </div>
+    <div id="drawerBody" style="font-size:13px;display:flex;flex-direction:column;gap:12px;"></div>
+  </aside>
+
+  <!-- ⌘K 命令面板 -->
+  <div class="modal-backdrop" id="cmdBackdrop">
+    <div class="modal-card" role="dialog" aria-label="命令面板">
+      <input class="cmd-input" id="cmdInput" placeholder="输入页面、账号名或动作（如 暗色 / 探测）..." />
+      <div class="cmd-list" id="cmdList"></div>
+    </div>
+  </div>
+
+  <!-- Toast 通知栈 -->
+  <div class="toast-stack" id="toastStack"></div>
+
+  <script>
+    const ACCOUNTS = [
+      { id: '04032ecc-7521-469a-9f2a-c592e0d6e3fb', name: '一叶知秋', tag: '微信', status: 'ok', credits: 1090, days: 27.9, pct: 93, ago: '3 小时前' },
+      { id: '189****8847', name: '189****8847', tag: '微信', status: 'ok', credits: 960, days: 26.8, pct: 89, ago: '5 小时前' },
+      { id: '132****0401', name: '132****0401', tag: 'QQ', status: 'ok', credits: 960, days: 27.2, pct: 90, ago: '1 天前' },
+      { id: 'b03ec2e0', name: 'b03ec2e0', tag: '邮箱', status: 'warn', credits: 120, days: 6.4, pct: 22, ago: '12 小时前' },
+      { id: 'a365c013', name: '柯生', tag: '微信', status: 'ok', credits: 900, days: 27.2, pct: 91, ago: '4 小时前' },
+      { id: '150****6948', name: '150****6948', tag: '微信', status: 'ok', credits: 960, days: 27.2, pct: 91, ago: '6 小时前' },
+      { id: '9f8e1a20', name: '鱼门海大富豪', tag: 'QQ', status: 'ok', credits: 760, days: 25.1, pct: 84, ago: '2 天前' },
+      { id: '181****7209', name: '181****7209', tag: '微信', status: 'ok', credits: 960, days: 27.1, pct: 90, ago: '8 小时前' },
+    ];
+
+    // 真实工作日峰谷数据（非 sin/cos 假波形）
+    const SERIES = {
+      calls: [
+        { d: '12-03', v: 4120 }, { d: '12-04', v: 5890 }, { d: '12-05', v: 6210 },
+        { d: '12-06', v: 5430 }, { d: '12-07', v: 3180 }, { d: '12-08', v: 2940 },
+        { d: '12-09', v: 6840 }, { d: '12-10', v: 7420 }, { d: '12-11', v: 7110 },
+        { d: '12-12', v: 8390 }, { d: '12-13', v: 7950 }, { d: '12-14', v: 4260 },
+        { d: '12-15', v: 5120 }, { d: '12-16', v: 7706 },
+      ],
+      credits: [
+        { d: '12-03', v: 180 }, { d: '12-04', v: 240 }, { d: '12-05', v: 210 },
+        { d: '12-06', v: 195 }, { d: '12-07', v: 110 }, { d: '12-08', v: 95 },
+        { d: '12-09', v: 260 }, { d: '12-10', v: 310 }, { d: '12-11', v: 290 },
+        { d: '12-12', v: 340 }, { d: '12-13', v: 305 }, { d: '12-14', v: 150 },
+        { d: '12-15', v: 220 }, { d: '12-16', v: 320 },
+      ],
+    };
+
+    const I18N = {
+      zh: {
+        cmd: '命令面板', title: '仪表盘 · WorkBuddy Manager',
+        subtitle: '账号池健康度、反代网关与今日用量总览（含 LDC 柔灰胶囊卡、Dock 磁吸与微交互实测）',
+        kpi1: '在线可用账号', kpi1Hint: '全部通过健康探测', kpi2: '今日调用次数', kpi3: '今日 Tokens', kpi4: '24h 请求成功率',
+        chartTitle: '近 14 天调用与 Token 趋势', gwTitle: '反代网关运行态',
+      },
+      en: {
+        cmd: 'Command', title: 'Dashboard · WorkBuddy Manager',
+        subtitle: 'Account pool health, reverse proxy gateway & daily usage overview',
+        kpi1: 'Healthy Accounts', kpi1Hint: 'All probes passed', kpi2: 'Requests Today', kpi3: 'Tokens Today', kpi4: '24h Success Rate',
+        chartTitle: '14-Day Request & Token Trend', gwTitle: 'Gateway Runtime',
+      }
+    };
+
+    function toast(msg, tone = 'emerald') {
+      const stack = document.getElementById('toastStack');
+      const el = document.createElement('div');
+      el.className = 'toast';
+      el.innerHTML = `<span class="dot" style="background:var(--${tone})"></span><span>${msg}</span>`;
+      stack.appendChild(el);
+      requestAnimationFrame(() => el.classList.add('show'));
+      setTimeout(() => {
+        el.classList.remove('show');
+        setTimeout(() => el.remove(), 260);
+      }, 2400);
+    }
+
+    // 1. CountingNumber 数字滚动动画 (easeOut)
+    function animateCounts(multiplier = 1) {
+      document.querySelectorAll('[data-count]').forEach((el) => {
+        const target = Math.round(Number(el.dataset.count) * multiplier);
+        const scale = Number(el.dataset.scale || 1);
+        const suffix = el.dataset.suffix || '';
+        const start = performance.now();
+        const dur = 520;
+        function tick(now) {
+          const p = Math.min(1, (now - start) / dur);
+          const eased = 1 - Math.pow(1 - p, 3);
+          const cur = target * eased * scale;
+          el.textContent = (scale < 1 ? cur.toFixed(1) : Math.round(cur).toLocaleString()) + suffix;
+          if (p < 1) requestAnimationFrame(tick);
+        }
+        requestAnimationFrame(tick);
+      });
+    }
+    animateCounts(1);
+
+    // 2. 分段滑块 (Sliding Tabs)
+    function initSegmented(seg, onChange) {
+      const thumb = seg.querySelector('.segmented-thumb');
+      const btns = [...seg.querySelectorAll('button')];
+      function sync(activeBtn) {
+        thumb.style.width = `${activeBtn.offsetWidth}px`;
+        thumb.style.transform = `translateX(${activeBtn.offsetLeft - 3}px)`;
+      }
+      sync(btns.find((b) => b.getAttribute('aria-selected') === 'true') || btns[0]);
+      btns.forEach((btn) => {
+        btn.addEventListener('click', () => {
+          btns.forEach((b) => b.setAttribute('aria-selected', String(b === btn)));
+          sync(btn);
+          onChange(btn.dataset.val);
+        });
+      });
+      window.addEventListener('resize', () => sync(btns.find((b) => b.getAttribute('aria-selected') === 'true')));
+    }
+
+    initSegmented(document.querySelector('[data-seg="lang"]'), (val) => {
+      document.querySelectorAll('[data-i18n]').forEach((el) => {
+        if (I18N[val][el.dataset.i18n]) el.textContent = I18N[val][el.dataset.i18n];
+      });
+    });
+    initSegmented(document.querySelector('[data-seg="realm"]'), (val) => {
+      animateCounts(val === 'canary' ? 0.45 : 1);
+      toast(`已切换至 ${val === 'canary' ? '灰度池' : '正式池'}`, 'blue');
+    });
+    initSegmented(document.querySelector('[data-seg="range"]'), (val) => {
+      animateCounts(val === '7d' ? 0.62 : val === '30d' ? 1.85 : 1);
+      toast(`时间窗已更新：${val}`);
+    });
+    let activeMetric = 'calls';
+    initSegmented(document.querySelector('[data-seg="metric"]'), (val) => {
+      activeMetric = val;
+      renderChart(val);
+    });
+
+    // 3. 暗色模式切换
+    const themeBtn = document.getElementById('themeBtn');
+    themeBtn.addEventListener('click', () => {
+      const isDark = document.documentElement.classList.toggle('dark');
+      document.getElementById('themeLabel').textContent = isDark ? '亮色' : '暗色';
+      toast(isDark ? '已切换为暗色工作台' : '已切换为亮色工作台', 'blue');
+    });
+
+    // 4. SVG 趋势图 + 动画绘制 + 交互十字线
+    function renderChart(key) {
+      const svg = document.getElementById('trendSvg');
+      const wrap = document.getElementById('chartWrap');
+      const tip = document.getElementById('chartTip');
+      const data = SERIES[key];
+      const W = 680, H = 220, padL = 36, padR = 14, padT = 16, padB = 26;
+      const maxV = Math.max(...data.map((d) => d.v)) * 1.12;
+      const pts = data.map((d, i) => ({
+        ...d,
+        x: padL + (i / (data.length - 1)) * (W - padL - padR),
+        y: padT + (1 - d.v / maxV) * (H - padT - padB),
+      }));
+      const lineColor = key === 'calls' ? 'var(--amber)' : 'var(--emerald)';
+      const pathD = pts.map((p, i) => `${i === 0 ? 'M' : 'L'}${p.x.toFixed(1)},${p.y.toFixed(1)}`).join(' ');
+      const areaD = `${pathD} L${pts[pts.length - 1].x.toFixed(1)},${H - padB} L${pts[0].x.toFixed(1)},${H - padB} Z`;
+
+      const gridLines = [0, 0.25, 0.5, 0.75, 1].map((r) => {
+        const y = padT + (1 - r) * (H - padT - padB);
+        const val = Math.round(maxV * r);
+        return `<line x1="${padL}" x2="${W - padR}" y1="${y}" y2="${y}" stroke="var(--line)" stroke-dasharray="3 3" />
+                <text x="${padL - 6}" y="${y + 4}" text-anchor="end" font-size="10" fill="var(--ink-muted)">${val >= 1000 ? (val / 1000).toFixed(1) + 'k' : val}</text>`;
+      }).join('');
+
+      const xLabels = pts.filter((_, i) => i % 3 === 0 || i === pts.length - 1)
+        .map((p) => `<text x="${p.x}" y="${H - 6}" text-anchor="middle" font-size="10" fill="var(--ink-muted)">${p.d}</text>`).join('');
+
+      svg.innerHTML = `
+        <defs>
+          <linearGradient id="areaGrad" x1="0" y1="0" x2="0" y2="1">
+            <stop offset="0%" stop-color="${lineColor}" stop-opacity="0.22"/>
+            <stop offset="100%" stop-color="${lineColor}" stop-opacity="0"/>
+          </linearGradient>
+        </defs>
+        ${gridLines}
+        ${xLabels}
+        <path d="${areaD}" fill="url(#areaGrad)" />
+        <path id="mainLine" class="chart-line" d="${pathD}" stroke="${lineColor}" />
+        <line id="crosshair" x1="0" x2="0" y1="${padT}" y2="${H - padB}" stroke="var(--ink-muted)" stroke-dasharray="2 2" opacity="0" />
+        <circle id="hoverDot" r="4" fill="${lineColor}" stroke="var(--surface)" stroke-width="2" opacity="0" />
+      `;
+
+      const mainLine = document.getElementById('mainLine');
+      const len = mainLine.getTotalLength();
+      mainLine.style.strokeDasharray = len;
+      mainLine.style.strokeDashoffset = len;
+      requestAnimationFrame(() => { mainLine.style.strokeDashoffset = '0'; });
+
+      wrap.onmousemove = (e) => {
+        const rect = wrap.getBoundingClientRect();
+        const rx = ((e.clientX - rect.left) / rect.width) * W;
+        let nearest = pts[0];
+        for (const p of pts) if (Math.abs(p.x - rx) < Math.abs(nearest.x - rx)) nearest = p;
+        const ch = document.getElementById('crosshair');
+        const dot = document.getElementById('hoverDot');
+        ch.setAttribute('x1', nearest.x); ch.setAttribute('x2', nearest.x); ch.setAttribute('opacity', '0.6');
+        dot.setAttribute('cx', nearest.x); dot.setAttribute('cy', nearest.y); dot.setAttribute('opacity', '1');
+        tip.style.left = `${(nearest.x / W) * 100}%`;
+        tip.style.top = `${(nearest.y / H) * 100}%`;
+        tip.innerHTML = `<div style="color:var(--ink-muted)">${nearest.d}</div><strong class="tabular">${nearest.v.toLocaleString()}</strong> ${key === 'calls' ? '次调用' : '积分'}`;
+        tip.classList.add('visible');
+      };
+      wrap.onmouseleave = () => {
+        tip.classList.remove('visible');
+        document.getElementById('crosshair')?.setAttribute('opacity', '0');
+        document.getElementById('hoverDot')?.setAttribute('opacity', '0');
+      };
+    }
+    renderChart('calls');
+
+    // 5. 账号池表格渲染 + 探测成功打勾微交互 + 抽屉
+    const acctBody = document.getElementById('acctBody');
+    function renderAccounts() {
+      acctBody.innerHTML = ACCOUNTS.map((a, idx) => `
+        <tr data-idx="${idx}">
+          <td>
+            <div class="acct-cell">
+              <div class="avatar">${a.name.slice(0, 1)}</div>
+              <div>
+                <div style="font-weight:500;">${a.name}</div>
+                <div style="font-size:11px;color:var(--ink-muted);">${a.tag}</div>
+              </div>
+            </div>
+          </td>
+          <td class="mono" style="font-size:12px;color:var(--ink-muted);">${a.id}</td>
+          <td>
+            <span class="tag" style="background:${a.status === 'ok' ? 'var(--emerald-bg)' : 'var(--amber-bg)'};color:${a.status === 'ok' ? 'var(--emerald)' : 'var(--amber)'}">
+              <span class="dot" style="background:currentColor;"></span>
+              ${a.status === 'ok' ? '可用' : '临期'}
+            </span>
+          </td>
+          <td class="tabular" style="font-weight:600;">${a.credits.toLocaleString()}</td>
+          <td>
+            <div class="tabular" style="font-size:12px;color:${a.pct < 30 ? 'var(--amber)' : 'var(--emerald)'};">${a.days} 天</div>
+            <div class="progress-track"><div class="progress-fill" style="width:${a.pct}%;background:${a.pct < 30 ? 'var(--amber)' : 'var(--emerald)'};"></div></div>
+            <div style="font-size:10px;color:var(--ink-muted);margin-top:2px;">最后续期 ${a.ago}</div>
+          </td>
+          <td>
+            <button class="icon-btn probe-btn" data-idx="${idx}" type="button" title="探测连通性">
+              <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M22 12h-4l-3 9L9 3l-3 9H2"/></svg>
+            </button>
+          </td>
+        </tr>
+      `).join('');
+
+      acctBody.querySelectorAll('tr').forEach((tr) => {
+        tr.addEventListener('click', (e) => {
+          if (e.target.closest('.probe-btn')) return;
+          openDrawer(ACCOUNTS[Number(tr.dataset.idx)]);
+        });
+      });
+
+      acctBody.querySelectorAll('.probe-btn').forEach((btn) => {
+        btn.addEventListener('click', (e) => {
+          e.stopPropagation();
+          const a = ACCOUNTS[Number(btn.dataset.idx)];
+          btn.innerHTML = `<svg class="spin" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 12a9 9 0 1 1-6.219-8.56"/></svg>`;
+          setTimeout(() => {
+            btn.style.color = 'var(--emerald)';
+            btn.innerHTML = `<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M20 6 9 17l-5-5"/></svg>`;
+            toast(`账号 ${a.name} 探测成功 · 延迟 142ms`);
+          }, 550);
+        });
+      });
+    }
+    renderAccounts();
+
+    // 抽屉开关
+    const drawer = document.getElementById('drawer');
+    const drawerBackdrop = document.getElementById('drawerBackdrop');
+    function openDrawer(a) {
+      document.getElementById('drawerTitle').textContent = `${a.name} · 账号详情`;
+      document.getElementById('drawerBody').innerHTML = `
+        <div class="kv-list">
+          <div class="kv-row"><span class="kv-k">UID</span><span class="kv-v mono" style="font-size:12px;">${a.id}</span></div>
+          <div class="kv-row"><span class="kv-k">登录渠道</span><span class="kv-v">${a.tag}</span></div>
+          <div class="kv-row"><span class="kv-k">积分余额</span><span class="kv-v tabular">${a.credits.toLocaleString()}</span></div>
+          <div class="kv-row"><span class="kv-k">Token 剩余</span><span class="kv-v tabular">${a.days} 天（${a.ago}续期）</span></div>
+        </div>
+        <button class="pill-btn" style="justify-content:center;background:var(--primary);color:var(--on-primary);border-color:transparent;" onclick="toast('已为 ${a.name} 触发手动签到 +10 积分')">立即手动签到</button>
+      `;
+      drawer.classList.add('open');
+      drawerBackdrop.classList.add('open');
+    }
+    function closeDrawer() {
+      drawer.classList.remove('open');
+      drawerBackdrop.classList.remove('open');
+    }
+    document.getElementById('closeDrawerBtn').onclick = closeDrawer;
+    drawerBackdrop.onclick = closeDrawer;
+
+    // 6. FloatingDock：macOS 放大 + 500ms 长按拖拽 + Pin 固定复位
+    const dockHost = document.getElementById('dockHost');
+    const dockBar = document.getElementById('dockBar');
+    const dockItems = [...dockBar.querySelectorAll('.dock-item')];
+    let dockPinned = false;
+
+    dockBar.addEventListener('mousemove', (e) => {
+      dockItems.forEach((item) => {
+        const r = item.getBoundingClientRect();
+        const cx = r.left + r.width / 2;
+        const dist = Math.abs(e.clientX - cx);
+        const scale = Math.max(1, 1.38 - dist / 110);
+        const lift = (scale - 1) * -14;
+        item.style.transform = `translateY(${lift.toFixed(1)}px) scale(${scale.toFixed(2)})`;
+      });
+    });
+    dockBar.addEventListener('mouseleave', () => {
+      dockItems.forEach((item) => { item.style.transform = ''; });
+    });
+
+    dockItems.forEach((item) => {
+      if (!item.dataset.route) return;
+      item.addEventListener('click', () => {
+        dockItems.forEach((i) => i.classList.remove('active'));
+        item.classList.add('active');
+        toast(`切换视图：${item.querySelector('.dock-tip').textContent}`, 'blue');
+      });
+    });
+
+    // 500ms 长按拖拽逻辑
+    let pressTimer = null, dragging = false, startX = 0, startY = 0, baseLeft = 0, baseTop = 0;
+    dockHost.addEventListener('pointerdown', (e) => {
+      if (dockPinned || e.target.closest('[data-dock-no-drag="true"]')) return;
+      startX = e.clientX; startY = e.clientY;
+      const rect = dockHost.getBoundingClientRect();
+      baseLeft = rect.left; baseTop = rect.top;
+      pressTimer = setTimeout(() => {
+        dragging = true;
+        dockHost.classList.add('dragging');
+        dockHost.style.transform = 'none';
+        dockHost.style.bottom = 'auto';
+        dockHost.style.left = `${baseLeft}px`;
+        dockHost.style.top = `${baseTop}px`;
+      }, 500);
+    });
+    window.addEventListener('pointermove', (e) => {
+      if (pressTimer && (Math.abs(e.clientX - startX) > 8 || Math.abs(e.clientY - startY) > 8)) {
+        clearTimeout(pressTimer); pressTimer = null;
+      }
+      if (!dragging) return;
+      const nx = Math.max(16, Math.min(window.innerWidth - dockHost.offsetWidth - 16, baseLeft + e.clientX - startX));
+      const ny = Math.max(16, Math.min(window.innerHeight - dockHost.offsetHeight - 16, baseTop + e.clientY - startY));
+      dockHost.style.left = `${nx}px`;
+      dockHost.style.top = `${ny}px`;
+    });
+    window.addEventListener('pointerup', () => {
+      if (pressTimer) { clearTimeout(pressTimer); pressTimer = null; }
+      if (dragging) {
+        dragging = false;
+        dockHost.classList.remove('dragging');
+        toast('Dock 位置已更新（点图钉可复位）', 'blue');
+      }
+    });
+
+    document.getElementById('pinDockBtn').addEventListener('click', () => {
+      dockPinned = !dockPinned;
+      dockHost.style.left = '50%';
+      dockHost.style.top = 'auto';
+      dockHost.style.bottom = '20px';
+      dockHost.style.transform = 'translateX(-50%)';
+      document.getElementById('pinTip').textContent = dockPinned ? '已固定底部居中 · 点此恢复自由拖动' : '长按 500ms 可拖动 · 点此钉住/复位';
+      toast(dockPinned ? '底栏已固定于底部居中' : '底栏已恢复可拖动模式', 'blue');
+    });
+
+    // 移动端 Dock 展开
+    const mobileMenu = document.getElementById('mobileMenu');
+    document.getElementById('mobileDockBtn').addEventListener('click', () => {
+      mobileMenu.classList.toggle('open');
+    });
+
+    // 7. ⌘K 命令面板
+    const cmdBackdrop = document.getElementById('cmdBackdrop');
+    const cmdInput = document.getElementById('cmdInput');
+    const cmdList = document.getElementById('cmdList');
+    const CMDS = [
+      { label: '切换深浅色主题', action: () => themeBtn.click() },
+      { label: '固定 / 复位底部 Dock 栏', action: () => document.getElementById('pinDockBtn').click() },
+      ...ACCOUNTS.slice(0, 4).map((a) => ({ label: `查看账号：${a.name}`, action: () => openDrawer(a) })),
+    ];
+    function renderCmds(q = '') {
+      const filtered = CMDS.filter((c) => c.label.toLowerCase().includes(q.toLowerCase()));
+      cmdList.innerHTML = filtered.map((c, i) => `<button class="cmd-row" data-ci="${i}" type="button"><span>${c.label}</span><span class="kbd">Enter</span></button>`).join('');
+      cmdList.querySelectorAll('.cmd-row').forEach((btn, i) => {
+        btn.onclick = () => { closeCmd(); filtered[i].action(); };
+      });
+    }
+    function openCmd() { renderCmds(); cmdBackdrop.classList.add('open'); setTimeout(() => cmdInput.focus(), 60); }
+    function closeCmd() { cmdBackdrop.classList.remove('open'); }
+    document.getElementById('openCmdBtn').onclick = openCmd;
+    cmdBackdrop.onclick = (e) => { if (e.target === cmdBackdrop) closeCmd(); };
+    cmdInput.oninput = (e) => renderCmds(e.target.value);
+    window.addEventListener('keydown', (e) => {
+      if ((e.metaKey || e.ctrlKey) && e.key.toLowerCase() === 'k') { e.preventDefault(); openCmd(); }
+      if (e.key === 'Escape') { closeCmd(); closeDrawer(); }
+    });
+  </script>
+</body>
+</html>

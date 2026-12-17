@@ -4,7 +4,7 @@
 
 # UISpecs
 
-让 AI 只从官方与参考网站原文取数值来实现组件和页面，再配合 6 个 UI Skill 自动补全规格、塑造三阶表面质感并去掉 AI Slop 味。采用 **Product Layout（16 套产品布局骨架）× 全库 Brand（单源锁定 Token）** 正交定型（无官方组件库的 React + Tailwind 工程统一配 `shadcn/ui` 原语底座）；模式、组件交互、图表、无障碍、版式与动效（`content/motion/`）全品牌通用，具体数值严格从选中 Brand 单源取。
+让 AI 只从官方与参考网站原文取数值来实现组件和页面，再配合 6 个 UI Skill 自动补全规格、塑造三阶表面质感并去掉 AI Slop 味。采用 **Product Layout（19 套产品布局骨架）× 全库 Brand（单源锁定 Token）** 正交定型（无官方组件库的 React + Tailwind 工程统一配 `shadcn/ui` 原语底座）；模式、组件交互、图表、无障碍、版式与动效（`content/motion/`）全品牌通用，具体数值严格从选中 Brand 单源取。
 
 ## 快速开始
 
@@ -38,7 +38,7 @@
 
 ## 常用首选 Brand 参照
 
-全库 [`content/brands/`](content/brands/)（80+ 品牌规范）均可按产品气质直接选用；以下列出 **8 套常用首选参照**，一个项目只锁一套 Brand，不跨源混用字阶和色板：
+全库 [`content/brands/`](content/brands/)（62 篇品牌规范）均可按产品气质直接选用；以下列出 **8 套常用首选参照**，一个项目只锁一套 Brand，不跨源混用字阶和色板：
 
 | 选型 ID | 适用语境 | 特点与技术栈说明 |
 | --- | --- | --- |
@@ -79,7 +79,7 @@
 | `/` | 全库目录、`⌘K` 全文搜索、首页「复制提示词」 |
 | `/s/<分区>/` | 按分类浏览规范原文与方法文章 |
 | `/starmap/` | 设计地图，按设计点与场景查必读清单 |
-| `/ai/layout-presets.json` | 16 套 Product Layout 的开箱即用 HTML/CSS 最小骨架预设 |
+| `/ai/layout-presets.json` | 19 套 Product Layout 的开箱即用 HTML/CSS 最小骨架预设 |
 | `/ai/guide.md` | 给 AI 读取的完整规范指南（JSON 版见 `/ai/guide.json`） |
 | `/ai/routing.json` | 给 AI 读取的选型与场景路由表 |
 

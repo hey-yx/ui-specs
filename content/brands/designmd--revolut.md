@@ -348,3 +348,8 @@ The system has **no traditional drop-shadow language**. Surfaces register depth 
 - Logged-in app surfaces (transactions, transfers, account settings) are out of scope — only the public marketing canvas is documented.
 - The wide accent palette (`{colors.accent-teal}` through `{colors.accent-brown}`) is captured from the extracted token set, but exact usage inside product illustrations varies per market and product line; document per-illustration rather than as system buttons.
 - Mobile-app screenshot art direction (phone bezels, status bars) is product-photography territory and not standardised as design tokens.
+
+## Motion & Interaction Dynamics (UISpecs 动效补全)
+
+- **资金与数值动效**：余额、汇率与行情跳动配合 `tabular-nums` 与 `number-pop-in`（`500ms cubic-bezier(0.34, 1.45, 0.64, 1)`）；Tab 滑块与筛选切换使用 `220–250ms cubic-bezier(0.22, 1, 0.36, 1)`。
+- **交易确认与风控反馈**：支付/转账确认使用 `success-check`（`550ms` SVG 勾线动画），输入校验报错使用 `error-state-shake`（`6px` 水平短抖动），详见 [ui-specs--motion-implementation.md](file:///Users/mac/workspace/active/UISpecs/content/motion/ui-specs--motion-implementation.md)。

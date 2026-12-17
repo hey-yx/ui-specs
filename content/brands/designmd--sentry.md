@@ -300,3 +300,8 @@ The site doesn't use traditional photography — it uses **illustrated stickers 
 - **双层左侧导航 + 顶栏**：固定一级 Rail `74px`（`65×61px` 图标+文字项）+ 可折叠二级侧边栏 `189px`（菜单项 `32px` 高，激活态淡紫底 + 细紫色圆角边框；折叠态 `translateX(-200px)` 移出）+ `49px` 顶部操作栏（`--top-bar-height: 49px`）。
 - **密集数据视图与控件**：筛选分段选择器 `36px` 高、智能搜索栏 `34px`（内置 `22px` Token Pill）、数据表头 `40px`（浅灰底 + 列分隔线）、密集数据行 `57px`（Audit Log 双行 `72.19px`）、KPI 2×2 卡片（`492×96px`）、Switch `40×24px`。
 - **运行时变量**：`--background: #FFFFFF`、`--foreground: #2F2E33`、`--accent-background: #7553FF`（品牌电光紫）、`--border: 1px solid #DADADC`、`--button-border-radius: 8px`、`--success-color: #008900`、`--error-color: #D50000`。
+
+## Motion & Interaction Dynamics (UISpecs 动效补全)
+
+- **高频工程响应**：列表行悬停、焦点环与快捷键导航控制在 `100–160ms cubic-bezier(0.22, 1, 0.36, 1)`；命令面板与模态窗按 `200–250ms` 进 / `150ms` 出（`scale(0.96) → 1`），右侧详情抽屉 `300ms` 进 / `220ms` 出。
+- **实用微交互**：复制 Token/命令使用 `icon-swap`（`200ms` 切打勾），配置保存使用 `success-check`（`550ms`），校验失败使用 `error-state-shake`（`6px` 短脉冲），详见 [ui-specs--motion-implementation.md](file:///Users/mac/workspace/active/UISpecs/content/motion/ui-specs--motion-implementation.md)。

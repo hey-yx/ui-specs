@@ -260,3 +260,8 @@ The system uses no heavy shadows. Depth comes from the saturated color contrast 
 - Animation and transition timings (3D illustration parallax on scroll, feature card entrance animations) are not in scope.
 - Form validation states beyond `{component.text-input-focused}` are not extracted.
 - The actual Clay product surface (in-app data tables, formula editor, agent builder) shares some tokens with the marketing site but adds many product-specific components that are out of scope.
+
+## Motion & Interaction Dynamics (UISpecs 动效补全)
+
+- **触感与画廊节奏**：卡片悬停微浮起与图片轻缩放使用 `220–320ms cubic-bezier(0.22, 1, 0.36, 1)`；多卡片网格入场交错 `40–55ms`，分段筛选器滑块 `250ms`。
+- **弹层与交互反馈**：模态窗/抽屉进 `250–350ms`、退场 `150–250ms`，配合 `icon-swap` 与 `toast-open-close`，详见 [ui-specs--motion-implementation.md](file:///Users/mac/workspace/active/UISpecs/content/motion/ui-specs--motion-implementation.md)。

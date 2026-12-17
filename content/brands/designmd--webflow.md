@@ -291,3 +291,8 @@ Buttons render at ~44 px (12 px vertical padding + 25.6 px line-height). WCAG AA
 | Mobile-Large | 479–767px | Same as Mobile. |
 | Tablet | 768–991px | 2-up grids. |
 | Desktop | ≥ 992px | Full multi-up grids. |
+
+## Motion & Interaction Dynamics (UISpecs 动效补全)
+
+- **触感与画廊节奏**：卡片悬停微浮起与图片轻缩放使用 `220–320ms cubic-bezier(0.22, 1, 0.36, 1)`；多卡片网格入场交错 `40–55ms`，分段筛选器滑块 `250ms`。
+- **弹层与交互反馈**：模态窗/抽屉进 `250–350ms`、退场 `150–250ms`，配合 `icon-swap` 与 `toast-open-close`，详见 [ui-specs--motion-implementation.md](file:///Users/mac/workspace/active/UISpecs/content/motion/ui-specs--motion-implementation.md)。

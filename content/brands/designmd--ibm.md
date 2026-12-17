@@ -302,3 +302,10 @@ The brand commits to flat 0px corners. The other tokens exist for product / mobi
 - Form-field error and validation styling is documented in Carbon docs; the inspected pages didn't render error states.
 - Dark mode is documented in Carbon as Gray-100 theme but isn't exposed on these marketing pages — only the footer inverts. The full dark theme is a separate Carbon palette not extracted here.
 - The community.ibm.com sub-domain uses a different chrome (community-platform white-label) that approximates Carbon but isn't strict — the documented system applies to ibm.com proper.
+
+## Motion & Interaction Dynamics (UISpecs 动效补全)
+
+> 官方一手动效规范已收录于 [carbondesignsystem.com--motion.md](file:///Users/mac/workspace/active/UISpecs/content/motion/carbondesignsystem.com--motion.md) 与 [carbondesignsystem.com--motion-choreography.md](file:///Users/mac/workspace/active/UISpecs/content/motion/carbondesignsystem.com--motion-choreography.md)：
+
+- **Carbon Productive Motion（生产力动效）**：高频企业控台首选 Productive 曲线（`cubic-bezier(0.2, 0, 0.38, 0.9)`），微交互 `70–110ms`、组件展开/抽屉 `150–240ms`，克制、精确、不抢注意力。
+- **Expressive Motion（展示型动效）**：仅用于页面级大型转场或空态引导，使用 Expressive 曲线（`cubic-bezier(0.4, 0.14, 0.3, 1)`）。

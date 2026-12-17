@@ -272,3 +272,10 @@ Photography uses responsive `srcset` with art-direction crops at major breakpoin
 5. Default body to `{typography.body-md}`; reserve `{typography.body-lg}` for marketing leads.
 6. Keep the two canvas tracks separated — when designing a new page, choose cinematic OR transactional, not both.
 7. The pill shape is non-negotiable; new button variants vary in fill / border / canvas, never in shape.
+
+## Motion & Interaction Dynamics (UISpecs 动效补全)
+
+> 官方一手动效规范已收录于 [polaris.shopify.com--motion.md](file:///Users/mac/workspace/active/UISpecs/content/motion/polaris.shopify.com--motion.md) 与 [polaris.shopify.com--creating-motion.md](file:///Users/mac/workspace/active/UISpecs/content/motion/polaris.shopify.com--creating-motion.md)：
+
+- **Polaris 官方时长与曲线**：遵循 Polaris 商家后台克制原则——快速微交互 `100–150ms`，标准弹层与抽屉 `200–300ms`，使用轻快减速曲线并尊重 `prefers-reduced-motion`。
+- **电商交易反馈**：结账与库存操作联动 [ui-specs--motion-implementation.md](file:///Users/mac/workspace/active/UISpecs/content/motion/ui-specs--motion-implementation.md) 的 `success-check` 与 `error-state-shake`。

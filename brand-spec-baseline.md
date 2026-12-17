@@ -1,6 +1,6 @@
 # `content/brands/` 最小必填章节基线与缺口审计
 
-> 适用范围：`content/brands/designmd--*.md`（共 89 篇）。兼容目前库内三种标题体系（标准英文 `Overview`、编号英文 `1. Visual Theme...`、中文实测 `概览`），按语义维度校验完整性。
+> 适用范围：`content/brands/designmd--*.md`（共 62 篇）。兼容目前库内三种标题体系（标准英文 `Overview`、编号英文 `1. Visual Theme...`、中文实测 `概览`），按语义维度校验完整性。
 
 ## 1. 最小必填章节基线（7+1 维）
 
@@ -17,7 +17,7 @@
 | 7 | **禁忌与适用边界** | `Do's and Don'ts` / `7. Do's and Don'ts` / `边界` / `适用边界` | 明确不可做的反模式、不适用场景 |
 | +1 | **响应式降级**（推荐必填） | `Responsive Behavior` / `8. Responsive Behavior` / `响应式行为` | 断点（如 `< 768px`）与移动端布局/字号收缩规则 |
 
-## 2. 全库缺口审计结果（89 篇）
+## 2. 全库缺口审计结果（62 篇）
 
 - **8 项全部达标**：**89 / 89（零缺口）**
   - 已完成补齐：`designmd--airbnb.md`（补充 `Do's and Don'ts`）、`designmd--family.co.md` 与 `designmd--typeless.md`（补充 `组件语言` 与 `响应式行为`）、4 篇中文实测站（补充 `响应式行为`）以及 22 篇 `VoltAgent` 品牌文档（将各自 `Layout` 内的 `Breakpoints` 数据升格为独立 `Responsive Behavior` 章节）。

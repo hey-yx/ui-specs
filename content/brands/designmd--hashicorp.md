@@ -323,3 +323,8 @@ The product chromatic level isn't a "modal lift" — it's an identity device. A 
 - Form-field error and validation styling is not visible on the inspected pages.
 - Dark mode is the only marketing mode — light-mode adaptation is not documented.
 - Product-card variants for Consul, Nomad, Vagrant, and Boundary follow the documented Terraform / Vault / Waypoint pattern but are referenced in prose only; if they need formal entries they can be added as `product-card-consul`, `product-card-nomad`, etc.
+
+## Motion & Interaction Dynamics (UISpecs 动效补全)
+
+- **高频工程响应**：列表行悬停、焦点环与快捷键导航控制在 `100–160ms cubic-bezier(0.22, 1, 0.36, 1)`；命令面板与模态窗按 `200–250ms` 进 / `150ms` 出（`scale(0.96) → 1`），右侧详情抽屉 `300ms` 进 / `220ms` 出。
+- **实用微交互**：复制 Token/命令使用 `icon-swap`（`200ms` 切打勾），配置保存使用 `success-check`（`550ms`），校验失败使用 `error-state-shake`（`6px` 短脉冲），详见 [ui-specs--motion-implementation.md](file:///Users/mac/workspace/active/UISpecs/content/motion/ui-specs--motion-implementation.md)。

@@ -328,8 +328,7 @@
       ],
       "articles": [
         "brands/designmd--claude.md",
-        "brands/designmd--linear.app.md",
-        "brands/designmd--x.ai.md"
+        "brands/designmd--linear.app.md"
       ],
       "checks": [
         {
@@ -340,72 +339,17 @@
       ]
     },
     {
-      "id": "brands-bmw",
-      "name": "BMW双线语言",
-      "domain": "brands",
-      "select": "车企官网要给母品牌和性能子品牌分线立语言时选它。母品牌走奶白底加企业蓝的稳健商务风，M 系换近黑底配白色大写标题，靠整车赛道摄影发力，一点装饰色都不用。",
-      "tasks": [
-        "s13",
-        "s11"
-      ],
-      "articles": [
-        "brands/designmd--bmw.md",
-        "brands/designmd--bmw-m.md"
-      ],
-      "checks": [
-        {
-          "q": "母品牌里承担所有主 CTA 的唯一行动主色是哪个色值？",
-          "a": "BMW corporate blue (`{colors.primary}` — #1c69d4) acts as the single primary action color.",
-          "cite": "content/brands/designmd--bmw.md:28"
-        },
-        {
-          "q": "BMW M 系页面用什么底色、标题用什么写法和颜色？",
-          "a": "BMW M's marketing surface is a near-pure black canvas (`{colors.canvas}` — #000) holding white BMW Type Next Latin headlines in **confident UPPERCASE**.",
-          "cite": "content/brands/designmd--bmw-m.md:18"
-        }
-      ]
-    },
-    {
-      "id": "brands-supercar",
-      "name": "超跑黑金气质",
-      "domain": "brands",
-      "select": "做高端汽车或奢侈品营销页、想用黑暗加摄影当唯一冲击力时选它。Ferrari 近黑底配纯白标题，Lamborghini 用不妥协的纯黑配金黄，Bugatti 在纯黑底上加大写宽字距标题和三套定制字体。",
-      "tasks": [
-        "s13",
-        "s11"
-      ],
-      "articles": [
-        "brands/designmd--ferrari.md",
-        "brands/designmd--lamborghini.md",
-        "brands/designmd--bugatti.md"
-      ],
-      "checks": [
-        {
-          "q": "布加迪的展示级标题在大小写和字距上怎么处理？",
-          "a": "All display headlines are UPPERCASE with wide letter-spacing (2-4px).",
-          "cite": "content/brands/designmd--bugatti.md:27"
-        },
-        {
-          "q": "法拉利官网的页面底色能不能用纯黑？",
-          "a": "Don't use pure black canvas. The brand canvas is `{colors.canvas}` (#181818) — slightly warm.",
-          "cite": "content/brands/designmd--ferrari.md:233"
-        }
-      ]
-    },
-    {
       "id": "brands-crypto",
       "name": "加密交易平台",
       "domain": "brands",
-      "select": "做交易、金融或博彩高密度数据界面选它。Binance 深黑底用品牌黄扛所有主按钮，Coinbase 白底把蓝克制到只点主行动上像正规金融服务，Kraken 用紫立专业感且红绿只留给涨跌，1win 近黑底用鲜绿做行动色撑满屏游戏砖与直播投注。",
+      "select": "做交易与金融高密度数据界面选它。Binance 深黑底用品牌黄扛所有主按钮，Coinbase 白底把蓝克制到只点主行动上像正规金融服务。",
       "tasks": [
         "s13",
         "s12"
       ],
       "articles": [
         "brands/designmd--binance.md",
-        "brands/designmd--coinbase.md",
-        "brands/designmd--kraken.md",
-        "brands/designmd--1win.md"
+        "brands/designmd--coinbase.md"
       ],
       "checks": [
         {
@@ -424,25 +368,18 @@
       "id": "brands-fintech",
       "name": "金融品牌质感",
       "domain": "brands",
-      "select": "做支付、银行、转账或理财类产品时选它，两种走向：高端年报质感与高数据密度信任感。Mastercard 用像年报纸张的灰奶油底加橙色信号，重要元素一律做成胶囊形；Mercury 在墨紫夜色首页和近白产品页之间切换，全靠一支靛蓝行动胶囊串起两界。Stripe 用深藏蓝墨色配电光靛，每页顶部放渐变雾；Wise 用超重的大标题配亮青柠；NerdWallet 用深绿加薄荷绿梯度撑起高密度对比表格。信任感来自克制的色板和数据密度。",
+      "select": "做支付、银行、转账或理财类产品时选它，两种走向：高端年报质感与高数据密度信任感。Mastercard 用像年报纸张的灰奶油底加橙色信号，重要元素一律做成胶囊形；Mercury 在墨紫夜色首页和近白产品页之间切换，全靠一支靛蓝行动胶囊串起两界。Stripe 用深藏蓝墨色配电光靛，每页顶部放渐变雾；Wise 用超重的大标题配亮青柠。信任感来自克制的色板和数据密度。",
       "tasks": [
         "s13",
         "s11"
       ],
       "articles": [
-        "brands/designmd--mastercard.md",
         "brands/designmd--mercury.md",
         "brands/designmd--stripe.md",
         "brands/designmd--wise.md",
-        "brands/designmd--revolut.md",
-        "brands/designmd--nerdwallet.md"
+        "brands/designmd--revolut.md"
       ],
       "checks": [
-        {
-          "q": "Mastercard 的大标题用什么字重、字距取多少？",
-          "a": "Headlines are set at a medium weight (500) with tight negative letter-spacing (-2%), giving them confidence without shouting.",
-          "cite": "content/brands/designmd--mastercard.md:24"
-        },
         {
           "q": "Mercury 在夜色首页和近白产品页这两界里，用哪一种颜色统一承担可点击动作？",
           "a": "One colour carries the actions in both worlds: Mercury Indigo (`{colors.primary}` — #5266eb).",
@@ -488,18 +425,12 @@
         "s11"
       ],
       "articles": [
-        "brands/designmd--composio.md",
         "brands/designmd--expo.md",
         "brands/designmd--mintlify.md",
         "brands/designmd--sentry.md",
         "brands/designmd--supabase.md"
       ],
       "checks": [
-        {
-          "q": "Composio 的 CTA 和卡片默认取哪个圆角档，各是多少 px？",
-          "a": "CTAs default to `{rounded.md}` (8px). Cards use `{rounded.lg}` or `{rounded.xl}`.",
-          "cite": "content/brands/designmd--composio.md:250"
-        },
         {
           "q": "Mintlify 的按钮该用全圆角还是方角，方角在这个语言里代表什么？",
           "a": "Pill-shaped buttons (`{rounded.full}`) always; squared buttons signal \"third-party widget\" in this language.",
@@ -572,15 +503,9 @@
       ],
       "articles": [
         "brands/designmd--airtable.md",
-        "brands/designmd--cal.md",
         "brands/designmd--intercom.md"
       ],
       "checks": [
-        {
-          "q": "Cal.com 展示字的字重固定在哪一档，禁用哪两档？",
-          "a": "Display weight stays at 600 across all sizes — never 700, never 500.",
-          "cite": "content/brands/designmd--cal.md:97"
-        },
         {
           "q": "Intercom 的 Fin Orange 允许出现在哪些位置？",
           "a": "Treat Fin Orange as a product accent: Fin CTA and Fin badge only.",
@@ -599,9 +524,7 @@
       ],
       "articles": [
         "brands/designmd--apple.md",
-        "brands/designmd--dji.md",
-        "brands/designmd--hp.md",
-        "brands/designmd--dell-1996.md"
+        "brands/designmd--dji.md"
       ],
       "checks": [
         {
@@ -627,10 +550,6 @@
       ],
       "articles": [
         "brands/designmd--ibm.md",
-        "brands/designmd--meta.md",
-        "brands/designmd--oracle.md",
-        "brands/designmd--sap.md",
-        "brands/designmd--vodafone.md",
         "brands/designmd--etax.chinatax.gov.cn.md"
       ],
       "checks": [
@@ -647,32 +566,6 @@
       ]
     },
     {
-      "id": "brands-editorial-feed",
-      "name": "资讯与信息流",
-      "domain": "brands",
-      "select": "做资讯站或高密度信息流选它。Al Jazeera 白纸平铺加密集 Roboto 标题堆栈、一色饱和橙做栏目标签条、突发新闻用直播红标记；mydealz 用品牌绿撑白卡瀑布流、每张价格卡带冷热温度条把价格变成情绪信号。",
-      "tasks": [
-        "s13",
-        "s2"
-      ],
-      "articles": [
-        "brands/designmd--aljazeera.md",
-        "brands/designmd--mydealz.md"
-      ],
-      "checks": [
-        {
-          "q": "Al Jazeera 的黑色胶囊按钮内边距多少，周围行距要保证什么？",
-          "a": "The black pills pad 6px 17px around 16px labels — keep their surrounding row spacing so targets clear 44×44.",
-          "cite": "content/brands/designmd--aljazeera.md:122"
-        },
-        {
-          "q": "mydealz 信息流卡片在默认状态下用不用重阴影？",
-          "a": "There are no heavy shadow stacks in the resting feed.",
-          "cite": "content/brands/designmd--mydealz.md:124"
-        }
-      ]
-    },
-    {
       "id": "brands-consumer-market",
       "name": "明快消费风格",
       "domain": "brands",
@@ -684,7 +577,7 @@
       "articles": [
         "brands/designmd--airbnb.md",
         "brands/designmd--clay.md",
-        "brands/designmd--jobright.md"
+        "brands/designmd--pinterest.md"
       ],
       "checks": [
         {
@@ -737,11 +630,8 @@
         "s11"
       ],
       "articles": [
-        "brands/designmd--together.ai.md",
         "brands/designmd--runwayml.md",
         "brands/designmd--nvidia.md",
-        "brands/designmd--cohere.md",
-        "brands/designmd--minimax.md",
         "brands/designmd--mistral.ai.md"
       ],
       "checks": [
@@ -749,11 +639,6 @@
           "q": "同一屏内出现第二个实心绿 CTA 时该怎么处理？",
           "a": "Keep `{colors.primary}` scarce per viewport — if more than one solid-green CTA appears in the same fold, neutralize one to `{component.button-outline}`.",
           "cite": "content/brands/designmd--nvidia.md:340"
-        },
-        {
-          "q": "Together AI 的三色品牌渐变只能用在什么尺度上？",
-          "a": "Pair the brand gradient (`{colors.accent-orange}` → `{colors.accent-magenta}` → `{colors.accent-periwinkle}`) at hero scale only.",
-          "cite": "content/brands/designmd--together.ai.md:305"
         }
       ]
     },
@@ -788,32 +673,6 @@
       ]
     },
     {
-      "id": "brands-media",
-      "name": "科技媒体风格",
-      "domain": "brands",
-      "select": "做科技媒体或内容发现页时选它。The Verge 用近黑底配 Manuka 重标题，酸薄荷做电子点缀；Wired 是纯黑白编辑部，窄体定制大字当报头；Pinterest 用大标题加瀑布流网格，暖奶白外壳让照片当主角。",
-      "tasks": [
-        "s13"
-      ],
-      "articles": [
-        "brands/designmd--theverge.md",
-        "brands/designmd--wired.md",
-        "brands/designmd--pinterest.md"
-      ],
-      "checks": [
-        {
-          "q": "Manuka 出现在低于多少 px 的尺寸上说明出了问题？",
-          "a": "If you see Manuka below 60px you're looking at a bug.",
-          "cite": "content/brands/designmd--theverge.md:104"
-        },
-        {
-          "q": "The Verge 的卡片内图形圆角要跟什么对齐，给的是哪几档数值？",
-          "a": "**Corners**: always rounded to match the parent card — `3px`, `4px`, or inherit `20px` / `24px` from the tile.",
-          "cite": "content/brands/designmd--theverge.md:202"
-        }
-      ]
-    },
-    {
       "id": "brands-entertainment",
       "name": "娱乐游戏品牌",
       "domain": "brands",
@@ -823,20 +682,13 @@
         "s11"
       ],
       "articles": [
-        "brands/designmd--spotify.md",
-        "brands/designmd--playstation.md",
-        "brands/designmd--nintendo-2001.md"
+        "brands/designmd--spotify.md"
       ],
       "checks": [
         {
           "q": "Spotify 的设计哲学是什么，界面为什么整体压成近黑？",
           "a": "The design philosophy is \"content-first darkness\" — the UI recedes into shadow so that music, podcasts, and playlists can glow.",
           "cite": "content/brands/designmd--spotify.md:20"
-        },
-        {
-          "q": "复刻 2001 版任天堂视觉时，圆角该怎么处理？",
-          "a": "A modern reproduction should resist the urge to soften every corner; the tension between sharp plates and the few pill elements is the whole character.",
-          "cite": "content/brands/designmd--nintendo-2001.md:154"
         }
       ]
     },
@@ -850,20 +702,13 @@
         "s11"
       ],
       "articles": [
-        "brands/designmd--nike.md",
-        "brands/designmd--starbucks.md",
-        "brands/designmd--oura.md"
+        "brands/designmd--nike.md"
       ],
       "checks": [
         {
           "q": "Nike 排版的两极分别是什么字号层级，中间有没有过渡档？",
           "a": "The system runs on extreme typographic contrast: a single 96px uppercase display tier reserved for editorial campaign moments, and a quiet 12–16px Helvetica Now Text/Medium tier carrying everything else.",
           "cite": "content/brands/designmd--nike.md:101"
-        },
-        {
-          "q": "Oura 的按钮只允许用哪个例外色，用在什么时刻？",
-          "a": "Buttons carry a single, deliberate exception: **action blue** (`{colors.primary}` — #2a72de), used only for the decisive conversion moments (\"Explore\", \"Shop All Products\").",
-          "cite": "content/brands/designmd--oura.md:22"
         }
       ]
     },
@@ -878,9 +723,7 @@
       ],
       "articles": [
         "brands/designmd--tesla.md",
-        "brands/designmd--uber.md",
-        "brands/designmd--renault.md",
-        "brands/designmd--spacex.md"
+        "brands/designmd--uber.md"
       ],
       "checks": [
         {
@@ -1347,7 +1190,8 @@
         "brands/designmd--telegram.md",
         "brands/designmd--goofish.md",
         "brands/designmd--kuaidaili.md",
-        "brands/designmd--workbuddy.md"
+        "brands/designmd--workbuddy.md",
+        "brands/designmd--workbuddy-manager.md"
       ]
     },
     {
@@ -3881,7 +3725,6 @@
         "howto/adhamdannaway.com--ui-design-tips.md",
         "bento/freecodecamp.org--bento-grids-in-web-design.md",
         "bento/setproduct.com--bento-grid-layout-design-guide.md",
-        "brands/designmd--mastercard.md",
         "brands/designmd--mercury.md",
         "brands/designmd--stripe.md"
       ],
@@ -3940,8 +3783,6 @@
       "articles": [
         "brands/designmd--claude.md",
         "brands/designmd--linear.app.md",
-        "brands/designmd--x.ai.md",
-        "brands/designmd--mastercard.md",
         "brands/designmd--mercury.md",
         "brands/designmd--stripe.md",
         "brands/designmd--wise.md"
@@ -3951,11 +3792,6 @@
           "q": "Claude 的 display 字号用哪个字重，能不能用粗体？",
           "a": "Display sizes use weight 400 (regular), never bold.",
           "cite": "content/brands/designmd--claude.md:104"
-        },
-        {
-          "q": "x.ai 用哪两套字体撑起品牌语气？",
-          "a": "Universal Sans weight 400 for display, Geist Mono uppercase tracked for labels — the two-face contrast IS the brand voice.",
-          "cite": "content/brands/designmd--x.ai.md:26"
         }
       ]
     },
@@ -4047,6 +3883,51 @@
           "q": "走查发现的问题按性质分哪三类、各自怎么处置？",
           "a": "问题按性质分三类处置：工具的问题修工具，数据的缺口补数据并回填缺口清单，设计不对回到设计点重推。",
           "cite": "content/patterns/ui-specs--test-walkthrough.md:52"
+        }
+      ]
+    },
+    {
+      "id": "mobile-adaptation-strategies",
+      "name": "移动端适配三分法",
+      "domain": "layout",
+      "select": "先看项目在手机上的真实访问目的，再从「原生重排+底部操作区 / 等比缩放视图(scale) / 主舞台锁定+局部横滑」三选一，不千篇一律套底栏。",
+      "tasks": [
+        "s2",
+        "s12",
+        "s17"
+      ],
+      "articles": [
+        "layout/ui-specs--mobile-adaptation-strategies.md"
+      ],
+      "checks": [
+        {
+          "q": "哪些项目在移动端更适合直接用等比缩放视图保持与 PC 一致，而不强行拆列重排？",
+          "a": "硬件仪器/合成器面板、节点画布、多栏工程控台、低频手机巡检的运维后台，用等比缩放可保持与 PC 完全一致的空间记忆。",
+          "cite": "content/layout/ui-specs--mobile-adaptation-strategies.md:20"
+        },
+        {
+          "q": "使用 transform: scale() 做移动端等比缩放时必须处理哪一项布局问题？",
+          "a": "使用 transform: scale(s) 时元素仍占据原始高度，必须同步计算外层容器高度 wrapper.style.height = content.scrollHeight * s + 'px'，防止底部出现大段空白。",
+          "cite": "content/layout/ui-specs--mobile-adaptation-strategies.md:27"
+        }
+      ]
+    },
+    {
+      "id": "cases-workbuddy-manager",
+      "name": "案例 · WorkBuddy Manager 控制台",
+      "domain": "cases",
+      "select": "以 workbuddy-manager 为原型，演示 LDC 柔灰无边框胶囊卡、macOS 磁吸浮动 Dock 与 33 条过渡配方的协同落地。",
+      "tasks": [
+        "s18"
+      ],
+      "articles": [
+        "cases/ui-specs--workbuddy-manager-case.md"
+      ],
+      "checks": [
+        {
+          "q": "该案例里 FloatingDock 在桌面端与移动端分别如何呈现？",
+          "a": "桌面端鼠标滑过按距离实时磁吸放大（最高 1.38×），长按 500ms 可自由拖动；< 768px 收拢为右下角分组弹出菜单。",
+          "cite": "content/cases/ui-specs--workbuddy-manager-case.md:38"
         }
       ]
     }

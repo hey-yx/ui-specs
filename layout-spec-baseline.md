@@ -1,6 +1,6 @@
 # `content/layouts/` 统一规范与纯洁度基线
 
-> 适用范围：`content/layouts/product--*.md`（共 14 篇）。与 [brand-spec-baseline.md](file:///Users/mac/workspace/active/UISpecs/brand-spec-baseline.md) 形成正交互补：**Layout 只管骨架拓扑、疏密节奏与响应式降级；Brand 只管色板、字体、圆角、阴影与微动效**。
+> 适用范围：`content/layouts/product--*.md`（共 19 篇）。与 [brand-spec-baseline.md](file:///Users/mac/workspace/active/UISpecs/brand-spec-baseline.md) 形成正交互补：**Layout 只管骨架拓扑、疏密节奏与响应式降级；Brand 只管色板、字体、圆角、阴影与微动效**。
 
 ## 1. 最小必填结构（5 维）
 

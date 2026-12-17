@@ -265,3 +265,11 @@ Product UI composites use `srcset` with art-direction crops at major breakpoints
 - **Dashboard Chrome 骨架变量**：`--Chrome-maxWidth: 1690px`、`--Chrome-paddingLeft/Right: 20px`、`--Chrome-headerToolbar-height: 44px`、`--Chrome-headerTabs-height: 40px`（双层合高 `84px`）。
 - **字体栈与字阶**：展示字体 `sohne-var`（`woff2-variations`, `1 1000`），应用正文字体 `--font-set--latin: -apple-system, BlinkMacSystemFont, "Segoe UI", "Roboto", "Helvetica Neue", "Ubuntu"` + `Inter`、等宽 `--font-set--code: "Menlo", "Consolas"`；基础字号 `14px`（`--font-size--small: 13px`, `--font-size--x-small: 12px`, 表格头 `11px`, 数字 `--font-size--figure: 30px`）。
 - **Sail Next 色板与质感**：品牌 Blurple `--variant-icon-color: #635bff`（阶梯 `#f7f5fd → #675dff → #533afd → #100747`）、冷灰 Slate（`#F4F7FA → #E1EAF3 → #1A2C44 → #081524`）、经典画布 `#f0f3f5` / `#fbfcfd`；边框阴影 `--box-shadow--pinstripe: 0 0 0 1px rgba(0,0,0,.07)`、`--border-radius--small: 3px`、`--border-radius--input: 3px`。
+
+## Motion & Interaction Dynamics (UISpecs 动效补全)
+
+> 来源：Stripe Engineering 官方前端动效实践（`stripe.com/blog`）：
+
+- **标志性自定义曲线**：采用 `cubic-bezier(0.2, 1, 0.2, 1)` 取代原生 `ease` / `linear`，赋予面板快速起势与柔和有机减速。
+- **分层时长**：微交互（悬停、开关）控制在 `100–200ms`；大型面板切换或结构转场（如 Connect 入驻步骤滑入）可使用 `800ms` 营造从容质感。
+- **合成层性能铁律**：动画属性严格限制在 `transform` 与 `opacity`（配合 `will-change`），严禁触发重排；数值变化配合 `tabular-nums` 与 `success-check`（`550ms`）。

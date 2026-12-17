@@ -27,9 +27,9 @@ publisher: "UISpecs 产品布局库"
 | 深度技术教程 / 硬件发布 / 品牌长文 | `通栏长文` / `Band Editorial` | `product--full-bleed-band-editorial` | `Claude` / `Typeless` / `Daylight` / `Stripe` / `Wise` / `Apple` | 全宽明暗色带交替，正文严格 `38em–44em`，禁用卡片墙与模糊彩虹光斑 |
 | 政务资格核验 / 公共服务 / 汇率与税费计算 | `回执表单` / `Form Receipt` | `product--single-task-form-receipt` | `cn-public` / `Wise` / `Stripe` / `Umami` | 左单任务表单 + 右物理回执单，移动端表单置顶，大数字强制 `tabular-nums` + `clamp()` |
 | 客户端分发 / 独立工具下载 / 极简发布首屏 | `居中发布台` / `Release Stage` | `product--centered-release-stage` | `Telegram` / `Raycast` / `Apple` / `Linear` | `420px` 窄列居中（主图 + 标题 + 胶囊下载矩阵 + 协议脚注），次要平台渐进折叠，禁特性九宫格 |
-| C2C 闲置市集 / 商品发现流 / 垂类交易广场 | `市集卡片流` / `Feed Grid` | `product--marketplace-feed-grid` | `Goofish` / `Pinterest` / `Shopify` / `Mydealz` | **市集套件①（首页流）**：胶囊搜索顶栏 + 类目频道矩阵 + 横向筛选条 + 4–6 列 1:1 卡片流 |
+| C2C 闲置市集 / 商品发现流 / 垂类交易广场 | `市集卡片流` / `Feed Grid` | `product--marketplace-feed-grid` | `Goofish` / `Pinterest` / `Shopify` | **市集套件①（首页流）**：胶囊搜索顶栏 + 类目频道矩阵 + 横向筛选条 + 4–6 列 1:1 卡片流 |
 | 电商单品详情 / 数字资产与课程购买页 | `商品详情舞台` / `Detail Stage` | `product--commerce-detail-stage` | `Goofish` / `Apple` / `Shopify` / `Nike` | **市集套件②（详情页）**：顶部商家条 + 左 sticky 画廊 + 右价格/保障/吸底双拼行动钮 + 下方推荐 |
-| 高级检索结果 / 房源招聘 / 多条件筛选列表 | `分面检索页` / `Faceted Search` | `product--faceted-search-grid` | `Goofish` / `Airbnb` / `Airtable` / `Mydealz` | **市集套件③（检索页）**：移除 Hero，顶部双行分面筛选（排序/区间/区域/多选）+ 多列网格 + 分页 |
+| 高级检索结果 / 房源招聘 / 多条件筛选列表 | `分面检索页` / `Faceted Search` | `product--faceted-search-grid` | `Goofish` / `Airbnb` / `Airtable` | **市集套件③（检索页）**：移除 Hero，顶部双行分面筛选（排序/区间/区域/多选）+ 多列网格 + 分页 |
 | 个人卖家 / 独立设计师 / 创作者店铺主页 | `创作者主页` / `Profile Hub` | `product--profile-showcase-hub` | `Goofish` / `Figma` / `Framer` / `Pinterest` | **市集套件④（主页）**：顶部横幅档案卡（大头像/徽章/统计/关注）+ 粗指示 Tab + 作品/评价双模切换 |
 | SaaS 多档订阅 / AI 额度套餐 / 云服务计费 | `定价对比矩阵` / `Pricing Matrix` | `product--pricing-matrix` | `Linear` / `Shopify` / `Stripe` | 页头计费周期切换 + 3–4 列等高套餐卡（主 CTA 高亮）+ 吸顶功能对比矩阵 + FAQ 手风琴 |
 | 开发者文档 / API 手册 / 帮助中心 / 知识库 | `技术文档门户` / `Docs Portal` | `product--docs-portal` | `Claude` / `Umami` / `Mintlify` | 紧凑顶栏（`⌘K` 搜索）+ 左粘性目录树 + 中定宽正文与多语言代码块 + 右 `On this page` 锚点 |

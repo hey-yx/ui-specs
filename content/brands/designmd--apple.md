@@ -300,3 +300,12 @@ The structural breakpoints that matter for agents: 1440px (content lock), 1068px
 - Dark-mode counterparts for store and accessories utility cards were not surfaced on the analyzed pages; the system documented is the daytime/light-dominant variant Apple ships by default.
 - Atmospheric photography (environment page mountain vista) is a content asset, not a design token; the documented `{component.environment-quote-card}` describes the structural surface only.
 - The exact backdrop-filter blur radius on `{component.sub-nav-frosted}` and `{component.floating-sticky-bar}` is platform-dependent; production CSS uses `saturate(180%) blur(20px)` as a typical baseline but the value isn't formalized as a token.
+
+## Motion & Interaction Dynamics (UISpecs 动效补全)
+
+> 原文提取自静态页面，缺少 Apple 标志性的交互质感；落地时须联动 [developer.apple.com--motion.md](file:///Users/mac/workspace/active/UISpecs/content/motion/developer.apple.com--motion.md) 与 [ui-specs--motion-implementation.md](file:///Users/mac/workspace/active/UISpecs/content/motion/ui-specs--motion-implementation.md)：
+
+- **Spring-First 物理阻尼**：模态窗、Sheet 与悬浮胶囊条优先采用高阻尼无回弹或微回弹弹簧曲线（CSS 近似 `cubic-bezier(0.22, 1, 0.36, 1)`，入场 `320–400ms`、退场 `200–250ms`），避免机械线性滑动。
+- **材质与焦距过渡**：`{component.sub-nav-frosted}`（`saturate(180%) blur(20px)`）随滚动平滑切换半透明磨砂层；弹窗与 Sheet 从 `scale(0.96)` + `opacity: 0` 落定到 `scale(1)`。
+- **滚动叙事与视差**：长文或产品发布页的 Hero/Tile 舞台允许轻量 `transform` 视差与标题渐显（位移 `12–24px`），禁止一次性整屏闪烁。
+- **Reduced Motion 兜底**：在 `@media (prefers-reduced-motion: reduce)` 下将位移动画降级为 `150ms` 纯 `opacity` 交叉淡入淡出，保持信息可达。

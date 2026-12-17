@@ -335,3 +335,17 @@ The pill `button-primary` renders at ~44 px tall (10 px vertical padding + 24 px
 | Tablet | 768–1119px | 2-up promo grid at upper widths; nav stays horizontal until ≥ 1120 px. |
 | Desktop | 1120–1135px | Full nav row visible; promo cards 2-up. |
 | Desktop-Large | ≥ 1136px | Container caps at ~1200 px; bands stay edge-to-edge while content centres. |
+
+## Motion & Interaction Dynamics (UISpecs 动效补全)
+
+> 实测来源：Uber **Base Web** 官方设计系统 `theme.animation`（`baseweb.design`）：
+
+- **官方时长阶梯**：`timing100`（`100ms`）至 `timing1000`（`1000ms`），常规控件与弹层使用 `timing200`（`200ms`）与 `timing300`（`300ms`）。
+- **官方标准曲线**：
+  - `easeOutCurve`：`cubic-bezier(0.2, 0.8, 0.4, 1)`
+  - `easeInCurve`：`cubic-bezier(0.8, 0.2, 0.6, 1)`
+  - `easeInOutCurve`：`cubic-bezier(0.4, 0, 0.2, 1)`
+- **官方 Quintic 高级缓动（UI 首选）**：
+  - `easeOutQuinticCurve`：`cubic-bezier(0.22, 1, 0.36, 1)`
+  - `easeInQuinticCurve`：`cubic-bezier(0.64, 0, 0.78, 0)`
+  - `easeInOutQuinticCurve`：`cubic-bezier(0.86, 0, 0.07, 1)`

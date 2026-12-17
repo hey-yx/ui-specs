@@ -257,3 +257,8 @@ What makes Runway distinctive is its complete commitment to visual content as de
 4. Use the cool slate grays (#767d88, #7d848e) for secondary text — not warm grays
 5. Uppercase labels need letter-spacing (0.35px) — never tight uppercase
 6. Dark sections should be truly dark (#000000 or #1a1a1a) — no medium grays as surfaces
+
+## Motion & Interaction Dynamics (UISpecs 动效补全)
+
+- **克制叙事与阅读节奏**：正文切换、手风琴展开与侧栏目录采用 `200–300ms cubic-bezier(0.22, 1, 0.36, 1)` 平滑过渡；AI 生成/思考态优先使用 `thinking-states` 与 `streaming-text` 渐进呈现，不打断阅读视线。
+- **浮层与降级**：弹窗与引用浮层进 `220ms` / 出 `150ms`，并遵循 `@media (prefers-reduced-motion: reduce)` 降级为纯透明度切换，详见 [ui-specs--motion-implementation.md](file:///Users/mac/workspace/active/UISpecs/content/motion/ui-specs--motion-implementation.md)。

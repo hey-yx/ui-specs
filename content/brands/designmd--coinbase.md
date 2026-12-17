@@ -282,3 +282,8 @@ Pill for interactive, card-radius (24px) for containers, full circle for icons. 
 - Animation timings out of scope.
 - Form validation states beyond focus not visible on captured surfaces.
 - Accent yellow appears only inside Bitcoin asset glyph illustrations; documented as illustrative-only.
+
+## Motion & Interaction Dynamics (UISpecs 动效补全)
+
+- **资金与数值动效**：余额、汇率与行情跳动配合 `tabular-nums` 与 `number-pop-in`（`500ms cubic-bezier(0.34, 1.45, 0.64, 1)`）；Tab 滑块与筛选切换使用 `220–250ms cubic-bezier(0.22, 1, 0.36, 1)`。
+- **交易确认与风控反馈**：支付/转账确认使用 `success-check`（`550ms` SVG 勾线动画），输入校验报错使用 `error-state-shake`（`6px` 水平短抖动），详见 [ui-specs--motion-implementation.md](file:///Users/mac/workspace/active/UISpecs/content/motion/ui-specs--motion-implementation.md)。

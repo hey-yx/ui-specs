@@ -386,3 +386,8 @@ Product tiles are square-cornered and close to 1:1 on the home page; category ca
 | Tablet | 769–1023px | Nav condenses; two-up tiles remain |
 | Mobile | ≤ 768px | Nav collapses to a menu; tiles, comparison columns and the store split stack to one column |
 | Small | ≤ 456px | Compact type and tile heights |
+
+## Motion & Interaction Dynamics (UISpecs 动效补全)
+
+- **性能级舞台转场**：主视觉舞台、硬件参数切换与全宽展区采用 `320–450ms cubic-bezier(0.22, 1, 0.36, 1)` 阻尼落定；滚动视差仅作用于 `transform` / `opacity`（位移 `12–24px`），严禁触发重排。
+- **无障碍兜底**：在 `@media (prefers-reduced-motion: reduce)` 下自动收敛为 `150ms` 交叉淡入淡出，详见 [ui-specs--motion-implementation.md](file:///Users/mac/workspace/active/UISpecs/content/motion/ui-specs--motion-implementation.md)。
